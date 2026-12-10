@@ -35,10 +35,10 @@ import java.util.function.Consumer;
 import org.apache.rat.api.EnvVar;
 import org.apache.rat.config.exclusion.ExclusionUtils;
 import org.apache.rat.config.exclusion.MatcherSet;
-import org.apache.rat.config.exclusion.plexus.MatchPatterns;
 import org.apache.rat.document.DocumentName;
 import org.apache.rat.document.DocumentName.FSInfo;
 import org.apache.rat.document.DocumentNameMatcher;
+import org.codehaus.plexus.util.MatchPatterns;
 
 import static org.apache.rat.config.exclusion.ExclusionUtils.NEGATION_PREFIX;
 
@@ -136,18 +136,19 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
 <span class="fc" id="L136">            DocumentName matcherPattern = DocumentName.builder(documentName).setName(name.replace(SLASH, documentName.getDirectorySeparator()))</span>
 <span class="fc" id="L137">                    .build();</span>
 <span class="fc" id="L138">            DocumentNameMatcher matcher = DocumentNameMatcher.and(new DocumentNameMatcher(&quot;isDirectory&quot;, File::isDirectory),</span>
-<span class="fc" id="L139">                    new DocumentNameMatcher(name, MatchPatterns.from(matcherPattern.localized(documentName.getDirectorySeparator()))));</span>
+<span class="fc" id="L139">                    new DocumentNameMatcher(name, MatchPatterns.withSeparator(documentName.getDirectorySeparator(),</span>
+<span class="fc" id="L140">                            matcherPattern.localized(documentName.getDirectorySeparator()))));</span>
 
-<span class="fc" id="L141">            MatcherSet.Builder builder = new MatcherSet.Builder();</span>
-<span class="fc bfc" id="L142" title="All 2 branches covered.">            if (prefix) {</span>
-<span class="fc" id="L143">                builder.addIncluded(matcher);</span>
+<span class="fc" id="L142">            MatcherSet.Builder builder = new MatcherSet.Builder();</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">            if (prefix) {</span>
+<span class="fc" id="L144">                builder.addIncluded(matcher);</span>
             } else {
-<span class="fc" id="L145">                builder.addExcluded(matcher);</span>
+<span class="fc" id="L146">                builder.addExcluded(matcher);</span>
             }
-<span class="fc" id="L147">            matcherSetConsumer.accept(builder.build());</span>
-<span class="fc" id="L148">            return Optional.empty();</span>
+<span class="fc" id="L148">            matcherSetConsumer.accept(builder.build());</span>
+<span class="fc" id="L149">            return Optional.empty();</span>
         }
-<span class="fc bfc" id="L150" title="All 2 branches covered.">        return Optional.of(prefix ? NEGATION_PREFIX + pattern : pattern);</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">        return Optional.of(prefix ? NEGATION_PREFIX + pattern : pattern);</span>
     }
 
     /**
@@ -170,10 +171,10 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
      * &lt;/p&gt;
      */
     protected Optional&lt;File&gt; globalGitIgnore() {
-<span class="pc bpc" id="L173" title="1 of 2 branches missed.">        if (EnvVar.RAT_NO_GIT_GLOBAL_IGNORE.isSet()) {</span>
-<span class="nc" id="L174">            return Optional.empty();</span>
+<span class="pc bpc" id="L174" title="1 of 2 branches missed.">        if (EnvVar.RAT_NO_GIT_GLOBAL_IGNORE.isSet()) {</span>
+<span class="nc" id="L175">            return Optional.empty();</span>
         }
-<span class="fc" id="L176">        return resolveGlobalGitIgnore(EnvVar.RAT_GIT_GLOBAL_IGNORE.getValue());</span>
+<span class="fc" id="L177">        return resolveGlobalGitIgnore(EnvVar.RAT_GIT_GLOBAL_IGNORE.getValue());</span>
     }
 
     /**
@@ -194,20 +195,20 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
      * @return the resolved global ignore file or an empty Optional if none must be used.
      */
     static Optional&lt;File&gt; resolveGlobalGitIgnore(final String override) {
-<span class="fc bfc" id="L197" title="All 2 branches covered.">        if (override != null) {</span>
-<span class="fc" id="L198">            String value = override.strip();</span>
-<span class="fc bfc" id="L199" title="All 2 branches covered.">            if (&quot;false&quot;.equalsIgnoreCase(value)) {</span>
-<span class="fc" id="L200">                return Optional.empty();</span>
+<span class="fc bfc" id="L198" title="All 2 branches covered.">        if (override != null) {</span>
+<span class="fc" id="L199">            String value = override.strip();</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">            if (&quot;false&quot;.equalsIgnoreCase(value)) {</span>
+<span class="fc" id="L201">                return Optional.empty();</span>
             }
-<span class="fc bfc" id="L202" title="All 2 branches covered.">            if (!&quot;true&quot;.equalsIgnoreCase(value)) {</span>
+<span class="fc bfc" id="L203" title="All 2 branches covered.">            if (!&quot;true&quot;.equalsIgnoreCase(value)) {</span>
                 // an explicit path always uses that file if it exists; no fall back to the git config
-<span class="fc" id="L204">                File file = new File(value);</span>
-<span class="fc bfc" id="L205" title="All 2 branches covered.">                return file.isFile() ? Optional.of(file) : Optional.empty();</span>
+<span class="fc" id="L205">                File file = new File(value);</span>
+<span class="fc bfc" id="L206" title="All 2 branches covered.">                return file.isFile() ? Optional.of(file) : Optional.empty();</span>
             }
         }
         // a configured but missing file yields an empty ignore (no fall back to the default),
         // matching git behavior
-<span class="fc" id="L210">        return new GitConfig().coreExcludesFile().filter(File::isFile);</span>
+<span class="fc" id="L211">        return new GitConfig().coreExcludesFile().filter(File::isFile);</span>
     }
 
     /**
@@ -279,19 +280,19 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
         /** The file configured by the {@code GIT_CONFIG_GLOBAL} environment variable or {@code null}. */
         private final File globalConfig;
         /** The file system info of the default file system used to build paths. */
-<span class="fc" id="L282">        private final FSInfo fsInfo = FSInfo.getDefault();</span>
+<span class="fc" id="L283">        private final FSInfo fsInfo = FSInfo.getDefault();</span>
         /** The home directory prefix for this file system (e.g. {@code ~/} on Unix, {@code ~\} on Windows). */
-<span class="fc" id="L284">        private final String homePrefix = &quot;~&quot; + fsInfo.dirSeparator();</span>
+<span class="fc" id="L285">        private final String homePrefix = &quot;~&quot; + fsInfo.dirSeparator();</span>
         /** The alternate home directory prefix using the other separator, for portable git configs. */
-<span class="pc bpc" id="L286" title="1 of 2 branches missed.">        private final String homeAlternatePrefix = &quot;~&quot; + (fsInfo.dirSeparator().equals(&quot;/&quot;) ? &quot;\\&quot; : &quot;/&quot;);</span>
+<span class="pc bpc" id="L287" title="1 of 2 branches missed.">        private final String homeAlternatePrefix = &quot;~&quot; + (fsInfo.dirSeparator().equals(&quot;/&quot;) ? &quot;\\&quot; : &quot;/&quot;);</span>
 
         /**
          * Creates a GitConfig reading the configuration files from the environment.
          */
         public GitConfig() {
-<span class="fc" id="L292">            this(gitConfigGlobalFile(), xdgConfigFile(), userConfigFile(), homeDir(),</span>
-<span class="fc" id="L293">                    new File(System.getProperty(&quot;user.dir&quot;)));</span>
-<span class="fc" id="L294">        }</span>
+<span class="fc" id="L293">            this(gitConfigGlobalFile(), xdgConfigFile(), userConfigFile(), homeDir(),</span>
+<span class="fc" id="L294">                    new File(System.getProperty(&quot;user.dir&quot;)));</span>
+<span class="fc" id="L295">        }</span>
 
         /**
          * Creates a GitConfig reading the given configuration files.
@@ -300,8 +301,8 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @param home the home directory used for {@code ~} expansion.
          */
         GitConfig(final File xdgConfig, final File userConfig, final String home) {
-<span class="fc" id="L303">            this(null, xdgConfig, userConfig, home, new File(System.getProperty(&quot;user.dir&quot;)));</span>
-<span class="fc" id="L304">        }</span>
+<span class="fc" id="L304">            this(null, xdgConfig, userConfig, home, new File(System.getProperty(&quot;user.dir&quot;)));</span>
+<span class="fc" id="L305">        }</span>
 
         /**
          * Creates a GitConfig reading the given configuration files.
@@ -311,8 +312,8 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @param cwd the directory against which relative paths are resolved.
          */
         GitConfig(final File xdgConfig, final File userConfig, final String home, final File cwd) {
-<span class="fc" id="L314">            this(null, xdgConfig, userConfig, home, cwd);</span>
-<span class="fc" id="L315">        }</span>
+<span class="fc" id="L315">            this(null, xdgConfig, userConfig, home, cwd);</span>
+<span class="fc" id="L316">        }</span>
 
         /**
          * Creates a GitConfig reading the given configuration files.
@@ -323,15 +324,15 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @param home the home directory used for {@code ~} expansion.
          * @param cwd the directory against which relative paths are resolved.
          */
-<span class="fc" id="L326">        GitConfig(final File globalConfig, final File xdgConfig, final File userConfig, final String home, final File cwd) {</span>
-<span class="fc" id="L327">            this.globalConfig = globalConfig;</span>
-<span class="fc" id="L328">            this.xdgConfig = xdgConfig;</span>
-<span class="fc" id="L329">            this.userConfig = userConfig;</span>
-<span class="fc" id="L330">            this.home = home;</span>
-<span class="fc" id="L331">            this.cwd = cwd;</span>
-<span class="fc bfc" id="L332" title="All 2 branches covered.">            File parent = xdgConfig == null ? null : xdgConfig.getAbsoluteFile().getParentFile();</span>
-<span class="fc bfc" id="L333" title="All 2 branches covered.">            this.defaultIgnore = parent == null ? null : new File(parent, &quot;ignore&quot;);</span>
-<span class="fc" id="L334">        }</span>
+<span class="fc" id="L327">        GitConfig(final File globalConfig, final File xdgConfig, final File userConfig, final String home, final File cwd) {</span>
+<span class="fc" id="L328">            this.globalConfig = globalConfig;</span>
+<span class="fc" id="L329">            this.xdgConfig = xdgConfig;</span>
+<span class="fc" id="L330">            this.userConfig = userConfig;</span>
+<span class="fc" id="L331">            this.home = home;</span>
+<span class="fc" id="L332">            this.cwd = cwd;</span>
+<span class="fc bfc" id="L333" title="All 2 branches covered.">            File parent = xdgConfig == null ? null : xdgConfig.getAbsoluteFile().getParentFile();</span>
+<span class="fc bfc" id="L334" title="All 2 branches covered.">            this.defaultIgnore = parent == null ? null : new File(parent, &quot;ignore&quot;);</span>
+<span class="fc" id="L335">        }</span>
 
         /**
          * Resolves the global git ignore file.
@@ -343,20 +344,20 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the configured or default global git ignore file or an empty Optional if neither exists.
          */
         public Optional&lt;File&gt; coreExcludesFile() {
-<span class="fc" id="L346">            List&lt;String&gt; configured = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L347">            Set&lt;File&gt; includeChain = new HashSet&lt;&gt;();</span>
-<span class="fc bfc" id="L348" title="All 2 branches covered.">            if (globalConfig != null) {</span>
+<span class="fc" id="L347">            List&lt;String&gt; configured = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L348">            Set&lt;File&gt; includeChain = new HashSet&lt;&gt;();</span>
+<span class="fc bfc" id="L349" title="All 2 branches covered.">            if (globalConfig != null) {</span>
                 // when GIT_CONFIG_GLOBAL is set, neither ~/.gitconfig nor $XDG_CONFIG_HOME/git/config are read
-<span class="fc" id="L350">                parseFile(globalConfig, configured, includeChain, 0);</span>
+<span class="fc" id="L351">                parseFile(globalConfig, configured, includeChain, 0);</span>
             } else {
-<span class="fc" id="L352">                parseFile(xdgConfig, configured, includeChain, 0);</span>
-<span class="fc" id="L353">                parseFile(userConfig, configured, includeChain, 0);</span>
+<span class="fc" id="L353">                parseFile(xdgConfig, configured, includeChain, 0);</span>
+<span class="fc" id="L354">                parseFile(userConfig, configured, includeChain, 0);</span>
             }
-<span class="fc bfc" id="L355" title="All 2 branches covered.">            if (!configured.isEmpty()) {</span>
-<span class="fc" id="L356">                String value = configured.get(configured.size() - 1);</span>
-<span class="fc" id="L357">                return resolveExcludesFile(value);</span>
+<span class="fc bfc" id="L356" title="All 2 branches covered.">            if (!configured.isEmpty()) {</span>
+<span class="fc" id="L357">                String value = configured.get(configured.size() - 1);</span>
+<span class="fc" id="L358">                return resolveExcludesFile(value);</span>
             }
-<span class="fc bfc" id="L359" title="All 4 branches covered.">            return defaultIgnore != null &amp;&amp; defaultIgnore.isFile() ? Optional.of(defaultIgnore) : Optional.empty();</span>
+<span class="fc bfc" id="L360" title="All 4 branches covered.">            return defaultIgnore != null &amp;&amp; defaultIgnore.isFile() ? Optional.of(defaultIgnore) : Optional.empty();</span>
         }
 
         /**
@@ -367,59 +368,59 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @param depth the current include depth.
          */
         private void parseFile(final File file, final List&lt;String&gt; excludesFileValues, final Set&lt;File&gt; includeChain, final int depth) {
-<span class="pc bpc" id="L370" title="1 of 4 branches missed.">            if (file == null || depth &gt; MAX_INCLUDE_DEPTH) {</span>
-<span class="fc" id="L371">                return;</span>
+<span class="pc bpc" id="L371" title="1 of 4 branches missed.">            if (file == null || depth &gt; MAX_INCLUDE_DEPTH) {</span>
+<span class="fc" id="L372">                return;</span>
             }
-<span class="fc" id="L373">            final File canonical = canonical(file);</span>
-<span class="fc bfc" id="L374" title="All 4 branches covered.">            if (!canonical.isFile() || !includeChain.add(canonical)) {</span>
-<span class="fc" id="L375">                return;</span>
+<span class="fc" id="L374">            final File canonical = canonical(file);</span>
+<span class="fc bfc" id="L375" title="All 4 branches covered.">            if (!canonical.isFile() || !includeChain.add(canonical)) {</span>
+<span class="fc" id="L376">                return;</span>
             }
-<span class="fc" id="L377">            try (BufferedReader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {</span>
-<span class="fc" id="L378">                String section = &quot;&quot;;</span>
-<span class="fc" id="L379">                String subsection = null;</span>
-<span class="fc" id="L380">                String pending = null;</span>
+<span class="fc" id="L378">            try (BufferedReader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {</span>
+<span class="fc" id="L379">                String section = &quot;&quot;;</span>
+<span class="fc" id="L380">                String subsection = null;</span>
+<span class="fc" id="L381">                String pending = null;</span>
                 String line;
-<span class="fc bfc" id="L382" title="All 2 branches covered.">                while ((line = reader.readLine()) != null) {</span>
-<span class="pc bpc" id="L383" title="1 of 2 branches missed.">                    String current = pending == null ? line : pending + line;</span>
-<span class="pc bpc" id="L384" title="1 of 2 branches missed.">                    if ((trailingBackslashes(current) &amp; 1) == 1) {</span>
-<span class="nc" id="L385">                        pending = current.substring(0, current.length() - 1);</span>
-<span class="nc" id="L386">                        continue;</span>
+<span class="fc bfc" id="L383" title="All 2 branches covered.">                while ((line = reader.readLine()) != null) {</span>
+<span class="pc bpc" id="L384" title="1 of 2 branches missed.">                    String current = pending == null ? line : pending + line;</span>
+<span class="pc bpc" id="L385" title="1 of 2 branches missed.">                    if ((trailingBackslashes(current) &amp; 1) == 1) {</span>
+<span class="nc" id="L386">                        pending = current.substring(0, current.length() - 1);</span>
+<span class="nc" id="L387">                        continue;</span>
                     }
-<span class="fc" id="L388">                    pending = null;</span>
-<span class="fc" id="L389">                    current = current.strip();</span>
-<span class="pc bpc" id="L390" title="1 of 6 branches missed.">                    if (current.isEmpty() || current.startsWith(COMMENT_PREFIX) || current.startsWith(SEMICOLON_COMMENT_PREFIX)) {</span>
-<span class="fc" id="L391">                        continue;</span>
+<span class="fc" id="L389">                    pending = null;</span>
+<span class="fc" id="L390">                    current = current.strip();</span>
+<span class="pc bpc" id="L391" title="1 of 6 branches missed.">                    if (current.isEmpty() || current.startsWith(COMMENT_PREFIX) || current.startsWith(SEMICOLON_COMMENT_PREFIX)) {</span>
+<span class="fc" id="L392">                        continue;</span>
                     }
-<span class="fc bfc" id="L393" title="All 2 branches covered.">                    if (current.startsWith(&quot;[&quot;)) {</span>
-<span class="fc" id="L394">                        Section parsedSection = parseSection(current);</span>
-<span class="pc bpc" id="L395" title="1 of 2 branches missed.">                        if (parsedSection != null) {</span>
-<span class="fc" id="L396">                            section = parsedSection.name();</span>
-<span class="fc" id="L397">                            subsection = parsedSection.subsection();</span>
+<span class="fc bfc" id="L394" title="All 2 branches covered.">                    if (current.startsWith(&quot;[&quot;)) {</span>
+<span class="fc" id="L395">                        Section parsedSection = parseSection(current);</span>
+<span class="pc bpc" id="L396" title="1 of 2 branches missed.">                        if (parsedSection != null) {</span>
+<span class="fc" id="L397">                            section = parsedSection.name();</span>
+<span class="fc" id="L398">                            subsection = parsedSection.subsection();</span>
                         }
                         continue;
                     }
-<span class="fc" id="L401">                    int separator = current.indexOf('=');</span>
-<span class="pc bpc" id="L402" title="1 of 2 branches missed.">                    if (separator &lt; 0) {</span>
-<span class="nc" id="L403">                        continue;</span>
+<span class="fc" id="L402">                    int separator = current.indexOf('=');</span>
+<span class="pc bpc" id="L403" title="1 of 2 branches missed.">                    if (separator &lt; 0) {</span>
+<span class="nc" id="L404">                        continue;</span>
                     }
-<span class="fc" id="L405">                    String key = current.substring(0, separator).strip().toLowerCase(Locale.ROOT);</span>
-<span class="fc" id="L406">                    String value = current.substring(separator + 1).strip();</span>
-<span class="pc bpc" id="L407" title="2 of 4 branches missed.">                    if (key.isEmpty() || value.isEmpty()) {</span>
-<span class="nc" id="L408">                        continue;</span>
+<span class="fc" id="L406">                    String key = current.substring(0, separator).strip().toLowerCase(Locale.ROOT);</span>
+<span class="fc" id="L407">                    String value = current.substring(separator + 1).strip();</span>
+<span class="pc bpc" id="L408" title="2 of 4 branches missed.">                    if (key.isEmpty() || value.isEmpty()) {</span>
+<span class="nc" id="L409">                        continue;</span>
                     }
-<span class="fc" id="L410">                    String unquoted = unquote(value);</span>
-<span class="fc bfc" id="L411" title="All 6 branches covered.">                    if (CORE_SECTION.equals(section) &amp;&amp; subsection == null &amp;&amp; EXCLUDES_FILE_KEY.equals(key)) {</span>
-<span class="fc" id="L412">                        excludesFileValues.add(unquoted);</span>
-<span class="pc bpc" id="L413" title="2 of 6 branches missed.">                    } else if (INCLUDE_SECTION.equals(section) &amp;&amp; subsection == null &amp;&amp; INCLUDE_PATH_KEY.equals(key)) {</span>
-<span class="fc" id="L414">                        resolveInclude(unquoted, file).ifPresent(included -&gt; parseFile(included, excludesFileValues, includeChain, depth + 1));</span>
+<span class="fc" id="L411">                    String unquoted = unquote(value);</span>
+<span class="fc bfc" id="L412" title="All 6 branches covered.">                    if (CORE_SECTION.equals(section) &amp;&amp; subsection == null &amp;&amp; EXCLUDES_FILE_KEY.equals(key)) {</span>
+<span class="fc" id="L413">                        excludesFileValues.add(unquoted);</span>
+<span class="pc bpc" id="L414" title="2 of 6 branches missed.">                    } else if (INCLUDE_SECTION.equals(section) &amp;&amp; subsection == null &amp;&amp; INCLUDE_PATH_KEY.equals(key)) {</span>
+<span class="fc" id="L415">                        resolveInclude(unquoted, file).ifPresent(included -&gt; parseFile(included, excludesFileValues, includeChain, depth + 1));</span>
                     }
-<span class="fc" id="L416">                }</span>
-<span class="nc" id="L417">            } catch (IOException e) {</span>
+<span class="fc" id="L417">                }</span>
+<span class="nc" id="L418">            } catch (IOException e) {</span>
                 // unreadable configuration files are ignored like git does
             } finally {
-<span class="fc" id="L420">                includeChain.remove(canonical);</span>
+<span class="fc" id="L421">                includeChain.remove(canonical);</span>
             }
-<span class="fc" id="L422">        }</span>
+<span class="fc" id="L423">        }</span>
 
         /**
          * Parses a section header.
@@ -427,30 +428,30 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the parsed section or {@code null} if the line is not a valid section header.
          */
         private Section parseSection(final String line) {
-<span class="fc" id="L430">            int end = line.indexOf(']');</span>
-<span class="pc bpc" id="L431" title="1 of 2 branches missed.">            if (end &lt; 0) {</span>
-<span class="nc" id="L432">                return null;</span>
+<span class="fc" id="L431">            int end = line.indexOf(']');</span>
+<span class="pc bpc" id="L432" title="1 of 2 branches missed.">            if (end &lt; 0) {</span>
+<span class="nc" id="L433">                return null;</span>
             }
-<span class="fc" id="L434">            String inner = line.substring(1, end).strip();</span>
-<span class="fc" id="L435">            int quote = inner.indexOf(QUOTE);</span>
+<span class="fc" id="L435">            String inner = line.substring(1, end).strip();</span>
+<span class="fc" id="L436">            int quote = inner.indexOf(QUOTE);</span>
             String name;
-<span class="fc" id="L437">            String subsection = null;</span>
-<span class="fc bfc" id="L438" title="All 2 branches covered.">            if (quote &gt;= 0) {</span>
-<span class="fc" id="L439">                name = inner.substring(0, quote).strip();</span>
-<span class="fc" id="L440">                int close = inner.indexOf(QUOTE, quote + 1);</span>
-<span class="pc bpc" id="L441" title="1 of 2 branches missed.">                if (close &gt;= 0) {</span>
-<span class="fc" id="L442">                    subsection = inner.substring(quote + 1, close);</span>
+<span class="fc" id="L438">            String subsection = null;</span>
+<span class="fc bfc" id="L439" title="All 2 branches covered.">            if (quote &gt;= 0) {</span>
+<span class="fc" id="L440">                name = inner.substring(0, quote).strip();</span>
+<span class="fc" id="L441">                int close = inner.indexOf(QUOTE, quote + 1);</span>
+<span class="pc bpc" id="L442" title="1 of 2 branches missed.">                if (close &gt;= 0) {</span>
+<span class="fc" id="L443">                    subsection = inner.substring(quote + 1, close);</span>
                 }
-<span class="fc" id="L444">            } else {</span>
-<span class="fc" id="L445">                int dot = inner.indexOf('.');</span>
-<span class="pc bpc" id="L446" title="1 of 2 branches missed.">                if (dot &gt;= 0) {</span>
-<span class="nc" id="L447">                    name = inner.substring(0, dot).strip();</span>
-<span class="nc" id="L448">                    subsection = inner.substring(dot + 1).strip();</span>
+<span class="fc" id="L445">            } else {</span>
+<span class="fc" id="L446">                int dot = inner.indexOf('.');</span>
+<span class="pc bpc" id="L447" title="1 of 2 branches missed.">                if (dot &gt;= 0) {</span>
+<span class="nc" id="L448">                    name = inner.substring(0, dot).strip();</span>
+<span class="nc" id="L449">                    subsection = inner.substring(dot + 1).strip();</span>
                 } else {
-<span class="fc" id="L450">                    name = inner;</span>
+<span class="fc" id="L451">                    name = inner;</span>
                 }
             }
-<span class="pc bpc" id="L453" title="1 of 2 branches missed.">            return name.isEmpty() ? null : new Section(name.toLowerCase(Locale.ROOT), subsection);</span>
+<span class="pc bpc" id="L454" title="1 of 2 branches missed.">            return name.isEmpty() ? null : new Section(name.toLowerCase(Locale.ROOT), subsection);</span>
         }
 
         /**
@@ -460,8 +461,8 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the file to include or an empty Optional if it can not be resolved.
          */
         private Optional&lt;File&gt; resolveInclude(final String value, final File includingFile) {
-<span class="pc bpc" id="L463" title="1 of 2 branches missed.">            File base = includingFile == null ? null : includingFile.getParentFile();</span>
-<span class="fc" id="L464">            return resolve(value, base);</span>
+<span class="pc bpc" id="L464" title="1 of 2 branches missed.">            File base = includingFile == null ? null : includingFile.getParentFile();</span>
+<span class="fc" id="L465">            return resolve(value, base);</span>
         }
 
         /**
@@ -470,7 +471,7 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the configured file or an empty Optional if it can not be resolved.
          */
         private Optional&lt;File&gt; resolveExcludesFile(final String value) {
-<span class="fc" id="L473">            return resolve(value, cwd);</span>
+<span class="fc" id="L474">            return resolve(value, cwd);</span>
         }
 
         /**
@@ -487,17 +488,17 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the resolved file or an empty Optional if the value can not be resolved.
          */
         private Optional&lt;File&gt; resolve(final String value, final File base) {
-<span class="fc bfc" id="L490" title="All 2 branches covered.">            if (isHomePrefixed(value)) {</span>
-<span class="fc" id="L491">                return expandHome(value);</span>
+<span class="fc bfc" id="L491" title="All 2 branches covered.">            if (isHomePrefixed(value)) {</span>
+<span class="fc" id="L492">                return expandHome(value);</span>
             }
-<span class="pc bpc" id="L493" title="1 of 2 branches missed.">            if (value.startsWith(&quot;~&quot;)) {</span>
-<span class="nc" id="L494">                return Optional.empty();</span>
+<span class="pc bpc" id="L494" title="1 of 2 branches missed.">            if (value.startsWith(&quot;~&quot;)) {</span>
+<span class="nc" id="L495">                return Optional.empty();</span>
             }
-<span class="fc" id="L496">            File path = new File(value);</span>
-<span class="pc bpc" id="L497" title="1 of 4 branches missed.">            if (!path.isAbsolute() &amp;&amp; base != null) {</span>
-<span class="fc" id="L498">                path = new File(base, value);</span>
+<span class="fc" id="L497">            File path = new File(value);</span>
+<span class="pc bpc" id="L498" title="1 of 4 branches missed.">            if (!path.isAbsolute() &amp;&amp; base != null) {</span>
+<span class="fc" id="L499">                path = new File(base, value);</span>
             }
-<span class="fc" id="L500">            return Optional.of(path);</span>
+<span class="fc" id="L501">            return Optional.of(path);</span>
         }
 
         /**
@@ -507,7 +508,7 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return {@code true} if the value starts with a home directory prefix.
          */
         private boolean isHomePrefixed(final String value) {
-<span class="fc bfc" id="L510" title="All 4 branches covered.">            return value.startsWith(homePrefix) || value.startsWith(homeAlternatePrefix);</span>
+<span class="fc bfc" id="L511" title="All 4 branches covered.">            return value.startsWith(homePrefix) || value.startsWith(homeAlternatePrefix);</span>
         }
 
         /**
@@ -517,12 +518,12 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the expanded file or an empty Optional if no home directory is defined.
          */
         private Optional&lt;File&gt; expandHome(final String value) {
-<span class="pc bpc" id="L520" title="2 of 4 branches missed.">            if (home == null || home.isEmpty()) {</span>
-<span class="nc" id="L521">                return Optional.empty();</span>
+<span class="pc bpc" id="L521" title="2 of 4 branches missed.">            if (home == null || home.isEmpty()) {</span>
+<span class="nc" id="L522">                return Optional.empty();</span>
             }
-<span class="fc bfc" id="L523" title="All 2 branches covered.">            String rest = value.startsWith(homePrefix) ? value.substring(homePrefix.length())</span>
-<span class="fc" id="L524">                    : value.substring(homeAlternatePrefix.length());</span>
-<span class="fc" id="L525">            return Optional.of(new File(home, rest));</span>
+<span class="fc bfc" id="L524" title="All 2 branches covered.">            String rest = value.startsWith(homePrefix) ? value.substring(homePrefix.length())</span>
+<span class="fc" id="L525">                    : value.substring(homeAlternatePrefix.length());</span>
+<span class="fc" id="L526">            return Optional.of(new File(home, rest));</span>
         }
 
         /**
@@ -531,11 +532,11 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the number of trailing backslashes.
          */
         private int trailingBackslashes(final String line) {
-<span class="fc" id="L534">            int count = 0;</span>
-<span class="pc bpc" id="L535" title="2 of 4 branches missed.">            for (int i = line.length() - 1; i &gt;= 0 &amp;&amp; line.charAt(i) == '\\'; i--) {</span>
-<span class="nc" id="L536">                count++;</span>
+<span class="fc" id="L535">            int count = 0;</span>
+<span class="pc bpc" id="L536" title="2 of 4 branches missed.">            for (int i = line.length() - 1; i &gt;= 0 &amp;&amp; line.charAt(i) == '\\'; i--) {</span>
+<span class="nc" id="L537">                count++;</span>
             }
-<span class="fc" id="L538">            return count;</span>
+<span class="fc" id="L539">            return count;</span>
         }
 
         /**
@@ -544,45 +545,45 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the unquoted value.
          */
         private String unquote(final String value) {
-<span class="pc bpc" id="L547" title="1 of 4 branches missed.">            if (!value.startsWith(QUOTE) || value.length() &lt; 2) {</span>
-<span class="fc" id="L548">                return value;</span>
+<span class="pc bpc" id="L548" title="1 of 4 branches missed.">            if (!value.startsWith(QUOTE) || value.length() &lt; 2) {</span>
+<span class="fc" id="L549">                return value;</span>
             }
-<span class="fc" id="L550">            StringBuilder result = new StringBuilder(value.length() - 2);</span>
-<span class="fc" id="L551">            int i = 1;</span>
-<span class="pc bpc" id="L552" title="1 of 2 branches missed.">            while (i &lt; value.length()) {</span>
-<span class="fc" id="L553">                char c = value.charAt(i);</span>
-<span class="pc bpc" id="L554" title="1 of 4 branches missed.">                if (c == ESCAPE.charAt(0) &amp;&amp; i + 1 &lt; value.length()) {</span>
-<span class="fc" id="L555">                    i++;</span>
-<span class="fc" id="L556">                    char escaped = value.charAt(i);</span>
-<span class="pc bpc" id="L557" title="5 of 6 branches missed.">                    switch (escaped) {</span>
+<span class="fc" id="L551">            StringBuilder result = new StringBuilder(value.length() - 2);</span>
+<span class="fc" id="L552">            int i = 1;</span>
+<span class="pc bpc" id="L553" title="1 of 2 branches missed.">            while (i &lt; value.length()) {</span>
+<span class="fc" id="L554">                char c = value.charAt(i);</span>
+<span class="pc bpc" id="L555" title="1 of 4 branches missed.">                if (c == ESCAPE.charAt(0) &amp;&amp; i + 1 &lt; value.length()) {</span>
+<span class="fc" id="L556">                    i++;</span>
+<span class="fc" id="L557">                    char escaped = value.charAt(i);</span>
+<span class="pc bpc" id="L558" title="5 of 6 branches missed.">                    switch (escaped) {</span>
                         case 'n':
-<span class="nc" id="L559">                            result.append('\n');</span>
-<span class="nc" id="L560">                            break;</span>
+<span class="nc" id="L560">                            result.append('\n');</span>
+<span class="nc" id="L561">                            break;</span>
                         case 't':
-<span class="nc" id="L562">                            result.append('\t');</span>
-<span class="nc" id="L563">                            break;</span>
+<span class="nc" id="L563">                            result.append('\t');</span>
+<span class="nc" id="L564">                            break;</span>
                         case 'b':
-<span class="nc" id="L565">                            result.append('\b');</span>
-<span class="nc" id="L566">                            break;</span>
+<span class="nc" id="L566">                            result.append('\b');</span>
+<span class="nc" id="L567">                            break;</span>
                         case '&quot;':
-<span class="nc" id="L568">                            result.append('&quot;');</span>
-<span class="nc" id="L569">                            break;</span>
+<span class="nc" id="L569">                            result.append('&quot;');</span>
+<span class="nc" id="L570">                            break;</span>
                         case '\\':
-<span class="nc" id="L571">                            result.append('\\');</span>
-<span class="nc" id="L572">                            break;</span>
+<span class="nc" id="L572">                            result.append('\\');</span>
+<span class="nc" id="L573">                            break;</span>
                         default:
                             // git keeps the backslash for unknown escape sequences
-<span class="fc" id="L575">                            result.append('\\').append(escaped);</span>
+<span class="fc" id="L576">                            result.append('\\').append(escaped);</span>
                             break;
                     }
-<span class="fc bfc" id="L578" title="All 2 branches covered.">                } else if (c == '&quot;') {</span>
-<span class="fc" id="L579">                    break;</span>
+<span class="fc bfc" id="L579" title="All 2 branches covered.">                } else if (c == '&quot;') {</span>
+<span class="fc" id="L580">                    break;</span>
                 } else {
-<span class="fc" id="L581">                    result.append(c);</span>
+<span class="fc" id="L582">                    result.append(c);</span>
                 }
-<span class="fc" id="L583">                i++;</span>
-<span class="fc" id="L584">            }</span>
-<span class="fc" id="L585">            return result.toString();</span>
+<span class="fc" id="L584">                i++;</span>
+<span class="fc" id="L585">            }</span>
+<span class="fc" id="L586">            return result.toString();</span>
         }
 
         /**
@@ -592,9 +593,9 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          */
         private File canonical(final File file) {
             try {
-<span class="fc" id="L595">                return file.getCanonicalFile();</span>
-<span class="nc" id="L596">            } catch (IOException e) {</span>
-<span class="nc" id="L597">                return file.getAbsoluteFile();</span>
+<span class="fc" id="L596">                return file.getCanonicalFile();</span>
+<span class="nc" id="L597">            } catch (IOException e) {</span>
+<span class="nc" id="L598">                return file.getAbsoluteFile();</span>
             }
         }
 
@@ -603,12 +604,12 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the XDG configuration file.
          */
         private static File xdgConfigFile() {
-<span class="fc" id="L606">            String xdgConfigHome = EnvVar.XDG_CONFIG_HOME.getValue();</span>
-<span class="fc" id="L607">            String home = homeDir();</span>
-<span class="pc bpc" id="L608" title="3 of 4 branches missed.">            File base = xdgConfigHome != null &amp;&amp; !xdgConfigHome.isEmpty()</span>
-<span class="nc" id="L609">                    ? new File(xdgConfigHome)</span>
-<span class="pc bpc" id="L610" title="1 of 2 branches missed.">                    : new File(home == null ? &quot;&quot; : home, &quot;.config&quot;);</span>
-<span class="fc" id="L611">            return new File(new File(base, &quot;git&quot;), &quot;config&quot;);</span>
+<span class="fc" id="L607">            String xdgConfigHome = EnvVar.XDG_CONFIG_HOME.getValue();</span>
+<span class="fc" id="L608">            String home = homeDir();</span>
+<span class="pc bpc" id="L609" title="3 of 4 branches missed.">            File base = xdgConfigHome != null &amp;&amp; !xdgConfigHome.isEmpty()</span>
+<span class="nc" id="L610">                    ? new File(xdgConfigHome)</span>
+<span class="pc bpc" id="L611" title="1 of 2 branches missed.">                    : new File(home == null ? &quot;&quot; : home, &quot;.config&quot;);</span>
+<span class="fc" id="L612">            return new File(new File(base, &quot;git&quot;), &quot;config&quot;);</span>
         }
 
         /**
@@ -616,8 +617,8 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the user configuration file.
          */
         private static File userConfigFile() {
-<span class="fc" id="L619">            String home = homeDir();</span>
-<span class="pc bpc" id="L620" title="1 of 2 branches missed.">            return new File(home == null ? &quot;&quot; : home, &quot;.gitconfig&quot;);</span>
+<span class="fc" id="L620">            String home = homeDir();</span>
+<span class="pc bpc" id="L621" title="1 of 2 branches missed.">            return new File(home == null ? &quot;&quot; : home, &quot;.gitconfig&quot;);</span>
         }
 
         /**
@@ -627,8 +628,8 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the global config file or {@code null} if the variable is not set.
          */
         private static File gitConfigGlobalFile() {
-<span class="fc" id="L630">            String value = EnvVar.GIT_CONFIG_GLOBAL.getValue();</span>
-<span class="pc bpc" id="L631" title="3 of 4 branches missed.">            return value == null || value.isEmpty() ? null : new File(value);</span>
+<span class="fc" id="L631">            String value = EnvVar.GIT_CONFIG_GLOBAL.getValue();</span>
+<span class="pc bpc" id="L632" title="3 of 4 branches missed.">            return value == null || value.isEmpty() ? null : new File(value);</span>
         }
 
         /**
@@ -638,7 +639,7 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @return the home directory or {@code null} if not defined.
          */
         private static String homeDir() {
-<span class="fc" id="L641">            return System.getProperty(&quot;user.home&quot;);</span>
+<span class="fc" id="L642">            return System.getProperty(&quot;user.home&quot;);</span>
         }
 
         /**
@@ -646,7 +647,7 @@ public class GitIgnoreBuilder extends AbstractFileProcessorBuilder {
          * @param name the lower cased section name.
          * @param subsection the subsection name or {@code null}.
          */
-<span class="fc" id="L649">        private record Section(String name, String subsection) {</span>
+<span class="fc" id="L650">        private record Section(String name, String subsection) {</span>
         }
     }
 }

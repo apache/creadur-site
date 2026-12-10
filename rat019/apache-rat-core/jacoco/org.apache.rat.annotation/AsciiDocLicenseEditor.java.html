@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AsciiDocLicenseEditor.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Apache Creadur RAT::Core</a> &gt; <a href="index.source.html" class="el_package">org.apache.rat.annotation</a> &gt; <span class="el_source">AsciiDocLicenseEditor.java</span></div><h1>AsciiDocLicenseEditor.java</h1><pre class="source lang-java linenums">/* SPDX-License-Identifier: Apache-2.0 */
+package org.apache.rat.annotation;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
+import java.io.Writer;
+import java.util.regex.Pattern;
+
+/** Preserves Hugo front matter and the native AsciiDoc header before inserting a block comment. */
+<span class="fc" id="L11">final class AsciiDocLicenseEditor implements LicenseEditor {</span>
+    /** Attribute entries, including empty values and attribute unsetting. */
+<span class="fc" id="L13">    private static final Pattern ATTRIBUTE = Pattern.compile(&quot;:!?[\\w-]+!?:.*&quot;);</span>
+
+    @Override
+    public boolean edit(final File document, final BufferedReader reader, final Writer writer, final String header) throws IOException {
+<span class="fc" id="L17">        String line = FrontMatterReader.copy(document, reader, writer);</span>
+<span class="fc bfc" id="L18" title="All 4 branches covered.">        boolean hasTitle = line != null &amp;&amp; line.startsWith(&quot;= &quot;);</span>
+<span class="fc bfc" id="L19" title="All 2 branches covered.">        if (hasTitle) {</span>
+<span class="fc" id="L20">            PlainLicenseEditor.writeLine(writer, line);</span>
+<span class="fc" id="L21">            line = reader.readLine();</span>
+        }
+<span class="fc" id="L23">        boolean continued = false;</span>
+        // A titled header may also contain author and revision lines. It ends at
+        // the first blank line; never search the body for further attributes.
+<span class="fc bfc" id="L26" title="All 10 branches covered.">        while (line != null &amp;&amp; !line.trim().isEmpty() &amp;&amp; !line.startsWith(&quot;== &quot;)</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">                &amp;&amp; (hasTitle || continued || ATTRIBUTE.matcher(line).matches())) {</span>
+<span class="fc" id="L28">            PlainLicenseEditor.writeLine(writer, line);</span>
+<span class="fc" id="L29">            continued = line.endsWith(&quot; \\&quot;);</span>
+<span class="fc" id="L30">            line = reader.readLine();</span>
+        }
+<span class="fc" id="L32">        writer.write(header);</span>
+<span class="fc" id="L33">        writer.write(System.lineSeparator());</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        if (line != null) {</span>
+<span class="fc" id="L35">            PlainLicenseEditor.writeLine(writer, line);</span>
+        }
+<span class="fc" id="L37">        PlainLicenseEditor.copyLines(reader, writer);</span>
+<span class="fc" id="L38">        return true;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

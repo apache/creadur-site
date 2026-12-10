@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JsonFrontMatterReader.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Apache Creadur RAT::Core</a> &gt; <a href="index.source.html" class="el_package">org.apache.rat.annotation</a> &gt; <span class="el_source">JsonFrontMatterReader.java</span></div><h1>JsonFrontMatterReader.java</h1><pre class="source lang-java linenums">/* SPDX-License-Identifier: Apache-2.0 */
+package org.apache.rat.annotation;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
+import java.io.Writer;
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+/** Finds the end of an initial JSON object without parsing its metadata values. */
+<span class="fc" id="L12">final class JsonFrontMatterReader {</span>
+    /** Closing delimiters expected for nested objects and arrays. */
+<span class="fc" id="L14">    private final Deque&lt;Character&gt; closingDelimiters = new ArrayDeque&lt;&gt;();</span>
+    /** Whether the current character belongs to a quoted string. */
+    private boolean inString;
+    /** Whether the next string character is escaped. */
+    private boolean escaped;
+
+    /** Copies the object, including its first line, stopping before the document body. */
+    void copy(final File document, final BufferedReader reader, final Writer writer, final String firstLine) throws IOException {
+<span class="fc" id="L22">        String line = firstLine;</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        while (line != null) {</span>
+<span class="fc" id="L24">            boolean complete = scanLine(document, line);</span>
+<span class="fc" id="L25">            PlainLicenseEditor.writeLine(writer, line);</span>
+<span class="fc bfc" id="L26" title="All 2 branches covered.">            if (complete) {</span>
+<span class="fc" id="L27">                writer.write(System.lineSeparator());</span>
+<span class="fc" id="L28">                return;</span>
+            }
+<span class="fc" id="L30">            line = reader.readLine();</span>
+<span class="fc" id="L31">        }</span>
+<span class="fc" id="L32">        throw new IOException(&quot;Unterminated JSON front matter in &quot; + document);</span>
+    }
+
+    private boolean scanLine(final File document, final String line) throws IOException {
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        for (int index = 0; index &lt; line.length(); index++) {</span>
+<span class="fc" id="L37">            char character = line.charAt(index);</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">            if (inString) {</span>
+<span class="fc" id="L39">                scanStringCharacter(character);</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">            } else if (character == '&quot;') {</span>
+<span class="fc" id="L41">                inString = true;</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">            } else if (character == '{') {</span>
+<span class="fc" id="L43">                closingDelimiters.push('}');</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">            } else if (character == '[') {</span>
+<span class="fc" id="L45">                closingDelimiters.push(']');</span>
+<span class="fc bfc" id="L46" title="All 4 branches covered.">            } else if ((character == '}' || character == ']')</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">                    &amp;&amp; closeDelimiter(document, character, line, index)) {</span>
+<span class="fc" id="L48">                return true;</span>
+            }
+        }
+        // JSON strings cannot span physical lines, even with a trailing backslash.
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (inString) {</span>
+<span class="fc" id="L53">            throw new IOException(&quot;Unterminated JSON string in front matter in &quot; + document);</span>
+        }
+<span class="fc" id="L55">        return false;</span>
+    }
+
+    private boolean closeDelimiter(final File document, final char character, final String line, final int index) throws IOException {
+<span class="pc bpc" id="L59" title="1 of 4 branches missed.">        if (closingDelimiters.isEmpty() || closingDelimiters.pop() != character) {</span>
+<span class="fc" id="L60">            throw new IOException(&quot;Mismatched delimiter in JSON front matter in &quot; + document);</span>
+        }
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        if (!closingDelimiters.isEmpty()) {</span>
+<span class="fc" id="L63">            return false;</span>
+        }
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        if (!line.substring(index + 1).trim().isEmpty()) {</span>
+<span class="fc" id="L66">            throw new IOException(&quot;Unexpected content after JSON front matter in &quot; + document);</span>
+        }
+<span class="fc" id="L68">        return true;</span>
+    }
+
+    private void scanStringCharacter(final char character) {
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        if (escaped) {</span>
+<span class="fc" id="L73">            escaped = false;</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        } else if (character == '\\') {</span>
+<span class="fc" id="L75">            escaped = true;</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        } else if (character == '&quot;') {</span>
+<span class="fc" id="L77">            inString = false;</span>
+        }
+<span class="fc" id="L79">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -38,10 +38,10 @@ import org.apache.commons.io.filefilter.NameFileFilter;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.rat.config.exclusion.ExclusionUtils;
 import org.apache.rat.config.exclusion.MatcherSet;
-import org.apache.rat.config.exclusion.plexus.MatchPattern;
-import org.apache.rat.config.exclusion.plexus.MatchPatterns;
 import org.apache.rat.document.DocumentName;
 import org.apache.rat.document.DocumentNameMatcher;
+import org.codehaus.plexus.util.MatchPattern;
+import org.codehaus.plexus.util.MatchPatterns;
 
 /**
  * Creates a List of {@link MatcherSet}s that represent the inclusions and exclusions of this file processor.
@@ -122,18 +122,19 @@ public abstract class AbstractFileProcessorBuilder {
 <span class="fc" id="L122">            String name = String.format(&quot;**/%s&quot;, fileName);</span>
 <span class="fc" id="L123">            String pattern = ExclusionUtils.qualifyPattern(root, name);</span>
 <span class="fc" id="L124">            MatcherSet matcherSet = new MatcherSet.Builder()</span>
-<span class="fc" id="L125">                    .addExcluded(new DocumentNameMatcher(name, MatchPatterns.from(root.getDirectorySeparator(), Collections.singletonList(pattern)), root))</span>
-<span class="fc" id="L126">            .build();</span>
-<span class="fc" id="L127">            LevelBuilder levelBuilder = levelBuilders.computeIfAbsent(0, k -&gt; new LevelBuilder());</span>
-<span class="fc" id="L128">            levelBuilder.add(matcherSet);</span>
+<span class="fc" id="L125">                    .addExcluded(new DocumentNameMatcher(name,</span>
+<span class="fc" id="L126">                            MatchPatterns.withSeparator(root.getDirectorySeparator(), Collections.singletonList(pattern)), root))</span>
+<span class="fc" id="L127">            .build();</span>
+<span class="fc" id="L128">            LevelBuilder levelBuilder = levelBuilders.computeIfAbsent(0, k -&gt; new LevelBuilder());</span>
+<span class="fc" id="L129">            levelBuilder.add(matcherSet);</span>
         }
 
-<span class="fc" id="L131">        checkDirectory(0, root, root, new NameFileFilter(fileName));</span>
+<span class="fc" id="L132">        checkDirectory(0, root, root, new NameFileFilter(fileName));</span>
 
-<span class="fc bfc" id="L133" title="All 2 branches covered.">        List&lt;MatcherSet&gt; result = levelBuilders.size() == 1 ? Collections.singletonList(levelBuilders.get(0).asMatcherSet())</span>
-<span class="fc" id="L134">            : createMatcherSetList();</span>
-<span class="fc" id="L135">        levelBuilders.clear();</span>
-<span class="fc" id="L136">        return result;</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">        List&lt;MatcherSet&gt; result = levelBuilders.size() == 1 ? Collections.singletonList(levelBuilders.get(0).asMatcherSet())</span>
+<span class="fc" id="L135">            : createMatcherSetList();</span>
+<span class="fc" id="L136">        levelBuilders.clear();</span>
+<span class="fc" id="L137">        return result;</span>
     }
 
     /**
@@ -145,21 +146,21 @@ public abstract class AbstractFileProcessorBuilder {
      * @return A matcher set based on the strings in the file.
      */
     protected MatcherSet process(final Consumer&lt;MatcherSet&gt; matcherSetConsumer, final DocumentName root, final DocumentName documentName) {
-<span class="fc" id="L148">        final MatcherSet.Builder matcherSetBuilder = new MatcherSet.Builder();</span>
-<span class="fc" id="L149">        final List&lt;String&gt; iterable = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L150">        ExclusionUtils.asIterator(documentName.asFile(), commentFilter)</span>
-<span class="fc" id="L151">                .map(entry -&gt; modifyEntry(matcherSetConsumer, documentName, entry).orElse(null))</span>
-<span class="fc" id="L152">                .filter(Objects::nonNull)</span>
-<span class="fc" id="L153">                .map(entry -&gt; ExclusionUtils.qualifyPattern(documentName, entry))</span>
-<span class="fc" id="L154">                .forEachRemaining(iterable::add);</span>
+<span class="fc" id="L149">        final MatcherSet.Builder matcherSetBuilder = new MatcherSet.Builder();</span>
+<span class="fc" id="L150">        final List&lt;String&gt; iterable = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L151">        ExclusionUtils.asIterator(documentName.asFile(), commentFilter)</span>
+<span class="fc" id="L152">                .map(entry -&gt; modifyEntry(matcherSetConsumer, documentName, entry).orElse(null))</span>
+<span class="fc" id="L153">                .filter(Objects::nonNull)</span>
+<span class="fc" id="L154">                .map(entry -&gt; ExclusionUtils.qualifyPattern(documentName, entry))</span>
+<span class="fc" id="L155">                .forEachRemaining(iterable::add);</span>
 
-<span class="fc" id="L156">        Set&lt;String&gt; included = new HashSet&lt;&gt;();</span>
-<span class="fc" id="L157">        Set&lt;String&gt; excluded = new HashSet&lt;&gt;();</span>
-<span class="fc" id="L158">        MatcherSet.Builder.segregateList(excluded, included, iterable);</span>
-<span class="fc" id="L159">        DocumentName displayName = DocumentName.builder(root).setName(documentName.getName()).build();</span>
-<span class="fc" id="L160">        matcherSetBuilder.addExcluded(displayName, excluded);</span>
-<span class="fc" id="L161">        matcherSetBuilder.addIncluded(displayName, included);</span>
-<span class="fc" id="L162">        return matcherSetBuilder.build();</span>
+<span class="fc" id="L157">        Set&lt;String&gt; included = new HashSet&lt;&gt;();</span>
+<span class="fc" id="L158">        Set&lt;String&gt; excluded = new HashSet&lt;&gt;();</span>
+<span class="fc" id="L159">        MatcherSet.Builder.segregateList(excluded, included, iterable);</span>
+<span class="fc" id="L160">        DocumentName displayName = DocumentName.builder(root).setName(documentName.getName()).build();</span>
+<span class="fc" id="L161">        matcherSetBuilder.addExcluded(displayName, excluded);</span>
+<span class="fc" id="L162">        matcherSetBuilder.addIncluded(displayName, included);</span>
+<span class="fc" id="L163">        return matcherSetBuilder.build();</span>
     }
 
     /**
@@ -170,17 +171,24 @@ public abstract class AbstractFileProcessorBuilder {
      * @param fileFilter the filter to detect processable files with.
      */
     private void checkDirectory(final int level, final DocumentName root, final DocumentName directory, final FileFilter fileFilter) {
-<span class="fc" id="L173">        File dirFile = directory.asFile();</span>
+<span class="fc" id="L174">        File dirFile = directory.asFile();</span>
         // find any instances of the file being processed (e.g. .gitignore) in this directory.
-<span class="fc bfc" id="L175" title="All 2 branches covered.">        for (File file : listFiles(dirFile, fileFilter)) {</span>
-<span class="fc" id="L176">            LevelBuilder levelBuilder = levelBuilders.computeIfAbsent(level, k -&gt; new LevelBuilder());</span>
-<span class="fc" id="L177">            levelBuilder.add(process(levelBuilder::add, root, DocumentName.builder(file).build()));</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">        for (File file : listFiles(dirFile, fileFilter)) {</span>
+<span class="fc" id="L177">            LevelBuilder levelBuilder = levelBuilders.computeIfAbsent(level, k -&gt; new LevelBuilder());</span>
+<span class="fc" id="L178">            levelBuilder.add(process(levelBuilder::add, root, DocumentName.builder(file).build()));</span>
         }
-        // find all the directories under this directory and add them.
-<span class="fc bfc" id="L180" title="All 2 branches covered.">        for (File dir : listFiles(dirFile, DirectoryFileFilter.DIRECTORY)) {</span>
-<span class="fc" id="L181">            checkDirectory(level + 1, root, DocumentName.builder(dir).setBaseName(directory.getBaseName()).build(), fileFilter);</span>
+        // find all the non-hidden directories under this directory and add them.
+        // Hidden directories (names starting with '.') are skipped because they are
+        // excluded by default (HIDDEN_DIR) and traversing into them can be extremely
+        // expensive when they contain large trees (e.g. git worktrees stored under
+        // .worktrees/ or .claude/). This applies to all SCM ignore processors
+        // (Bazaar, CSV, Git, HG).
+<span class="fc bfc" id="L186" title="All 2 branches covered.">        for (File dir : listFiles(dirFile, DirectoryFileFilter.DIRECTORY)) {</span>
+<span class="fc bfc" id="L187" title="All 2 branches covered.">            if (!ExclusionUtils.isHidden(dir.getName())) {</span>
+<span class="fc" id="L188">                checkDirectory(level + 1, root, DocumentName.builder(dir).setBaseName(directory.getBaseName()).build(), fileFilter);</span>
+            }
         }
-<span class="fc" id="L183">    }</span>
+<span class="fc" id="L191">    }</span>
 
     /**
      * Allows modification of the file entry to match the {@link MatchPattern} format.
@@ -190,7 +198,7 @@ public abstract class AbstractFileProcessorBuilder {
      * @return the modified string or an empty Optional to skip the string.
      */
     protected Optional&lt;String&gt; modifyEntry(final Consumer&lt;MatcherSet&gt; matcherSetConsumer, final DocumentName documentName, final String entry) {
-<span class="nc" id="L193">        return Optional.of(entry);</span>
+<span class="nc" id="L201">        return Optional.of(entry);</span>
     }
 
     /**
@@ -200,38 +208,38 @@ public abstract class AbstractFileProcessorBuilder {
      * @return an array of files. May be empty but will not be null.
      */
     protected File[] listFiles(final File dir, final FileFilter filter) {
-<span class="fc" id="L203">        File[] result = dir.listFiles(filter);</span>
-<span class="pc bpc" id="L204" title="1 of 2 branches missed.">        return result == null ? new File[0] : result;</span>
+<span class="fc" id="L211">        File[] result = dir.listFiles(filter);</span>
+<span class="pc bpc" id="L212" title="1 of 2 branches missed.">        return result == null ? new File[0] : result;</span>
     }
 
     protected LevelBuilder getLevelBuilder(final int level) {
-<span class="fc" id="L208">        return levelBuilders.computeIfAbsent(level, k -&gt; new LevelBuilder());</span>
+<span class="fc" id="L216">        return levelBuilders.computeIfAbsent(level, k -&gt; new LevelBuilder());</span>
     }
 
     /**
      * Manages the merging of {@link MatcherSet}s for the specified level.
      */
-<span class="fc" id="L214">    protected static final class LevelBuilder {</span>
+<span class="fc" id="L222">    protected static final class LevelBuilder {</span>
         /**
          * The list of MatcherSets that this builder produced.
          */
-<span class="fc" id="L218">        private final MatcherSet.Builder builder = new MatcherSet.Builder();</span>
+<span class="fc" id="L226">        private final MatcherSet.Builder builder = new MatcherSet.Builder();</span>
 
         /**
          * Adds a MatcherSet to this level.
          * @param matcherSet the matcher set to add.
          */
         public void add(final MatcherSet matcherSet) {
-<span class="fc" id="L225">            matcherSet.includes().ifPresent(builder::addIncluded);</span>
-<span class="fc" id="L226">            matcherSet.excludes().ifPresent(builder::addExcluded);</span>
-<span class="fc" id="L227">        }</span>
+<span class="fc" id="L233">            matcherSet.includes().ifPresent(builder::addIncluded);</span>
+<span class="fc" id="L234">            matcherSet.excludes().ifPresent(builder::addExcluded);</span>
+<span class="fc" id="L235">        }</span>
 
         /**
          * Constructs the MatcherSet for this level.
          * @return the MatcherSet.
          */
         public MatcherSet asMatcherSet() {
-<span class="fc" id="L234">            return builder.build();</span>
+<span class="fc" id="L242">            return builder.build();</span>
         }
     }
 }

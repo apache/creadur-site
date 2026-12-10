@@ -69,8 +69,8 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(java.lang.String,java.util.function.Predicate)" tabindex="0">DocumentNameMatcher(String, Predicate)</a></li>
 <li><a href="#%3Cinit%3E(java.lang.String,org.apache.rat.document.DocumentNameMatcher)" tabindex="0">DocumentNameMatcher(String, DocumentNameMatcher)</a></li>
-<li><a href="#%3Cinit%3E(java.lang.String,org.apache.rat.config.exclusion.plexus.MatchPatterns,org.apache.rat.document.DocumentName)" tabindex="0">DocumentNameMatcher(String, MatchPatterns, DocumentName)</a></li>
-<li><a href="#%3Cinit%3E(java.lang.String,org.apache.rat.config.exclusion.plexus.MatchPatterns)" tabindex="0">DocumentNameMatcher(String, MatchPatterns)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,org.codehaus.plexus.util.MatchPatterns,org.apache.rat.document.DocumentName)" tabindex="0">DocumentNameMatcher(String, MatchPatterns, DocumentName)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,org.codehaus.plexus.util.MatchPatterns)" tabindex="0">DocumentNameMatcher(String, MatchPatterns)</a></li>
 <li><a href="#%3Cinit%3E(java.lang.String,java.io.FileFilter)" tabindex="0">DocumentNameMatcher(String, FileFilter)</a></li>
 <li><a href="#%3Cinit%3E(java.io.FileFilter)" tabindex="0">DocumentNameMatcher(FileFilter)</a></li>
 </ol>
@@ -133,7 +133,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static final class&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="DocumentNameMatcher.MatchPatternsPredicate.html" class="type-name-link" title="class in org.apache.rat.document">DocumentNameMatcher.MatchPatternsPredicate</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">A DocumentName predicate that uses <a href="../config/exclusion/plexus/MatchPatterns.html" title="class in org.apache.rat.config.exclusion.plexus"><code>MatchPatterns</code></a>.</div>
+<div class="block">A DocumentName predicate that uses <code>MatchPatterns</code>.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final class&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="DocumentNameMatcher.NotPredicate.html" class="type-name-link" title="class in org.apache.rat.document">DocumentNameMatcher.NotPredicate</a></code></div>
@@ -187,21 +187,21 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Constructs a DocumentNameMatcher from a name and a DocumentName predicate.</div>
 </div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String,org.apache.rat.config.exclusion.plexus.MatchPatterns)" class="member-name-link">DocumentNameMatcher</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- <a href="../config/exclusion/plexus/MatchPatterns.html" title="class in org.apache.rat.config.exclusion.plexus">MatchPatterns</a>&nbsp;matchers)</code></div>
-<div class="col-last odd-row-color">
-<div class="block">Constructs a DocumentNameMatcher from a name and a MatcherPatterns object.</div>
-</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,org.apache.rat.config.exclusion.plexus.MatchPatterns,org.apache.rat.document.DocumentName)" class="member-name-link">DocumentNameMatcher</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- <a href="../config/exclusion/plexus/MatchPatterns.html" title="class in org.apache.rat.config.exclusion.plexus">MatchPatterns</a>&nbsp;patterns,
- <a href="DocumentName.html" title="class in org.apache.rat.document">DocumentName</a>&nbsp;basedir)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Constructs a DocumentNameMatcher from a name a MatchPatterns instance and the DocumentName for the base name.</div>
-</div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String,org.apache.rat.document.DocumentNameMatcher)" class="member-name-link">DocumentNameMatcher</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="DocumentNameMatcher.html" title="class in org.apache.rat.document">DocumentNameMatcher</a>&nbsp;delegate)</code></div>
 <div class="col-last odd-row-color">
 <div class="block">Constructs a DocumentNameMatcher from a name and a delegate DocumentNameMatcher.</div>
+</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,org.codehaus.plexus.util.MatchPatterns)" class="member-name-link">DocumentNameMatcher</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ org.codehaus.plexus.util.MatchPatterns&nbsp;matchers)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Constructs a DocumentNameMatcher from a name and a MatcherPatterns object.</div>
+</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String,org.codehaus.plexus.util.MatchPatterns,org.apache.rat.document.DocumentName)" class="member-name-link">DocumentNameMatcher</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ org.codehaus.plexus.util.MatchPatterns&nbsp;patterns,
+ <a href="DocumentName.html" title="class in org.apache.rat.document">DocumentName</a>&nbsp;basedir)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Constructs a DocumentNameMatcher from a name a MatchPatterns instance and the DocumentName for the base name.</div>
 </div>
 </div>
 </section>
@@ -348,11 +348,11 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="&lt;init&gt;(java.lang.String,org.apache.rat.config.exclusion.plexus.MatchPatterns,org.apache.rat.document.DocumentName)">
+<section class="detail" id="&lt;init&gt;(java.lang.String,org.codehaus.plexus.util.MatchPatterns,org.apache.rat.document.DocumentName)">
 <h3>DocumentNameMatcher</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">DocumentNameMatcher</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- <a href="../config/exclusion/plexus/MatchPatterns.html" title="class in org.apache.rat.config.exclusion.plexus">MatchPatterns</a>&nbsp;patterns,
+ org.codehaus.plexus.util.MatchPatterns&nbsp;patterns,
  <a href="DocumentName.html" title="class in org.apache.rat.document">DocumentName</a>&nbsp;basedir)</span></div>
 <div class="block">Constructs a DocumentNameMatcher from a name a MatchPatterns instance and the DocumentName for the base name.</div>
 <dl class="notes">
@@ -365,11 +365,11 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="&lt;init&gt;(java.lang.String,org.apache.rat.config.exclusion.plexus.MatchPatterns)">
+<section class="detail" id="&lt;init&gt;(java.lang.String,org.codehaus.plexus.util.MatchPatterns)">
 <h3>DocumentNameMatcher</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">DocumentNameMatcher</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- <a href="../config/exclusion/plexus/MatchPatterns.html" title="class in org.apache.rat.config.exclusion.plexus">MatchPatterns</a>&nbsp;matchers)</span></div>
+ org.codehaus.plexus.util.MatchPatterns&nbsp;matchers)</span></div>
 <div class="block">Constructs a DocumentNameMatcher from a name and a MatcherPatterns object.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
