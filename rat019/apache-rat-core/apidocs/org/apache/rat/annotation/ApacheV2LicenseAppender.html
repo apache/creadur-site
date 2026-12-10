@@ -66,6 +66,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getLicenseHeader(java.io.File)" tabindex="0">getLicenseHeader(File)</a></li>
+<li><a href="#getLicenseHeader(java.io.File,org.apache.rat.api.MetaData)" tabindex="0">getLicenseHeader(File, MetaData)</a></li>
 </ol>
 </li>
 </ol>
@@ -129,12 +130,18 @@ already.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the header text to insert into the file.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLicenseHeader(java.io.File,org.apache.rat.api.MetaData)" class="member-name-link">getLicenseHeader</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document,
+ <a href="../api/MetaData.html" title="class in org.apache.rat.api">MetaData</a>&nbsp;metaData)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Gets a header using detected metadata.</div>
+</div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.apache.rat.annotation.AbstractLicenseAppender">Methods inherited from class&nbsp;<a href="AbstractLicenseAppender.html#method-summary" title="class in org.apache.rat.annotation">AbstractLicenseAppender</a></h3>
-<code><a href="AbstractLicenseAppender.html#append(java.io.File)" title="append(File)">append</a>, <a href="AbstractLicenseAppender.html#getFirstLine(int)" title="getFirstLine(int)">getFirstLine</a>, <a href="AbstractLicenseAppender.html#getLastLine(int)" title="getLastLine(int)">getLastLine</a>, <a href="AbstractLicenseAppender.html#getLine(int,java.lang.String)" title="getLine(int, String)">getLine</a>, <a href="AbstractLicenseAppender.html#getType(java.io.File)" title="getType(File)">getType</a>, <a href="AbstractLicenseAppender.html#setOverwrite(boolean)" title="setOverwrite(boolean)">setOverwrite</a></code></div>
+<code><a href="AbstractLicenseAppender.html#append(java.io.File)" title="append(File)">append</a>, <a href="AbstractLicenseAppender.html#append(java.io.File,org.apache.rat.api.MetaData)" title="append(File, MetaData)">append</a>, <a href="AbstractLicenseAppender.html#getFirstLine(int)" title="getFirstLine(int)">getFirstLine</a>, <a href="AbstractLicenseAppender.html#getLastLine(int)" title="getLastLine(int)">getLastLine</a>, <a href="AbstractLicenseAppender.html#getLine(int,java.lang.String)" title="getLine(int, String)">getLine</a>, <a href="AbstractLicenseAppender.html#getType(java.io.File)" title="getType(File)">getType</a>, <a href="AbstractLicenseAppender.html#getType(java.io.File,org.apache.rat.api.MetaData)" title="getType(File, MetaData)">getType</a>, <a href="AbstractLicenseAppender.html#setOverwrite(boolean)" title="setOverwrite(boolean)">setOverwrite</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -194,6 +201,26 @@ the form &quot;Copyright 2008 Foo&quot;</div>
 <dd><code>document</code> - document to extract from.</dd>
 <dt>Returns:</dt>
 <dd>Get the license header of a document.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getLicenseHeader(java.io.File,org.apache.rat.api.MetaData)">
+<h3>getLicenseHeader</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getLicenseHeader</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document,
+ <a href="../api/MetaData.html" title="class in org.apache.rat.api">MetaData</a>&nbsp;metaData)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="AbstractLicenseAppender.html#getLicenseHeader(java.io.File,org.apache.rat.api.MetaData)">AbstractLicenseAppender</a></code></span></div>
+<div class="block">Gets a header using detected metadata. Defaults to the legacy formatting hook.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="AbstractLicenseAppender.html#getLicenseHeader(java.io.File,org.apache.rat.api.MetaData)">getLicenseHeader</a></code>&nbsp;in class&nbsp;<code><a href="AbstractLicenseAppender.html" title="class in org.apache.rat.annotation">AbstractLicenseAppender</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>document</code> - the source file.</dd>
+<dd><code>metaData</code> - detected metadata, or <code>null</code>.</dd>
+<dt>Returns:</dt>
+<dd>the formatted header.</dd>
 </dl>
 </div>
 </section>

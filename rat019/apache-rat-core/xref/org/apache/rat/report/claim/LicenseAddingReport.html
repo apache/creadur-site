@@ -60,7 +60,7 @@
 <a class="jxr_linenumber" name="L52" href="#L52">52</a>              <strong class="jxr_keyword">final</strong> File file = <strong class="jxr_keyword">new</strong> File(document.getName().getName());
 <a class="jxr_linenumber" name="L53" href="#L53">53</a>              <strong class="jxr_keyword">if</strong> (file.isFile()) {
 <a class="jxr_linenumber" name="L54" href="#L54">54</a>                  <strong class="jxr_keyword">try</strong> {
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>                      appender.append(file);
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>                      appender.append(file, document.getMetaData());
 <a class="jxr_linenumber" name="L56" href="#L56">56</a>                  } <strong class="jxr_keyword">catch</strong> (IOException e) {
 <a class="jxr_linenumber" name="L57" href="#L57">57</a>                      <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> <a name="RatException" href="../../../../../org/apache/rat/api/RatException.html#RatException">RatException</a>(e.getMessage(), e);
 <a class="jxr_linenumber" name="L58" href="#L58">58</a>                  }

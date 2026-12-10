@@ -159,7 +159,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Creates an iterable of Strings from a file of patterns.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../utils/ExtendedIterator.html" title="class in org.apache.rat.utils">ExtendedIterator</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static org.apache.commons.collections4.iterators.ExtendedIterator<wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#asIterator(java.io.File,java.util.function.Predicate)" class="member-name-link">asIterator</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;patternFile,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;commentFilters)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -191,7 +191,7 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#qualifyPattern(org.apache.rat.document.DocumentName,java.lang.String)" class="member-name-link">qualifyPattern</a><wbr>(<a href="../../document/DocumentName.html" title="class in org.apache.rat.document">DocumentName</a>&nbsp;documentName,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pattern)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Modifies the <a href="plexus/MatchPattern.html" title="class in org.apache.rat.config.exclusion.plexus"><code>MatchPattern</code></a> formatted <code>pattern</code> argument by expanding the pattern and
+<div class="block">Modifies the <code>MatchPattern</code> formatted <code>pattern</code> argument by expanding the pattern and
 by adjusting the pattern to include the basename from the <code>documentName</code> argument.</div>
 </div>
 </div>
@@ -316,7 +316,7 @@ if the line then starts with a commentPrefix string it is considered a comment a
 <section class="detail" id="asIterator(java.io.File,java.util.function.Predicate)">
 <h3>asIterator</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../utils/ExtendedIterator.html" title="class in org.apache.rat.utils">ExtendedIterator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">asIterator</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;patternFile,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">org.apache.commons.collections4.iterators.ExtendedIterator&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">asIterator</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;patternFile,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;commentFilters)</span></div>
 <div class="block">Creates an iterator of Strings from a file of patterns.
 Removes comment lines.</div>
@@ -362,6 +362,8 @@ Removes comment lines.</div>
 <dd><code>commentFilters</code> - A predicate returning <code>true</code> for non-comment lines.</dd>
 <dt>Returns:</dt>
 <dd>the iterable of Strings from the file.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../../ConfigurationException.html" title="class in org.apache.rat">ConfigurationException</a></code> - if given file is <code>null</code> or cannot be read.</dd>
 </dl>
 </div>
 </section>
@@ -387,7 +389,7 @@ Removes comment lines.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">qualifyPattern</span><wbr><span class="parameters">(<a href="../../document/DocumentName.html" title="class in org.apache.rat.document">DocumentName</a>&nbsp;documentName,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pattern)</span></div>
-<div class="block">Modifies the <a href="plexus/MatchPattern.html" title="class in org.apache.rat.config.exclusion.plexus"><code>MatchPattern</code></a> formatted <code>pattern</code> argument by expanding the pattern and
+<div class="block">Modifies the <code>MatchPattern</code> formatted <code>pattern</code> argument by expanding the pattern and
 by adjusting the pattern to include the basename from the <code>documentName</code> argument.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

@@ -92,7 +92,16 @@ loadScripts(document, 'script');</script>
 <li><a href="#addLicenseToVS2005solution()" tabindex="0">addLicenseToVS2005solution()</a></li>
 <li><a href="#addLicenseToVS2010ExpressSolution()" tabindex="0">addLicenseToVS2010ExpressSolution()</a></li>
 <li><a href="#addLicenseToVS2010SolutionWithBlankLine()" tabindex="0">addLicenseToVS2010SolutionWithBlankLine()</a></li>
-<li><a href="#addLicenseMarkdown()" tabindex="0">addLicenseMarkdown()</a></li>
+<li><a href="#addLicenseMarkdown(java.lang.String)" tabindex="0">addLicenseMarkdown(String)</a></li>
+<li><a href="#addLicenseMarkdownWithFrontMatter(boolean,java.lang.String)" tabindex="0">addLicenseMarkdownWithFrontMatter(boolean, String)</a></li>
+<li><a href="#addLicenseMarkdownWithFrontMatterAtEndOfFile(java.lang.String)" tabindex="0">addLicenseMarkdownWithFrontMatterAtEndOfFile(String)</a></li>
+<li><a href="#rejectMarkdownWithUnterminatedFrontMatter(boolean,java.lang.String)" tabindex="0">rejectMarkdownWithUnterminatedFrontMatter(boolean, String)</a></li>
+<li><a href="#addLicenseUsingMarkdownMetadata(java.lang.String)" tabindex="0">addLicenseUsingMarkdownMetadata(String)</a></li>
+<li><a href="#addLicenseUsingMarkupMetadata(java.lang.String,java.lang.String)" tabindex="0">addLicenseUsingMarkupMetadata(String, String)</a></li>
+<li><a href="#licenseAddingReportPassesDetectedMetadata()" tabindex="0">licenseAddingReportPassesDetectedMetadata()</a></li>
+<li><a href="#doNotGuessCommentSyntaxFromUnsupportedMetadata(java.lang.String)" tabindex="0">doNotGuessCommentSyntaxFromUnsupportedMetadata(String)</a></li>
+<li><a href="#retainMarkdownExtensionWhenMetadataIsGenericOrConflicting(java.lang.String)" tabindex="0">retainMarkdownExtensionWhenMetadataIsGenericOrConflicting(String)</a></li>
+<li><a href="#useTikaDocumentMetadataDuringInsertion()" tabindex="0">useTikaDocumentMetadataDuringInsertion()</a></li>
 <li><a href="#testOverwrite()" tabindex="0">testOverwrite()</a></li>
 <li><a href="#testExecutePermsPreserved()" tabindex="0">testExecutePermsPreserved()</a></li>
 </ol>
@@ -141,7 +150,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addLicenseMarkdown()" class="member-name-link">addLicenseMarkdown</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addLicenseMarkdown(java.lang.String)" class="member-name-link">addLicenseMarkdown</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;content)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addLicenseMarkdownWithFrontMatter(boolean,java.lang.String)" class="member-name-link">addLicenseMarkdownWithFrontMatter</a><wbr>(boolean&nbsp;overwrite,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;closingDelimiter)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addLicenseMarkdownWithFrontMatterAtEndOfFile(java.lang.String)" class="member-name-link">addLicenseMarkdownWithFrontMatterAtEndOfFile</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;content)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addLicenseToAPT()" class="member-name-link">addLicenseToAPT</a>()</code></div>
@@ -225,7 +241,27 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addLicenseToXMLWithoutDecl()" class="member-name-link">addLicenseToXMLWithoutDecl</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#fileWithBOM()" class="member-name-link">fileWithBOM</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addLicenseUsingMarkdownMetadata(java.lang.String)" class="member-name-link">addLicenseUsingMarkdownMetadata</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mediaType)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addLicenseUsingMarkupMetadata(java.lang.String,java.lang.String)" class="member-name-link">addLicenseUsingMarkupMetadata</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mediaType,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;extension)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#doNotGuessCommentSyntaxFromUnsupportedMetadata(java.lang.String)" class="member-name-link">doNotGuessCommentSyntaxFromUnsupportedMetadata</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mediaType)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#fileWithBOM()" class="member-name-link">fileWithBOM</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#licenseAddingReportPassesDetectedMetadata()" class="member-name-link">licenseAddingReportPassesDetectedMetadata</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rejectMarkdownWithUnterminatedFrontMatter(boolean,java.lang.String)" class="member-name-link">rejectMarkdownWithUnterminatedFrontMatter</a><wbr>(boolean&nbsp;overwrite,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;indentedDelimiter)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainMarkdownExtensionWhenMetadataIsGenericOrConflicting(java.lang.String)" class="member-name-link">retainMarkdownExtensionWhenMetadataIsGenericOrConflicting</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mediaType)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#testExecutePermsPreserved()" class="member-name-link">testExecutePermsPreserved</a>()</code></div>
@@ -233,6 +269,9 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#testOverwrite()" class="member-name-link">testOverwrite</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#useTikaDocumentMetadataDuringInsertion()" class="member-name-link">useTikaDocumentMetadataDuringInsertion</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -659,15 +698,152 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="addLicenseMarkdown()">
+<section class="detail" id="addLicenseMarkdown(java.lang.String)">
 <h3>addLicenseMarkdown</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="annotations">@Test
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addLicenseMarkdown</span>()
+<div class="member-signature"><span class="annotations">@ParameterizedTest
+@ValueSource(strings={"","# Heading\nText\n","# Heading\n---\nText\n","\n---\ntitle: Not front matter\n---\n"})
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addLicenseMarkdown</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;content)</span>
                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="addLicenseMarkdownWithFrontMatter(boolean,java.lang.String)">
+<h3>addLicenseMarkdownWithFrontMatter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@ParameterizedTest
+@CsvSource({"false,---","true,---","false,...","true,..."})
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addLicenseMarkdownWithFrontMatter</span><wbr><span class="parameters">(boolean&nbsp;overwrite,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;closingDelimiter)</span>
+                                       throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="addLicenseMarkdownWithFrontMatterAtEndOfFile(java.lang.String)">
+<h3>addLicenseMarkdownWithFrontMatterAtEndOfFile</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@ParameterizedTest
+@ValueSource(strings={"---\n---","---\n...","\ufeff---\n---\n","---\ntitle: Example\n---"})
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addLicenseMarkdownWithFrontMatterAtEndOfFile</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;content)</span>
+                                                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="rejectMarkdownWithUnterminatedFrontMatter(boolean,java.lang.String)">
+<h3>rejectMarkdownWithUnterminatedFrontMatter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@ParameterizedTest
+@CsvSource({"false,---","true,---","false,...","true,..."})
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">rejectMarkdownWithUnterminatedFrontMatter</span><wbr><span class="parameters">(boolean&nbsp;overwrite,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;indentedDelimiter)</span>
+                                               throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="addLicenseUsingMarkdownMetadata(java.lang.String)">
+<h3>addLicenseUsingMarkdownMetadata</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@ParameterizedTest
+@ValueSource(strings={"text/markdown","text/x-web-markdown","text/markdown; charset=UTF-8"})
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addLicenseUsingMarkdownMetadata</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mediaType)</span>
+                                     throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="addLicenseUsingMarkupMetadata(java.lang.String,java.lang.String)">
+<h3>addLicenseUsingMarkupMetadata</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@ParameterizedTest
+@CsvSource({"application/xml,xml","text/xml,xml","text/html,html"})
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addLicenseUsingMarkupMetadata</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mediaType,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;extension)</span>
+                                   throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="licenseAddingReportPassesDetectedMetadata()">
+<h3>licenseAddingReportPassesDetectedMetadata</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Test
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">licenseAddingReportPassesDetectedMetadata</span>()
+                                               throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="doNotGuessCommentSyntaxFromUnsupportedMetadata(java.lang.String)">
+<h3>doNotGuessCommentSyntaxFromUnsupportedMetadata</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@ParameterizedTest
+@ValueSource(strings={"text/plain","application/octet-stream"})
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">doNotGuessCommentSyntaxFromUnsupportedMetadata</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mediaType)</span>
+                                                    throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="retainMarkdownExtensionWhenMetadataIsGenericOrConflicting(java.lang.String)">
+<h3>retainMarkdownExtensionWhenMetadataIsGenericOrConflicting</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@ParameterizedTest
+@CsvSource({"text/plain","text/html"})
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">retainMarkdownExtensionWhenMetadataIsGenericOrConflicting</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mediaType)</span>
+                                                               throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="useTikaDocumentMetadataDuringInsertion()">
+<h3>useTikaDocumentMetadataDuringInsertion</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Test
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">useTikaDocumentMetadataDuringInsertion</span>()
+                                            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code></dd>
 </dl>
 </div>
 </section>

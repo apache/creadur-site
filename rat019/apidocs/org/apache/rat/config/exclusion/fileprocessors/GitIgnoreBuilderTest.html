@@ -74,6 +74,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#test_global_git_ignore_off()" tabindex="0">test_global_git_ignore_off()</a></li>
 <li><a href="#test_global_git_ignore_explicit_path()" tabindex="0">test_global_git_ignore_explicit_path()</a></li>
 <li><a href="#test_global_git_ignore_on_or_unset()" tabindex="0">test_global_git_ignore_on_or_unset()</a></li>
+<li><a href="#hiddenDirectoriesAreSkippedDuringWalk()" tabindex="0">hiddenDirectoriesAreSkippedDuringWalk()</a></li>
+<li><a href="#test_RAT_597()" tabindex="0">test_RAT_597()</a></li>
 </ol>
 </li>
 </ol>
@@ -131,45 +133,54 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#modifyEntryTest(org.apache.rat.document.DocumentName.FSInfo,java.lang.String,java.lang.String)" class="member-name-link">modifyEntryTest</a><wbr>(<a href="../../../document/DocumentName.FSInfo.html" title="class in org.apache.rat.document">DocumentName.FSInfo</a>&nbsp;fsInfo,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hiddenDirectoriesAreSkippedDuringWalk()" class="member-name-link">hiddenDirectoriesAreSkippedDuringWalk</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Test that hidden directories (names starting with '.') are skipped during the SCM ignore
+file discovery walk.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#modifyEntryTest(org.apache.rat.document.DocumentName.FSInfo,java.lang.String,java.lang.String)" class="member-name-link">modifyEntryTest</a><wbr>(<a href="../../../document/DocumentName.FSInfo.html" title="class in org.apache.rat.document">DocumentName.FSInfo</a>&nbsp;fsInfo,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;expected)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#processExampleFileTest()" class="member-name-link">processExampleFileTest</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_global_git_ignore_explicit_path()" class="member-name-link">test_global_git_ignore_explicit_path</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#processExampleFileTest()" class="member-name-link">processExampleFileTest</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_global_git_ignore_explicit_path()" class="member-name-link">test_global_git_ignore_explicit_path</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">An explicit path for <code>RAT_GIT_GLOBAL_IGNORE</code> uses that file deterministically instead of
 the machine's git configuration.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_global_git_ignore_off()" class="member-name-link">test_global_git_ignore_off</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_global_git_ignore_off()" class="member-name-link">test_global_git_ignore_off</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">A <code>false</code> value for <code>RAT_GIT_GLOBAL_IGNORE</code> disables the global git ignore so that
 a scan result does not depend on the machine's git configuration (reproducible CI/audits).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_global_git_ignore_on_or_unset()" class="member-name-link">test_global_git_ignore_on_or_unset</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_global_git_ignore_on_or_unset()" class="member-name-link">test_global_git_ignore_on_or_unset</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">A <code>null</code> or <code>true</code> value keeps the git-configuration resolution (RAT-578 default).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_global_gitignore()" class="member-name-link">test_global_gitignore</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_global_gitignore()" class="member-name-link">test_global_gitignore</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Test that exclusions from a global gitignore are also applied,
 see <a href="https://issues.apache.org/jira/browse/RAT-473">RAT-473</a> for details.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_global_gitignore_from_config()" class="member-name-link">test_global_gitignore_from_config</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_global_gitignore_from_config()" class="member-name-link">test_global_gitignore_from_config</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Test that exclusions from a global gitignore configured via
 <code>core.excludesFile</code> in a git configuration file are also applied,
 see <a href="https://issues.apache.org/jira/browse/RAT-578">RAT-578</a> for details.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_RAT_335()" class="member-name-link">test_RAT_335</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_RAT_335()" class="member-name-link">test_RAT_335</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_RAT_597()" class="member-name-link">test_RAT_597</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test_relative_excludesFile_resolved_once_at_root()" class="member-name-link">test_relative_excludesFile_resolved_once_at_root</a>()</code></div>
@@ -343,6 +354,39 @@ the machine's git configuration.</div>
 <div class="member-signature"><span class="annotations">@Test
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">test_global_git_ignore_on_or_unset</span>()</div>
 <div class="block">A <code>null</code> or <code>true</code> value keeps the git-configuration resolution (RAT-578 default).</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="hiddenDirectoriesAreSkippedDuringWalk()">
+<h3>hiddenDirectoriesAreSkippedDuringWalk</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Test
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">hiddenDirectoriesAreSkippedDuringWalk</span>()
+                                           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block">Test that hidden directories (names starting with '.') are skipped during the SCM ignore
+file discovery walk. Hidden directories are excluded by default via HIDDEN_DIR, so their
+SCM ignore files are irrelevant. This avoids expensive traversal of large trees (e.g.
+git worktrees stored under .worktrees/ or .claude/).
+See <a href="https://issues.apache.org/jira/browse/RAT-590">RAT-590</a>.</div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="test_RAT_597()">
+<h3>test_RAT_597</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Test
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">test_RAT_597</span>()
+                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
 </div>
 </section>
 </li>

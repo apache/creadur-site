@@ -20,6 +20,8 @@ package org.apache.rat.annotation;
 
 import java.io.File;
 
+import org.apache.rat.api.MetaData;
+
 /**
  * Add an Apache License V2 license header to a
  * document. This appender does not check for the
@@ -35,8 +37,8 @@ public class ApacheV2LicenseAppender extends AbstractLicenseAppender {
      * Create a license appender with the standard ASF license header.
      */
     public ApacheV2LicenseAppender() {
-<span class="fc" id="L38">        super();</span>
-<span class="fc" id="L39">    }</span>
+<span class="fc" id="L40">        super();</span>
+<span class="fc" id="L41">    }</span>
 
     /**
      * Create a license appender with the given copyright line. This should be of
@@ -44,45 +46,57 @@ public class ApacheV2LicenseAppender extends AbstractLicenseAppender {
      * @param copyright copyright line to add to the headers.
      */
     public ApacheV2LicenseAppender(final String copyright) {
-<span class="fc" id="L47">        this();</span>
-<span class="fc" id="L48">        this.copyright = copyright;</span>
-<span class="fc" id="L49">    }</span>
+<span class="fc" id="L49">        this();</span>
+<span class="fc" id="L50">        this.copyright = copyright;</span>
+<span class="fc" id="L51">    }</span>
 
     @Override
     public String getLicenseHeader(final File document) {
-<span class="fc" id="L53">        int type = getType(document);</span>
-<span class="fc" id="L54">        StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L55">        return formatLicenseHeader(getType(document));</span>
+    }
 
-<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (copyright == null) {</span>
-<span class="fc" id="L57">            sb.append(getFirstLine(type));</span>
-<span class="fc" id="L58">            sb.append(getLine(type, &quot;Licensed to the Apache Software Foundation (ASF) under one&quot;));</span>
-<span class="fc" id="L59">            sb.append(getLine(type, &quot;or more contributor license agreements.  See the NOTICE file&quot;));</span>
-<span class="fc" id="L60">            sb.append(getLine(type, &quot;distributed with this work for additional information&quot;));</span>
-<span class="fc" id="L61">            sb.append(getLine(type, &quot;regarding copyright ownership.  The ASF licenses this file&quot;));</span>
-<span class="fc" id="L62">            sb.append(getLine(type, &quot;to you under the Apache License, Version 2.0 (the&quot;));</span>
-<span class="fc" id="L63">            sb.append(getLine(type, &quot;\&quot;License\&quot;); you may not use this file except in compliance&quot;));</span>
-<span class="fc" id="L64">            sb.append(getLine(type, &quot;with the License.  You may obtain a copy of the License at&quot;));</span>
+    @Override
+    protected String getLicenseHeader(final File document, final MetaData metaData) {
+        // Preserve overrides of the public formatting hook for known extensions.
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        if (getType(document) == getType(document, metaData)) {</span>
+<span class="fc" id="L62">            return getLicenseHeader(document);</span>
+        }
+<span class="fc" id="L64">        return formatLicenseHeader(getType(document, metaData));</span>
+    }
+
+    private String formatLicenseHeader(final int type) {
+<span class="fc" id="L68">        StringBuilder sb = new StringBuilder();</span>
+
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (copyright == null) {</span>
+<span class="fc" id="L71">            sb.append(getFirstLine(type));</span>
+<span class="fc" id="L72">            sb.append(getLine(type, &quot;Licensed to the Apache Software Foundation (ASF) under one&quot;));</span>
+<span class="fc" id="L73">            sb.append(getLine(type, &quot;or more contributor license agreements.  See the NOTICE file&quot;));</span>
+<span class="fc" id="L74">            sb.append(getLine(type, &quot;distributed with this work for additional information&quot;));</span>
+<span class="fc" id="L75">            sb.append(getLine(type, &quot;regarding copyright ownership.  The ASF licenses this file&quot;));</span>
+<span class="fc" id="L76">            sb.append(getLine(type, &quot;to you under the Apache License, Version 2.0 (the&quot;));</span>
+<span class="fc" id="L77">            sb.append(getLine(type, &quot;\&quot;License\&quot;); you may not use this file except in compliance&quot;));</span>
+<span class="fc" id="L78">            sb.append(getLine(type, &quot;with the License.  You may obtain a copy of the License at&quot;));</span>
         } else {
-<span class="fc" id="L66">            sb.append(getFirstLine(type));</span>
-<span class="fc" id="L67">            sb.append(getLine(type, copyright));</span>
-<span class="fc" id="L68">            sb.append(getLine(type, &quot;&quot;));</span>
-<span class="fc" id="L69">            sb.append(getLine(type, &quot;Licensed under the Apache License, Version 2.0 (the \&quot;License\&quot;);&quot;));</span>
-<span class="fc" id="L70">            sb.append(getLine(type, &quot;you may not use this file except in compliance with the License.&quot;));</span>
-<span class="fc" id="L71">            sb.append(getLine(type, &quot;You may obtain a copy of the License at&quot;));</span>
+<span class="fc" id="L80">            sb.append(getFirstLine(type));</span>
+<span class="fc" id="L81">            sb.append(getLine(type, copyright));</span>
+<span class="fc" id="L82">            sb.append(getLine(type, &quot;&quot;));</span>
+<span class="fc" id="L83">            sb.append(getLine(type, &quot;Licensed under the Apache License, Version 2.0 (the \&quot;License\&quot;);&quot;));</span>
+<span class="fc" id="L84">            sb.append(getLine(type, &quot;you may not use this file except in compliance with the License.&quot;));</span>
+<span class="fc" id="L85">            sb.append(getLine(type, &quot;You may obtain a copy of the License at&quot;));</span>
         }
 
-<span class="fc" id="L74">        sb.append(getLine(type, &quot;&quot;));</span>
-<span class="fc" id="L75">        sb.append(getLine(type, &quot;  http://www.apache.org/licenses/LICENSE-2.0&quot;));</span>
-<span class="fc" id="L76">        sb.append(getLine(type, &quot;&quot;));</span>
-<span class="fc" id="L77">        sb.append(getLine(type, &quot;Unless required by applicable law or agreed to in writing,&quot;));</span>
-<span class="fc" id="L78">        sb.append(getLine(type, &quot;software distributed under the License is distributed on an&quot;));</span>
-<span class="fc" id="L79">        sb.append(getLine(type, &quot;\&quot;AS IS\&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY&quot;));</span>
-<span class="fc" id="L80">        sb.append(getLine(type, &quot;KIND, either express or implied.  See the License for the&quot;));</span>
-<span class="fc" id="L81">        sb.append(getLine(type, &quot;specific language governing permissions and limitations&quot;));</span>
-<span class="fc" id="L82">        sb.append(getLine(type, &quot;under the License.&quot;));</span>
-<span class="fc" id="L83">        sb.append(getLastLine(type));</span>
+<span class="fc" id="L88">        sb.append(getLine(type, &quot;&quot;));</span>
+<span class="fc" id="L89">        sb.append(getLine(type, &quot;  http://www.apache.org/licenses/LICENSE-2.0&quot;));</span>
+<span class="fc" id="L90">        sb.append(getLine(type, &quot;&quot;));</span>
+<span class="fc" id="L91">        sb.append(getLine(type, &quot;Unless required by applicable law or agreed to in writing,&quot;));</span>
+<span class="fc" id="L92">        sb.append(getLine(type, &quot;software distributed under the License is distributed on an&quot;));</span>
+<span class="fc" id="L93">        sb.append(getLine(type, &quot;\&quot;AS IS\&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY&quot;));</span>
+<span class="fc" id="L94">        sb.append(getLine(type, &quot;KIND, either express or implied.  See the License for the&quot;));</span>
+<span class="fc" id="L95">        sb.append(getLine(type, &quot;specific language governing permissions and limitations&quot;));</span>
+<span class="fc" id="L96">        sb.append(getLine(type, &quot;under the License.&quot;));</span>
+<span class="fc" id="L97">        sb.append(getLastLine(type));</span>
 
-<span class="fc" id="L85">        return sb.toString();</span>
+<span class="fc" id="L99">        return sb.toString();</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

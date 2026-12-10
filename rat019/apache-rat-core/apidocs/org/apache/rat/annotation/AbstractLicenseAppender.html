@@ -65,9 +65,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#append(java.io.File)" tabindex="0">append(File)</a></li>
+<li><a href="#append(java.io.File,org.apache.rat.api.MetaData)" tabindex="0">append(File, MetaData)</a></li>
+<li><a href="#getType(java.io.File,org.apache.rat.api.MetaData)" tabindex="0">getType(File, MetaData)</a></li>
 <li><a href="#getType(java.io.File)" tabindex="0">getType(File)</a></li>
 <li><a href="#setOverwrite(boolean)" tabindex="0">setOverwrite(boolean)</a></li>
 <li><a href="#getLicenseHeader(java.io.File)" tabindex="0">getLicenseHeader(File)</a></li>
+<li><a href="#getLicenseHeader(java.io.File,org.apache.rat.api.MetaData)" tabindex="0">getLicenseHeader(File, MetaData)</a></li>
 <li><a href="#getFirstLine(int)" tabindex="0">getFirstLine(int)</a></li>
 <li><a href="#getLastLine(int)" tabindex="0">getLastLine(int)</a></li>
 <li><a href="#getLine(int,java.lang.String)" tabindex="0">getLine(int, String)</a></li>
@@ -110,7 +113,7 @@ already.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">AbstractLicenseAppender</a>()</code></div>
 <div class="col-last even-row-color">
-<div class="block">Constructor</div>
+<div class="block">Constructor.</div>
 </div>
 </div>
 </section>
@@ -131,38 +134,53 @@ already.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Append the default license header to the supplied document.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFirstLine(int)" class="member-name-link">getFirstLine</a><wbr>(int&nbsp;type)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#append(java.io.File,org.apache.rat.api.MetaData)" class="member-name-link">append</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document,
+ <a href="../api/MetaData.html" title="class in org.apache.rat.api">MetaData</a>&nbsp;metaData)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Get the first line of the license header formatted
-for the given type of file.</div>
+<div class="block">Appends a header using already detected content metadata when available.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLastLine(int)" class="member-name-link">getLastLine</a><wbr>(int&nbsp;type)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFirstLine(int)" class="member-name-link">getFirstLine</a><wbr>(int&nbsp;type)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Get the last line of the license header formatted
-for the given type of file.</div>
+<div class="block">Get the first line of the license header formatted for the given type.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getLicenseHeader(java.io.File)" class="member-name-link">getLicenseHeader</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLastLine(int)" class="member-name-link">getLastLine</a><wbr>(int&nbsp;type)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get the last line of the license header formatted for the given type.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getLicenseHeader(java.io.File)" class="member-name-link">getLicenseHeader</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Gets the header text to insert into the file.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLicenseHeader(java.io.File,org.apache.rat.api.MetaData)" class="member-name-link">getLicenseHeader</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document,
+ <a href="../api/MetaData.html" title="class in org.apache.rat.api">MetaData</a>&nbsp;metaData)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Gets a header using detected metadata.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLine(int,java.lang.String)" class="member-name-link">getLine</a><wbr>(int&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;content)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Get a line of the license header formatted
-for the given type of file.</div>
+<div class="block">Get a line of the license header formatted for the given type.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getType(java.io.File)" class="member-name-link">getType</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Detect the type of document.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setOverwrite(boolean)" class="member-name-link">setOverwrite</a><wbr>(boolean&nbsp;overwrite)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getType(java.io.File,org.apache.rat.api.MetaData)" class="member-name-link">getType</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document,
+ <a href="../api/MetaData.html" title="class in org.apache.rat.api">MetaData</a>&nbsp;metaData)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Resolves supported types using extensions first, then specific detected MIME types.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setOverwrite(boolean)" class="member-name-link">setOverwrite</a><wbr>(boolean&nbsp;overwrite)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Set the force flag on this appender.</div>
 </div>
 </div>
@@ -187,7 +205,7 @@ for the given type of file.</div>
 <h3>AbstractLicenseAppender</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AbstractLicenseAppender</span>()</div>
-<div class="block">Constructor</div>
+<div class="block">Constructor.</div>
 </div>
 </section>
 </li>
@@ -216,17 +234,52 @@ for the given type of file.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="append(java.io.File,org.apache.rat.api.MetaData)">
+<h3>append</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">append</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document,
+ <a href="../api/MetaData.html" title="class in org.apache.rat.api">MetaData</a>&nbsp;metaData)</span>
+            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block">Appends a header using already detected content metadata when available.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>document</code> - the file to edit.</dd>
+<dd><code>metaData</code> - metadata from document analysis, or <code>null</code>.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if reading or writing fails.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getType(java.io.File,org.apache.rat.api.MetaData)">
+<h3>getType</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getType</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document,
+ <a href="../api/MetaData.html" title="class in org.apache.rat.api">MetaData</a>&nbsp;metaData)</span></div>
+<div class="block">Resolves supported types using extensions first, then specific detected MIME types.
+Generic text/plain cannot determine the required comment syntax.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>document</code> - the source file.</dd>
+<dd><code>metaData</code> - detected metadata, or <code>null</code>.</dd>
+<dt>Returns:</dt>
+<dd>the stable legacy type ID, or zero for an unknown type.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getType(java.io.File)">
 <h3>getType</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getType</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document)</span></div>
-<div class="block">Detect the type of document.</div>
+<div class="block">Detect the type of document. IDs remain stable independently of enum ordering.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>document</code> - to retrieve type from.</dd>
 <dt>Returns:</dt>
-<dd>not null
-TODO use existing mechanism to detect the type of a file and record it in the report output, thus we will not need this duplication here.</dd>
+<dd>the stable legacy type ID, or zero for an unknown type.</dd>
 </dl>
 </div>
 </section>
@@ -262,17 +315,33 @@ new files will be created alongside the existing files.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="getLicenseHeader(java.io.File,org.apache.rat.api.MetaData)">
+<h3>getLicenseHeader</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getLicenseHeader</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;document,
+ <a href="../api/MetaData.html" title="class in org.apache.rat.api">MetaData</a>&nbsp;metaData)</span></div>
+<div class="block">Gets a header using detected metadata. Defaults to the legacy formatting hook.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>document</code> - the source file.</dd>
+<dd><code>metaData</code> - detected metadata, or <code>null</code>.</dd>
+<dt>Returns:</dt>
+<dd>the formatted header.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getFirstLine(int)">
 <h3>getFirstLine</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getFirstLine</span><wbr><span class="parameters">(int&nbsp;type)</span></div>
-<div class="block">Get the first line of the license header formatted
-for the given type of file.</div>
+<div class="block">Get the first line of the license header formatted for the given type.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>type</code> - the type of file, see the TYPE_* constants</dd>
+<dd><code>type</code> - the stable ID returned by <a href="#getType(java.io.File)"><code>getType(File)</code></a>.</dd>
 <dt>Returns:</dt>
-<dd>not null</dd>
+<dd>the opening comment line, or an empty string.</dd>
 </dl>
 </div>
 </section>
@@ -282,13 +351,12 @@ for the given type of file.</div>
 <h3>getLastLine</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getLastLine</span><wbr><span class="parameters">(int&nbsp;type)</span></div>
-<div class="block">Get the last line of the license header formatted
-for the given type of file.</div>
+<div class="block">Get the last line of the license header formatted for the given type.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>type</code> - the type of file, see the TYPE_* constants</dd>
+<dd><code>type</code> - the stable ID returned by <a href="#getType(java.io.File)"><code>getType(File)</code></a>.</dd>
 <dt>Returns:</dt>
-<dd>not null</dd>
+<dd>the closing comment line, or an empty string.</dd>
 </dl>
 </div>
 </section>
@@ -299,14 +367,13 @@ for the given type of file.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getLine</span><wbr><span class="parameters">(int&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;content)</span></div>
-<div class="block">Get a line of the license header formatted
-for the given type of file.</div>
+<div class="block">Get a line of the license header formatted for the given type.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>type</code> - the type of file, see the TYPE_* constants.</dd>
+<dd><code>type</code> - the stable ID returned by <a href="#getType(java.io.File)"><code>getType(File)</code></a>.</dd>
 <dd><code>content</code> - the content for this line.</dd>
 <dt>Returns:</dt>
-<dd>not null</dd>
+<dd>the formatted line, or an empty string for an unknown type.</dd>
 </dl>
 </div>
 </section>
