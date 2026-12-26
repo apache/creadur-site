@@ -214,7 +214,12 @@ If the <code>name</code> is <code>null</code> an empty string is used.
 <h3>setName</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DocumentName.Builder.html" title="class in org.apache.rat.document">DocumentName.Builder</a></span>&nbsp;<span class="element-name">setName</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;file)</span></div>
-<div class="block">Sets the properties from the file. Will reset the baseName appropriately.</div>
+<div class="block">Sets the properties from the file.
+<ul>
+<li>If the file is a directory it is its own basename</li>
+<li>If the file has no parent file then the file will be its own the basename.</li>
+<li>Otherwise the parent directory will be the basename.</li>
+</ul></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>file</code> - the file to set the properties from.</dd>

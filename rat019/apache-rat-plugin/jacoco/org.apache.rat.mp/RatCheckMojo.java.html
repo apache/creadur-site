@@ -143,8 +143,9 @@ public class RatCheckMojo extends AbstractRatMojo {
 <span class="nc" id="L143">    }</span>
 
     /**
-     * Will ignore RAT errors and display a log message if any. Its use is NOT
-     * RECOMMENDED, but quite convenient on occasion.
+     * Whether to only log a message, instead of failing the build, when a counter exceeds its limits.
+     * Errors while scanning, such as a file that cannot be read, still fail the build.
+     * Its use is NOT RECOMMENDED, but quite convenient on occasion.
      *
      * @since 0.9
      */
@@ -161,34 +162,34 @@ public class RatCheckMojo extends AbstractRatMojo {
     @Parameter(property = &quot;rat.consoleOutput&quot;, defaultValue = &quot;true&quot;)
     private boolean consoleOutput;
 
-<span class="fc" id="L164">    RatCheckMojo() {</span>
+<span class="fc" id="L165">    RatCheckMojo() {</span>
         // empty to allow object instantiation in tests
-<span class="fc" id="L166">    }</span>
+<span class="fc" id="L167">    }</span>
 
     // VISIBLE FOR TESTING
-<span class="fc" id="L169">    RatCheckMojo(final MavenProject project) {</span>
-<span class="fc" id="L170">        this.project = project;</span>
-<span class="fc" id="L171">    }</span>
+<span class="fc" id="L170">    RatCheckMojo(final MavenProject project) {</span>
+<span class="fc" id="L171">        this.project = project;</span>
+<span class="fc" id="L172">    }</span>
 
     @Override
     protected ReportConfiguration getConfiguration() throws MojoExecutionException {
-<span class="fc" id="L175">        ReportConfiguration result = super.getConfiguration();</span>
-<span class="fc bfc" id="L176" title="All 2 branches covered.">        if (numUnapprovedLicenses &gt; 0) {</span>
-<span class="fc" id="L177">            result.getClaimValidator().setMax(ClaimStatistic.Counter.UNAPPROVED, numUnapprovedLicenses);</span>
+<span class="fc" id="L176">        ReportConfiguration result = super.getConfiguration();</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">        if (numUnapprovedLicenses &gt; 0) {</span>
+<span class="fc" id="L178">            result.getClaimValidator().setMax(ClaimStatistic.Counter.UNAPPROVED, numUnapprovedLicenses);</span>
         }
-<span class="fc" id="L179">        result.addExcludedCollection(StandardCollection.MAVEN);</span>
-<span class="pc bpc" id="L180" title="1 of 2 branches missed.">        if (StandardCollection.MAVEN.fileProcessorBuilder().hasNext()) {</span>
-<span class="nc" id="L181">            result.addExcludedFileProcessor(StandardCollection.MAVEN);</span>
+<span class="fc" id="L180">        result.addExcludedCollection(StandardCollection.MAVEN);</span>
+<span class="pc bpc" id="L181" title="1 of 2 branches missed.">        if (StandardCollection.MAVEN.fileProcessorBuilder().hasNext()) {</span>
+<span class="nc" id="L182">            result.addExcludedFileProcessor(StandardCollection.MAVEN);</span>
         }
-<span class="pc bpc" id="L183" title="1 of 2 branches missed.">        if (StandardCollection.MAVEN.hasStaticDocumentNameMatcher()) {</span>
-<span class="nc" id="L184">            StandardCollection.MAVEN.staticDocumentNameMatcher();</span>
+<span class="pc bpc" id="L184" title="1 of 2 branches missed.">        if (StandardCollection.MAVEN.hasStaticDocumentNameMatcher()) {</span>
+<span class="nc" id="L185">            StandardCollection.MAVEN.staticDocumentNameMatcher();</span>
         }
 
-<span class="fc" id="L187">        String buildDirAbsolutePath = new File(buildDirectory).getAbsolutePath();</span>
-<span class="pc" id="L188">        FileFilter buildFilter = f -&gt; f.getAbsolutePath().startsWith(buildDirAbsolutePath);</span>
-<span class="fc" id="L189">        result.addExcludedFilter(buildFilter);</span>
+<span class="fc" id="L188">        String buildDirAbsolutePath = new File(buildDirectory).getAbsolutePath();</span>
+<span class="pc" id="L189">        FileFilter buildFilter = f -&gt; f.getAbsolutePath().startsWith(buildDirAbsolutePath);</span>
+<span class="fc" id="L190">        result.addExcludedFilter(buildFilter);</span>
 
-<span class="fc" id="L191">        return result;</span>
+<span class="fc" id="L192">        return result;</span>
     }
 
         /**
@@ -201,74 +202,74 @@ public class RatCheckMojo extends AbstractRatMojo {
          */
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
-<span class="pc bpc" id="L204" title="1 of 2 branches missed.">        if (skip) {</span>
-<span class="nc" id="L205">            getLog().info(&quot;RAT will not execute since it is configured to be skipped via system property 'rat.skip'.&quot;);</span>
-<span class="nc" id="L206">            return;</span>
+<span class="pc bpc" id="L205" title="1 of 2 branches missed.">        if (skip) {</span>
+<span class="nc" id="L206">            getLog().info(&quot;RAT will not execute since it is configured to be skipped via system property 'rat.skip'.&quot;);</span>
+<span class="nc" id="L207">            return;</span>
         }
 
-<span class="pc bpc" id="L209" title="1 of 2 branches missed.">        if (getValues(Arg.OUTPUT_FILE).isEmpty()) {</span>
-<span class="nc" id="L210">            setArg(Arg.OUTPUT_FILE.option().getLongOpt(), defaultReportFile.getAbsolutePath());</span>
+<span class="pc bpc" id="L210" title="1 of 2 branches missed.">        if (getValues(Arg.OUTPUT_FILE).isEmpty()) {</span>
+<span class="nc" id="L211">            setArg(Arg.OUTPUT_FILE.option().getLongOpt(), defaultReportFile.getAbsolutePath());</span>
         }
 
-<span class="fc" id="L213">        try (Writer logWriter = DefaultLog.getInstance().asWriter()) {</span>
-<span class="fc" id="L214">            ReportConfiguration config = getConfiguration();</span>
-<span class="fc" id="L215">            logLicenses(config.getLicenses(LicenseFilter.ALL));</span>
-<span class="pc bpc" id="L216" title="1 of 2 branches missed.">            if (verbose) {</span>
-<span class="nc" id="L217">                config.reportExclusions(logWriter);</span>
+<span class="fc" id="L214">        try (Writer logWriter = DefaultLog.getInstance().asWriter()) {</span>
+<span class="fc" id="L215">            ReportConfiguration config = getConfiguration();</span>
+<span class="fc" id="L216">            logLicenses(config.getLicenses(LicenseFilter.ALL));</span>
+<span class="pc bpc" id="L217" title="1 of 2 branches missed.">            if (verbose) {</span>
+<span class="nc" id="L218">                config.reportExclusions(logWriter);</span>
             }
             try {
-<span class="fc" id="L220">                Reporter.Output output = new Reporter(config).execute();</span>
-<span class="pc bpc" id="L221" title="1 of 2 branches missed.">                if (verbose) {</span>
-<span class="nc" id="L222">                    output.writeSummary(logWriter);</span>
+<span class="fc" id="L221">                Reporter.Output output = new Reporter(config).execute();</span>
+<span class="pc bpc" id="L222" title="1 of 2 branches missed.">                if (verbose) {</span>
+<span class="nc" id="L223">                    output.writeSummary(logWriter);</span>
                 }
-<span class="fc" id="L224">                output.format(config);</span>
-<span class="fc" id="L225">                check(output);</span>
-<span class="fc" id="L226">            } catch (MojoFailureException e) {</span>
-<span class="fc" id="L227">                throw e;</span>
-<span class="nc" id="L228">            } catch (Exception e) {</span>
-<span class="nc" id="L229">                throw new MojoExecutionException(e.getMessage(), e);</span>
-<span class="fc" id="L230">            }</span>
-<span class="nc" id="L231">        } catch (IOException e) {</span>
-<span class="nc" id="L232">            DefaultLog.getInstance().warn(&quot;Unable to close writable log.&quot;, e);</span>
-<span class="fc" id="L233">        }</span>
-<span class="fc" id="L234">    }</span>
+<span class="fc" id="L225">                output.format(config);</span>
+<span class="fc" id="L226">                check(output);</span>
+<span class="fc" id="L227">            } catch (MojoFailureException e) {</span>
+<span class="fc" id="L228">                throw e;</span>
+<span class="fc" id="L229">            } catch (Exception e) {</span>
+<span class="fc" id="L230">                throw new MojoExecutionException(e.getMessage(), e);</span>
+<span class="fc" id="L231">            }</span>
+<span class="nc" id="L232">        } catch (IOException e) {</span>
+<span class="nc" id="L233">            DefaultLog.getInstance().warn(&quot;Unable to close writable log.&quot;, e);</span>
+<span class="fc" id="L234">        }</span>
+<span class="fc" id="L235">    }</span>
 
     protected void check(final Reporter.Output output) throws MojoFailureException {
-<span class="fc" id="L237">        ClaimStatistic statistics = output.getStatistic();</span>
-<span class="fc" id="L238">        ClaimValidator validator = output.getConfiguration().getClaimValidator();</span>
+<span class="fc" id="L238">        ClaimStatistic statistics = output.getStatistic();</span>
+<span class="fc" id="L239">        ClaimValidator validator = output.getConfiguration().getClaimValidator();</span>
         try {
-<span class="fc" id="L240">           output.writeSummary(DefaultLog.getInstance().asWriter(Log.Level.DEBUG));</span>
-<span class="fc bfc" id="L241" title="All 2 branches covered.">           if (validator.hasErrors()) {</span>
-<span class="fc" id="L242">               validator.logIssues(statistics);</span>
-<span class="pc bpc" id="L243" title="1 of 2 branches missed.">               if (consoleOutput &amp;&amp;</span>
-<span class="pc bpc" id="L244" title="1 of 2 branches missed.">                       !validator.isValid(ClaimStatistic.Counter.UNAPPROVED, statistics.getCounter(ClaimStatistic.Counter.UNAPPROVED))) {</span>
+<span class="fc" id="L241">           output.writeSummary(DefaultLog.getInstance().asWriter(Log.Level.DEBUG));</span>
+<span class="fc bfc" id="L242" title="All 2 branches covered.">           if (validator.hasErrors()) {</span>
+<span class="fc" id="L243">               validator.logIssues(statistics);</span>
+<span class="pc bpc" id="L244" title="1 of 2 branches missed.">               if (consoleOutput &amp;&amp;</span>
+<span class="pc bpc" id="L245" title="1 of 2 branches missed.">                       !validator.isValid(ClaimStatistic.Counter.UNAPPROVED, statistics.getCounter(ClaimStatistic.Counter.UNAPPROVED))) {</span>
                    try {
-<span class="fc" id="L246">                       ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
-<span class="fc" id="L247">                       output.format(StyleSheets.UNAPPROVED_LICENSES.getStyleSheet().ioSupplier(), () -&gt; baos);</span>
-<span class="fc" id="L248">                       getLog().warn(baos.toString(StandardCharsets.UTF_8));</span>
-<span class="nc" id="L249">                   } catch (RuntimeException rte) {</span>
-<span class="nc" id="L250">                       throw rte;</span>
-<span class="nc" id="L251">                   } catch (Exception e) {</span>
-<span class="nc" id="L252">                       getLog().warn(&quot;Unable to print the files with unapproved licenses to the console.&quot;);</span>
-<span class="fc" id="L253">                   }</span>
+<span class="fc" id="L247">                       ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
+<span class="fc" id="L248">                       output.format(StyleSheets.UNAPPROVED_LICENSES.getStyleSheet().ioSupplier(), () -&gt; baos);</span>
+<span class="fc" id="L249">                       getLog().warn(baos.toString(StandardCharsets.UTF_8));</span>
+<span class="nc" id="L250">                   } catch (RuntimeException rte) {</span>
+<span class="nc" id="L251">                       throw rte;</span>
+<span class="nc" id="L252">                   } catch (Exception e) {</span>
+<span class="nc" id="L253">                       getLog().warn(&quot;Unable to print the files with unapproved licenses to the console.&quot;);</span>
+<span class="fc" id="L254">                   }</span>
                }
 
-<span class="fc" id="L256">               String msg = format(&quot;Counter(s) %s exceeded minimum or maximum values. See RAT report in: '%s'.&quot;,</span>
-<span class="fc" id="L257">                       String.join(&quot;, &quot;, validator.listIssues(statistics)),</span>
-<span class="fc" id="L258">                       getRatTxtFile());</span>
+<span class="fc" id="L257">               String msg = format(&quot;Counter(s) %s exceeded minimum or maximum values. See RAT report in: '%s'.&quot;,</span>
+<span class="fc" id="L258">                       String.join(&quot;, &quot;, validator.listIssues(statistics)),</span>
+<span class="fc" id="L259">                       getRatTxtFile());</span>
 
-<span class="pc bpc" id="L260" title="1 of 2 branches missed.">               if (!ignoreErrors) {</span>
-<span class="fc" id="L261">                   throw new RatCheckException(msg);</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">               if (!ignoreErrors) {</span>
+<span class="fc" id="L262">                   throw new RatCheckException(msg);</span>
                } else {
-<span class="nc" id="L263">                   getLog().info(msg);</span>
+<span class="fc" id="L264">                   getLog().info(msg);</span>
                }
-<span class="nc" id="L265">           } else {</span>
-<span class="fc" id="L266">               DefaultLog.getInstance().info(&quot;No issues found.&quot;);</span>
+<span class="fc" id="L266">           } else {</span>
+<span class="fc" id="L267">               DefaultLog.getInstance().info(&quot;No issues found.&quot;);</span>
            }
-<span class="nc" id="L268">        } catch (IOException e) {</span>
-<span class="nc" id="L269">           throw new MojoFailureException(e);</span>
-<span class="fc" id="L270">       }</span>
-<span class="fc" id="L271">    }</span>
+<span class="nc" id="L269">        } catch (IOException e) {</span>
+<span class="nc" id="L270">           throw new MojoFailureException(e);</span>
+<span class="fc" id="L271">       }</span>
+<span class="fc" id="L272">    }</span>
 
     /**
      * Reads the location of the RAT text file from the Mojo.
@@ -277,11 +278,11 @@ public class RatCheckMojo extends AbstractRatMojo {
      * @throws MojoFailureException If no output file was specified.
      */
     public File getRatTxtFile() throws MojoFailureException {
-<span class="fc" id="L280">        List&lt;String&gt; args = getValues(Arg.OUTPUT_FILE);</span>
-<span class="pc bpc" id="L281" title="1 of 2 branches missed.">        if (args != null) {</span>
-<span class="fc" id="L282">            return new File(args.get(0));</span>
+<span class="fc" id="L281">        List&lt;String&gt; args = getValues(Arg.OUTPUT_FILE);</span>
+<span class="pc bpc" id="L282" title="1 of 2 branches missed.">        if (args != null) {</span>
+<span class="fc" id="L283">            return new File(args.get(0));</span>
         }
-<span class="nc" id="L284">        throw new MojoFailureException(&quot;No output file specified&quot;);</span>
+<span class="nc" id="L285">        throw new MojoFailureException(&quot;No output file specified&quot;);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

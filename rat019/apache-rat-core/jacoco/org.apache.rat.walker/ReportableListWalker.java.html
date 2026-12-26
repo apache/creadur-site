@@ -26,7 +26,6 @@ import org.apache.rat.api.RatException;
 import org.apache.rat.document.DocumentName;
 import org.apache.rat.report.RatReport;
 import org.apache.rat.report.Reportable;
-import org.apache.rat.utils.DefaultLog;
 
 /**
  * A Reportable that walks a list of Reportables and executes the run on each.
@@ -43,32 +42,37 @@ public final class ReportableListWalker implements Reportable {
      * @return the builder.
      */
     public static Builder builder(final DocumentName name) {
-<span class="fc" id="L46">        return new Builder(name);</span>
+<span class="fc" id="L45">        return new Builder(name);</span>
     }
 
     /**
      * Construct the builder.
      * @param builder for the reportable.
      */
-<span class="fc" id="L53">    private ReportableListWalker(final Builder builder) {</span>
-<span class="fc" id="L54">        this.documentName = builder.documentName;</span>
-<span class="fc" id="L55">        this.reportables = builder.reportables;</span>
-<span class="fc" id="L56">    }</span>
+<span class="fc" id="L52">    private ReportableListWalker(final Builder builder) {</span>
+<span class="fc" id="L53">        this.documentName = builder.documentName;</span>
+<span class="fc" id="L54">        this.reportables = builder.reportables;</span>
+<span class="fc" id="L55">    }</span>
 
+    /**
+     * Runs each reportable in order and stops at the first one that fails.
+     * @param report the report to run the reportables against.
+     * @throws RatException if a reportable fails; the message names that reportable and the reason.
+     */
     @Override
-    public void run(final RatReport report) {
-<span class="fc bfc" id="L60" title="All 2 branches covered.">        for (Reportable reportable : reportables) {</span>
+    public void run(final RatReport report) throws RatException {
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        for (Reportable reportable : reportables) {</span>
             try {
-<span class="fc" id="L62">                reportable.run(report);</span>
-<span class="fc" id="L63">            } catch (RatException e) {</span>
-<span class="fc" id="L64">                DefaultLog.getInstance().error(&quot;Error processing &quot; + reportable.name(), e);</span>
-<span class="fc" id="L65">            }</span>
-<span class="fc" id="L66">        }</span>
-<span class="fc" id="L67">    }</span>
+<span class="fc" id="L66">                reportable.run(report);</span>
+<span class="fc" id="L67">            } catch (RatException e) {</span>
+<span class="fc" id="L68">                throw new RatException(&quot;Error processing &quot; + reportable.name() + &quot;: &quot; + e.getMessage(), e);</span>
+<span class="fc" id="L69">            }</span>
+<span class="fc" id="L70">        }</span>
+<span class="fc" id="L71">    }</span>
 
     @Override
     public DocumentName name() {
-<span class="fc" id="L71">        return documentName;</span>
+<span class="fc" id="L75">        return documentName;</span>
     }
 
     /**
@@ -78,16 +82,16 @@ public final class ReportableListWalker implements Reportable {
         /** The document name for the walker. */
         private final DocumentName documentName;
         /** The list of Reportable objects to execute. */
-<span class="fc" id="L81">        private List&lt;Reportable&gt; reportables = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L85">        private List&lt;Reportable&gt; reportables = new ArrayList&lt;&gt;();</span>
 
         /**
          * Constructs the builder.
          * @param name the name of the walker being built.
          */
-<span class="fc" id="L87">        private Builder(final DocumentName name) {</span>
-<span class="fc" id="L88">            Objects.requireNonNull(name, &quot;Document name must not be null&quot;);</span>
-<span class="fc" id="L89">            this.documentName = name;</span>
-<span class="fc" id="L90">        }</span>
+<span class="fc" id="L91">        private Builder(final DocumentName name) {</span>
+<span class="fc" id="L92">            Objects.requireNonNull(name, &quot;Document name must not be null&quot;);</span>
+<span class="fc" id="L93">            this.documentName = name;</span>
+<span class="fc" id="L94">        }</span>
 
         /**
          * Add a reportable to the list of reportables to run.
@@ -95,8 +99,8 @@ public final class ReportableListWalker implements Reportable {
          * @return this.
          */
         public Builder addReportable(final Reportable reportable) {
-<span class="fc" id="L98">            this.reportables.add(reportable);</span>
-<span class="fc" id="L99">            return this;</span>
+<span class="fc" id="L102">            this.reportables.add(reportable);</span>
+<span class="fc" id="L103">            return this;</span>
         }
 
         /**
@@ -105,12 +109,12 @@ public final class ReportableListWalker implements Reportable {
          * @throws RatException on error.
          */
         public ReportableListWalker build() throws RatException {
-<span class="fc bfc" id="L108" title="All 2 branches covered.">            if (reportables == null) {</span>
-<span class="fc" id="L109">                throw new RatException(&quot;Builder may only be used once&quot;);</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">            if (reportables == null) {</span>
+<span class="fc" id="L113">                throw new RatException(&quot;Builder may only be used once&quot;);</span>
             }
-<span class="fc" id="L111">            ReportableListWalker result = new ReportableListWalker(this);</span>
-<span class="fc" id="L112">            this.reportables = null;</span>
-<span class="fc" id="L113">            return result;</span>
+<span class="fc" id="L115">            ReportableListWalker result = new ReportableListWalker(this);</span>
+<span class="fc" id="L116">            this.reportables = null;</span>
+<span class="fc" id="L117">            return result;</span>
         }
     }
 }

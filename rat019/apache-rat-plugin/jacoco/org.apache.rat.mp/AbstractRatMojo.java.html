@@ -198,7 +198,7 @@ public abstract class AbstractRatMojo extends BaseRatMojo {
      * MAVEN_DEFAULT_EXCLUDES: The &lt;code&gt;target&lt;/code&gt; directory, the
      * &lt;code&gt;cobertura.ser&lt;/code&gt; file, and so on.
      * @deprecated When set to true specifies that the MAVEN patterns are excluded.
-     * Use &quot;inputIncludeStd MAVEN&quot; to override.
+     * Use &quot;inputExcludeStd MAVEN&quot; instead.
      */
     @Parameter(property = &quot;rat.useMavenDefaultExcludes&quot;, defaultValue = &quot;true&quot;)
     @Deprecated
@@ -211,7 +211,7 @@ public abstract class AbstractRatMojo extends BaseRatMojo {
      * @see org.apache.rat.config.exclusion.StandardCollection
      * @deprecated When set to true specifies that the STANDARD_SCMS exclusion file
      * processors are used to exclude files and directories (e.g. &quot;.gitignore&quot; or &quot;.hgignore&quot;).
-     * Use &quot;inputIncludeStd STANDARD_SCMS&quot; to override.
+     * Use &quot;inputExcludeParsedScm STANDARD_SCMS&quot; instead.
      */
     @Parameter(property = &quot;rat.parseSCMIgnoresAsExcludes&quot;, defaultValue = &quot;true&quot;)
     @Deprecated
@@ -223,7 +223,7 @@ public abstract class AbstractRatMojo extends BaseRatMojo {
      * ECLIPSE_DEFAULT_EXCLUDES: The &lt;code&gt;.classpath&lt;/code&gt; and
      * &lt;code&gt;.project&lt;/code&gt; files, the &lt;code&gt;.settings&lt;/code&gt; directory, and so on.
      * @deprecated When set to true specifies that the ECLIPSE patterns are excluded.
-     * Use &quot;inputIncludeStd ECLIPSE&quot; to override.
+     * Use &quot;inputExcludeStd ECLIPSE&quot; instead.
      */
     @Parameter(property = &quot;rat.useEclipseDefaultExcludes&quot;, defaultValue = &quot;true&quot;)
     @Deprecated
@@ -235,7 +235,7 @@ public abstract class AbstractRatMojo extends BaseRatMojo {
      * IDEA_DEFAULT_EXCLUDES: The &lt;code&gt;*.iml&lt;/code&gt;, &lt;code&gt;*.ipr&lt;/code&gt; and
      * &lt;code&gt;*.iws&lt;/code&gt; files and the &lt;code&gt;.idea&lt;/code&gt; directory.
      * @deprecated When set to true specifies that the IDEA patterns are excluded.
-     * Use &quot;inputIncludeStd IDEA&quot; to override.
+     * Use &quot;inputExcludeStd IDEA&quot; instead.
      */
     @Deprecated
     @Parameter(property = &quot;rat.useIdeaDefaultExcludes&quot;, defaultValue = &quot;true&quot;)

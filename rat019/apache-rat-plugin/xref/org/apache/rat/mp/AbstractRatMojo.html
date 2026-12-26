@@ -206,7 +206,7 @@
 <a class="jxr_linenumber" name="L198" href="#L198">198</a> <em class="jxr_javadoccomment">     * MAVEN_DEFAULT_EXCLUDES: The &lt;code&gt;target&lt;/code&gt; directory, the</em>
 <a class="jxr_linenumber" name="L199" href="#L199">199</a> <em class="jxr_javadoccomment">     * &lt;code&gt;cobertura.ser&lt;/code&gt; file, and so on.</em>
 <a class="jxr_linenumber" name="L200" href="#L200">200</a> <em class="jxr_javadoccomment">     * @deprecated When set to true specifies that the MAVEN patterns are excluded.</em>
-<a class="jxr_linenumber" name="L201" href="#L201">201</a> <em class="jxr_javadoccomment">     * Use "inputIncludeStd MAVEN" to override.</em>
+<a class="jxr_linenumber" name="L201" href="#L201">201</a> <em class="jxr_javadoccomment">     * Use "inputExcludeStd MAVEN" instead.</em>
 <a class="jxr_linenumber" name="L202" href="#L202">202</a> <em class="jxr_javadoccomment">     */</em>
 <a class="jxr_linenumber" name="L203" href="#L203">203</a>     @Parameter(property = <span class="jxr_string">"rat.useMavenDefaultExcludes"</span>, defaultValue = <span class="jxr_string">"true"</span>)
 <a class="jxr_linenumber" name="L204" href="#L204">204</a>     @Deprecated
@@ -219,7 +219,7 @@
 <a class="jxr_linenumber" name="L211" href="#L211">211</a> <em class="jxr_javadoccomment">     * @see org.apache.rat.config.exclusion.StandardCollection</em>
 <a class="jxr_linenumber" name="L212" href="#L212">212</a> <em class="jxr_javadoccomment">     * @deprecated When set to true specifies that the STANDARD_SCMS exclusion file</em>
 <a class="jxr_linenumber" name="L213" href="#L213">213</a> <em class="jxr_javadoccomment">     * processors are used to exclude files and directories (e.g. ".gitignore" or ".hgignore").</em>
-<a class="jxr_linenumber" name="L214" href="#L214">214</a> <em class="jxr_javadoccomment">     * Use "inputIncludeStd STANDARD_SCMS" to override.</em>
+<a class="jxr_linenumber" name="L214" href="#L214">214</a> <em class="jxr_javadoccomment">     * Use "inputExcludeParsedScm STANDARD_SCMS" instead.</em>
 <a class="jxr_linenumber" name="L215" href="#L215">215</a> <em class="jxr_javadoccomment">     */</em>
 <a class="jxr_linenumber" name="L216" href="#L216">216</a>     @Parameter(property = <span class="jxr_string">"rat.parseSCMIgnoresAsExcludes"</span>, defaultValue = <span class="jxr_string">"true"</span>)
 <a class="jxr_linenumber" name="L217" href="#L217">217</a>     @Deprecated
@@ -231,7 +231,7 @@
 <a class="jxr_linenumber" name="L223" href="#L223">223</a> <em class="jxr_javadoccomment">     * ECLIPSE_DEFAULT_EXCLUDES: The &lt;code&gt;.classpath&lt;/code&gt; and</em>
 <a class="jxr_linenumber" name="L224" href="#L224">224</a> <em class="jxr_javadoccomment">     * &lt;code&gt;.project&lt;/code&gt; files, the &lt;code&gt;.settings&lt;/code&gt; directory, and so on.</em>
 <a class="jxr_linenumber" name="L225" href="#L225">225</a> <em class="jxr_javadoccomment">     * @deprecated When set to true specifies that the ECLIPSE patterns are excluded.</em>
-<a class="jxr_linenumber" name="L226" href="#L226">226</a> <em class="jxr_javadoccomment">     * Use "inputIncludeStd ECLIPSE" to override.</em>
+<a class="jxr_linenumber" name="L226" href="#L226">226</a> <em class="jxr_javadoccomment">     * Use "inputExcludeStd ECLIPSE" instead.</em>
 <a class="jxr_linenumber" name="L227" href="#L227">227</a> <em class="jxr_javadoccomment">     */</em>
 <a class="jxr_linenumber" name="L228" href="#L228">228</a>     @Parameter(property = <span class="jxr_string">"rat.useEclipseDefaultExcludes"</span>, defaultValue = <span class="jxr_string">"true"</span>)
 <a class="jxr_linenumber" name="L229" href="#L229">229</a>     @Deprecated
@@ -243,7 +243,7 @@
 <a class="jxr_linenumber" name="L235" href="#L235">235</a> <em class="jxr_javadoccomment">     * IDEA_DEFAULT_EXCLUDES: The &lt;code&gt;*.iml&lt;/code&gt;, &lt;code&gt;*.ipr&lt;/code&gt; and</em>
 <a class="jxr_linenumber" name="L236" href="#L236">236</a> <em class="jxr_javadoccomment">     * &lt;code&gt;*.iws&lt;/code&gt; files and the &lt;code&gt;.idea&lt;/code&gt; directory.</em>
 <a class="jxr_linenumber" name="L237" href="#L237">237</a> <em class="jxr_javadoccomment">     * @deprecated When set to true specifies that the IDEA patterns are excluded.</em>
-<a class="jxr_linenumber" name="L238" href="#L238">238</a> <em class="jxr_javadoccomment">     * Use "inputIncludeStd IDEA" to override.</em>
+<a class="jxr_linenumber" name="L238" href="#L238">238</a> <em class="jxr_javadoccomment">     * Use "inputExcludeStd IDEA" instead.</em>
 <a class="jxr_linenumber" name="L239" href="#L239">239</a> <em class="jxr_javadoccomment">     */</em>
 <a class="jxr_linenumber" name="L240" href="#L240">240</a>     @Deprecated
 <a class="jxr_linenumber" name="L241" href="#L241">241</a>     @Parameter(property = <span class="jxr_string">"rat.useIdeaDefaultExcludes"</span>, defaultValue = <span class="jxr_string">"true"</span>)

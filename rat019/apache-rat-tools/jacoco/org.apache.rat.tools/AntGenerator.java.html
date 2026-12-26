@@ -27,6 +27,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -56,42 +57,42 @@ public final class AntGenerator {
      * Create a GenerateType for the option
      * @param antOption the Ant option to generate the type for.
      */
-    private static GenerateType getGenerateType(final AntOption antOption) {
-<span class="fc" id="L60">        String defaultFmt = &quot;&quot;&quot;</span>
-                        public void add%$1s(String %2$s) {
-                            addArg(%%1$s, %2$s);
-                        }
-                        &quot;&quot;&quot;;
-
-<span class="pc bpc" id="L66" title="2 of 7 branches missed.">        return switch (antOption.getArgType()) {</span>
-<span class="fc" id="L67">            case FILE, DIRORARCHIVE -&gt; new GenerateType(&quot;FileSet&quot;) {</span>
+    // VisibleForTesting
+    static GenerateType getGenerateType(final AntOption antOption) {
+<span class="fc bfc" id="L62" title="All 7 branches covered.">        return switch (antOption.getArgType()) {</span>
+<span class="fc" id="L63">            case FILE, DIRORARCHIVE -&gt; new GenerateType(&quot;FileSet&quot;) {</span>
                 @Override
                 public String getMethod(final AntOption antOption) {
-<span class="fc" id="L70">                    return format(&quot;&quot;&quot;</span>
-                                    public void addConfiguredFileset(FileSet fileSet) {
-                                        for (Resource resource : fileSet) {
-                                            if (resource.isFilesystemOnly()) {
-                                                addArg(&quot;%1$s&quot;, ((FileResource) resource).getFile().getAbsolutePath());
-                                            }
-                                        }
-                                    }
-<span class="fc" id="L78">                            &quot;&quot;&quot;, antOption.keyValue());</span>
+<span class="fc" id="L66">                    return format(&quot;&quot;&quot;</span>
+                                    public void addConfiguredFileset(FileSet fileSet) {%n\
+                                        for (Resource resource : fileSet) {%n\
+                                            if (resource.isFilesystemOnly()) {%n\
+                                                addArg(&quot;%1$s&quot;, ((FileResource) resource).getFile().getAbsolutePath());%n\
+                                            }%n\
+                                        }%n\
+                                    }%n\
+<span class="fc" id="L74">                            &quot;&quot;&quot;, antOption.keyValue());</span>
                 }
             };
-<span class="nc" id="L81">            case NONE -&gt; new GenerateType(&quot;&quot;) {</span>
+<span class="fc" id="L77">            case NONE -&gt; new GenerateType(&quot;&quot;) {</span>
                 @Override
                 public String getMethod(final AntOption antOption) {
-<span class="nc" id="L84">                    return &quot;&quot;;</span>
+<span class="fc" id="L80">                    return &quot;&quot;;</span>
                 }
             };
-<span class="fc" id="L87">            case STANDARDCOLLECTION -&gt; new GenerateType(&quot;Std&quot;);</span>
-<span class="fc" id="L88">            case EXPRESSION -&gt; new GenerateType(&quot;Expr&quot;);</span>
-<span class="fc" id="L89">            case COUNTERPATTERN -&gt; new GenerateType(&quot;Cntr&quot;);</span>
-<span class="fc" id="L90">            case LICENSEID, FAMILYID -&gt; new GenerateType(&quot;Lst&quot;);</span>
-<span class="nc" id="L91">            default -&gt; new GenerateType(antOption.getArgType().getDisplayName()) {</span>
+<span class="fc" id="L83">            case STANDARDCOLLECTION -&gt; new GenerateType(&quot;Std&quot;);</span>
+<span class="fc" id="L84">            case EXPRESSION -&gt; new GenerateType(&quot;Expr&quot;);</span>
+<span class="fc" id="L85">            case COUNTERPATTERN -&gt; new GenerateType(&quot;Cntr&quot;);</span>
+<span class="fc" id="L86">            case LICENSEID, FAMILYID -&gt; new GenerateType(&quot;Lst&quot;);</span>
+            // Ant ignores a nested-element add method that takes a String, so the text arrives in a Txt.
+<span class="fc" id="L88">            default -&gt; new GenerateType(antOption.getArgType().getDisplayName()) {</span>
                 @Override
                 public String getMethod(final AntOption antOption) {
-<span class="nc" id="L94">                    return String.format(defaultFmt, innerClass, WordUtils.uncapitalize(antOption.getArgName()));</span>
+<span class="fc" id="L91">                    return format(&quot;&quot;&quot;</span>
+                                    public void addConfigured%1$s(Txt %2$s) {%n\
+                                        addArg(&quot;%3$s&quot;, %2$s.value);%n\
+                                    }%n\
+<span class="fc" id="L95">                            &quot;&quot;&quot;, innerClass, WordUtils.uncapitalize(antOption.getArgName()), antOption.keyValue());</span>
                 }
             };
         };
@@ -105,7 +106,7 @@ public final class AntGenerator {
      * @return the key for the option.
      */
     private static String argsKey(final Option option) {
-<span class="fc" id="L108">        return StringUtils.defaultIfEmpty(option.getLongOpt(), option.getOpt());</span>
+<span class="fc" id="L109">        return StringUtils.defaultIfEmpty(option.getLongOpt(), option.getOpt());</span>
     }
 
     /**
@@ -120,166 +121,166 @@ public final class AntGenerator {
      * @throws IOException on error.
      */
     public static void main(final String[] args) throws IOException {
-<span class="fc bfc" id="L123" title="All 4 branches covered.">        if (args == null || args.length &lt; 3) {</span>
-<span class="fc" id="L124">            System.err.println(&quot;At least three arguments are required: package, simple class name, target directory.&quot;);</span>
-<span class="fc" id="L125">            return;</span>
+<span class="fc bfc" id="L124" title="All 4 branches covered.">        if (args == null || args.length &lt; 3) {</span>
+<span class="fc" id="L125">            System.err.println(&quot;At least three arguments are required: package, simple class name, target directory.&quot;);</span>
+<span class="fc" id="L126">            return;</span>
         }
-<span class="fc" id="L127">        final AntOptionCollection antOptions = new AntOptionCollection();</span>
+<span class="fc" id="L128">        final AntOptionCollection antOptions = new AntOptionCollection();</span>
 
-<span class="fc" id="L129">        String packageName = args[0];</span>
-<span class="fc" id="L130">        String className = args[1];</span>
-<span class="fc" id="L131">        String destDir = args[2];</span>
+<span class="fc" id="L130">        String packageName = args[0];</span>
+<span class="fc" id="L131">        String className = args[1];</span>
+<span class="fc" id="L132">        String destDir = args[2];</span>
 
-<span class="fc" id="L133">        List&lt;AntOption&gt; options = antOptions.getMappedOptions().toList();</span>
+<span class="fc" id="L134">        List&lt;AntOption&gt; options = antOptions.getMappedOptions().toList();</span>
 
-<span class="fc" id="L135">        String pkgName = String.join(File.separator, new CasedString(StringCase.DOT, packageName).getSegments());</span>
-<span class="fc" id="L136">        File file = new File(new File(new File(destDir), pkgName), className + &quot;.java&quot;);</span>
-<span class="fc" id="L137">        file.getParentFile().mkdirs();</span>
-<span class="fc" id="L138">        try (InputStream template = AntGenerator.class.getResourceAsStream(&quot;/Ant.tpl&quot;);</span>
-<span class="fc" id="L139">             FileWriter writer = new FileWriter(file, StandardCharsets.UTF_8);</span>
-<span class="fc" id="L140">             ByteArrayOutputStream bos = new ByteArrayOutputStream();</span>
-<span class="fc" id="L141">             OutputStreamWriter customClasses = new OutputStreamWriter(bos, StandardCharsets.UTF_8)) {</span>
-<span class="pc bpc" id="L142" title="1 of 2 branches missed.">            if (template == null) {</span>
-<span class="nc" id="L143">                throw new RuntimeException(&quot;Template /Ant.tpl not found&quot;);</span>
+<span class="fc" id="L136">        String pkgName = String.join(File.separator, new CasedString(StringCase.DOT, packageName).getSegments());</span>
+<span class="fc" id="L137">        File file = new File(new File(new File(destDir), pkgName), className + &quot;.java&quot;);</span>
+<span class="fc" id="L138">        Files.createDirectories(file.getParentFile().toPath());</span>
+<span class="fc" id="L139">        try (InputStream template = AntGenerator.class.getResourceAsStream(&quot;/Ant.tpl&quot;);</span>
+<span class="fc" id="L140">             FileWriter writer = new FileWriter(file, StandardCharsets.UTF_8);</span>
+<span class="fc" id="L141">             ByteArrayOutputStream bos = new ByteArrayOutputStream();</span>
+<span class="fc" id="L142">             OutputStreamWriter customClasses = new OutputStreamWriter(bos, StandardCharsets.UTF_8)) {</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">            if (template == null) {</span>
+<span class="nc" id="L144">                throw new RuntimeException(&quot;Template /Ant.tpl not found&quot;);</span>
             }
-<span class="fc" id="L145">            LineIterator iter = IOUtils.lineIterator(new InputStreamReader(template, StandardCharsets.UTF_8));</span>
-<span class="fc bfc" id="L146" title="All 2 branches covered.">            while (iter.hasNext()) {</span>
-<span class="fc" id="L147">                String line = iter.next();</span>
-<span class="fc bfc" id="L148" title="All 8 branches covered.">                switch (line.trim()) {</span>
+<span class="fc" id="L146">            LineIterator iter = IOUtils.lineIterator(new InputStreamReader(template, StandardCharsets.UTF_8));</span>
+<span class="fc bfc" id="L147" title="All 2 branches covered.">            while (iter.hasNext()) {</span>
+<span class="fc" id="L148">                String line = iter.next();</span>
+<span class="fc bfc" id="L149" title="All 8 branches covered.">                switch (line.trim()) {</span>
                     case &quot;${static}&quot;:
-<span class="fc bfc" id="L150" title="All 2 branches covered.">                        for (Map.Entry&lt;?, ?&gt; entry : AntOptionCollection.getRenameMap().entrySet()) {</span>
-<span class="fc" id="L151">                            writer.append(format(&quot;        xlateName.put(\&quot;%s\&quot;, \&quot;%s\&quot;);%n&quot;, entry.getKey(), entry.getValue()));</span>
-<span class="fc" id="L152">                        }</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">                        for (Map.Entry&lt;?, ?&gt; entry : AntOptionCollection.getRenameMap().entrySet()) {</span>
+<span class="fc" id="L152">                            writer.append(format(&quot;        xlateName.put(\&quot;%s\&quot;, \&quot;%s\&quot;);%n&quot;, entry.getKey(), entry.getValue()));</span>
+<span class="fc" id="L153">                        }</span>
 
-<span class="fc bfc" id="L154" title="All 2 branches covered.">                        for (Option option : antOptions.getUnsupportedOptions()</span>
-<span class="fc" id="L155">                                .getOptions()) {</span>
-<span class="fc" id="L156">                            writer.append(format(&quot;        unsupportedArgs.add(\&quot;%s\&quot;);%n&quot;, argsKey(option)));</span>
-<span class="fc" id="L157">                        }</span>
+<span class="fc bfc" id="L155" title="All 2 branches covered.">                        for (Option option : antOptions.getUnsupportedOptions()</span>
+<span class="fc" id="L156">                                .getOptions()) {</span>
+<span class="fc" id="L157">                            writer.append(format(&quot;        unsupportedArgs.add(\&quot;%s\&quot;);%n&quot;, argsKey(option)));</span>
+<span class="fc" id="L158">                        }</span>
 
-<span class="fc bfc" id="L159" title="All 2 branches covered.">                        for (AntOption option : antOptions.getMappedOptions().filter(AntOption::isDeprecated).toList()) {</span>
-<span class="fc" id="L160">                            writer.append(format(&quot;        deprecatedArgs.put(\&quot;%s\&quot;, \&quot;%s\&quot;);%n&quot;, argsKey(option.getOption()),</span>
-<span class="fc" id="L161">                                    format(&quot;Use of deprecated option '%s'. %s&quot;, option.getName(), option.getDeprecated())));</span>
-<span class="fc" id="L162">                        }</span>
-<span class="fc" id="L163">                        break;</span>
+<span class="fc bfc" id="L160" title="All 2 branches covered.">                        for (AntOption option : antOptions.getMappedOptions().filter(AntOption::isDeprecated).toList()) {</span>
+<span class="fc" id="L161">                            writer.append(format(&quot;        deprecatedArgs.put(\&quot;%s\&quot;, \&quot;%s\&quot;);%n&quot;, argsKey(option.getOption()),</span>
+<span class="fc" id="L162">                                    format(&quot;Use of deprecated option '%s'. %s&quot;, option.getName(), option.getDeprecated())));</span>
+<span class="fc" id="L163">                        }</span>
+<span class="fc" id="L164">                        break;</span>
                     case &quot;${methods}&quot;:
-<span class="fc" id="L165">                        writeMethods(writer, options, customClasses);</span>
-<span class="fc" id="L166">                        break;</span>
+<span class="fc" id="L166">                        writeMethods(writer, options, customClasses);</span>
+<span class="fc" id="L167">                        break;</span>
                     case &quot;${package}&quot;:
-<span class="fc" id="L168">                        writer.append(format(&quot;package %s;%n&quot;, packageName));</span>
-<span class="fc" id="L169">                        break;</span>
+<span class="fc" id="L169">                        writer.append(format(&quot;package %s;%n&quot;, packageName));</span>
+<span class="fc" id="L170">                        break;</span>
                     case &quot;${constructor}&quot;:
-<span class="fc" id="L171">                        writer.append(format(&quot;&quot;&quot;</span>
-                                    protected %s() {
-                                        setDeprecationReporter();
+<span class="fc" id="L172">                        writer.append(format(&quot;&quot;&quot;</span>
+                                    protected %s() {%n\
+                                        setDeprecationReporter();%n\
                                     }%n&quot;&quot;&quot;, className));
-<span class="fc" id="L175">                        break;</span>
+<span class="fc" id="L176">                        break;</span>
                     case &quot;${class}&quot;:
-<span class="fc" id="L177">                        writer.append(format(&quot;public abstract class %s extends Task {%n&quot;, className));</span>
-<span class="fc" id="L178">                        break;</span>
+<span class="fc" id="L178">                        writer.append(format(&quot;public abstract class %s extends Task {%n&quot;, className));</span>
+<span class="fc" id="L179">                        break;</span>
                     case &quot;${classes}&quot;:
-<span class="fc" id="L180">                        customClasses.flush();</span>
-<span class="fc" id="L181">                        customClasses.close();</span>
-<span class="fc" id="L182">                        writer.write(bos.toString(StandardCharsets.UTF_8));</span>
-<span class="fc" id="L183">                        break;</span>
+<span class="fc" id="L181">                        customClasses.flush();</span>
+<span class="fc" id="L182">                        customClasses.close();</span>
+<span class="fc" id="L183">                        writer.write(bos.toString(StandardCharsets.UTF_8));</span>
+<span class="fc" id="L184">                        break;</span>
                     case &quot;${commonArgs}&quot;:
-<span class="fc" id="L185">                        try (InputStream argsTpl = MavenGenerator.class.getResourceAsStream(&quot;/Args.tpl&quot;)) {</span>
-<span class="pc bpc" id="L186" title="1 of 2 branches missed.">                            if (argsTpl == null) {</span>
-<span class="nc" id="L187">                                throw new RuntimeException(&quot;Args.tpl not found&quot;);</span>
+<span class="fc" id="L186">                        try (InputStream argsTpl = MavenGenerator.class.getResourceAsStream(&quot;/Args.tpl&quot;)) {</span>
+<span class="pc bpc" id="L187" title="1 of 2 branches missed.">                            if (argsTpl == null) {</span>
+<span class="nc" id="L188">                                throw new RuntimeException(&quot;Args.tpl not found&quot;);</span>
                             }
-<span class="fc" id="L189">                            IOUtils.copy(argsTpl, writer, StandardCharsets.UTF_8);</span>
+<span class="fc" id="L190">                            IOUtils.copy(argsTpl, writer, StandardCharsets.UTF_8);</span>
                         }
-<span class="fc" id="L191">                        break;</span>
+<span class="fc" id="L192">                        break;</span>
                     default:
-<span class="fc" id="L193">                        writer.append(line).append(System.lineSeparator());</span>
+<span class="fc" id="L194">                        writer.append(line).append(System.lineSeparator());</span>
                         break;
                 }
-<span class="fc" id="L196">            }</span>
+<span class="fc" id="L197">            }</span>
         }
-<span class="fc" id="L198">    }</span>
+<span class="fc" id="L199">    }</span>
 
     private static void writeMethods(final FileWriter writer, final List&lt;AntOption&gt; options, final Writer customClasses) throws IOException {
-<span class="fc bfc" id="L201" title="All 2 branches covered.">        for (AntOption antOption : options) {</span>
-<span class="fc bfc" id="L202" title="All 2 branches covered.">            if (antOption.isAttribute()) {</span>
-<span class="fc" id="L203">                writer.append(getComment(antOption, true));</span>
-<span class="fc bfc" id="L204" title="All 2 branches covered.">                if (antOption.isDeprecated()) {</span>
-<span class="fc" id="L205">                    writer.append(&quot;    @Deprecated\n&quot;);</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">        for (AntOption antOption : options) {</span>
+<span class="fc bfc" id="L203" title="All 2 branches covered.">            if (antOption.isAttribute()) {</span>
+<span class="fc" id="L204">                writer.append(getComment(antOption, true));</span>
+<span class="fc bfc" id="L205" title="All 2 branches covered.">                if (antOption.isDeprecated()) {</span>
+<span class="fc" id="L206">                    writer.append(&quot;    @Deprecated\n&quot;);</span>
                 }
-<span class="fc" id="L207">                writer.append(format(&quot;    public void %s {%n%s%n    }%n%n&quot;, getAttributeFunctionName(antOption), getAttributeBody(antOption)));</span>
+<span class="fc" id="L208">                writer.append(format(&quot;    public void %s {%n%s%n    }%n%n&quot;, getAttributeFunctionName(antOption), getAttributeBody(antOption)));</span>
             } else {
-<span class="fc" id="L209">                customClasses.append(getComment(antOption, false));</span>
-<span class="fc" id="L210">                customClasses.append(format(&quot;    public %1$s create%1$s() {%n        return new %1$s();%n    }%n%n&quot;,</span>
-<span class="fc" id="L211">                        antOption.getCasedName().toCase(StringCase.CAMEL)));</span>
-<span class="fc" id="L212">                customClasses.append(getElementClass(antOption));</span>
+<span class="fc" id="L210">                customClasses.append(getComment(antOption, false));</span>
+<span class="fc" id="L211">                customClasses.append(format(&quot;    public %1$s create%1$s() {%n        return new %1$s();%n    }%n%n&quot;,</span>
+<span class="fc" id="L212">                        antOption.getCasedName().toCase(StringCase.CAMEL)));</span>
+<span class="fc" id="L213">                customClasses.append(getElementClass(antOption));</span>
             }
-<span class="fc" id="L214">        }</span>
-<span class="fc" id="L215">    }</span>
+<span class="fc" id="L215">        }</span>
+<span class="fc" id="L216">    }</span>
 
     private static String getAttributeBody(final AntOption option) {
-<span class="fc bfc" id="L218" title="All 2 branches covered.">        return option.hasArg() ? format(&quot;        setArg(\&quot;%s\&quot;, %s);%n&quot;, option.keyValue(), option.getName())</span>
-<span class="fc" id="L219">            : format(&quot;        if (%1$s) { setArg(\&quot;%2$s\&quot;, null); } else { removeArg(\&quot;%2$s\&quot;); }&quot;, option.getName(), option.keyValue());</span>
+<span class="fc bfc" id="L219" title="All 2 branches covered.">        return option.hasArg() ? format(&quot;        setArg(\&quot;%s\&quot;, %s);%n&quot;, option.keyValue(), option.getName())</span>
+<span class="fc" id="L220">            : format(&quot;        if (%1$s) { setArg(\&quot;%2$s\&quot;, null); } else { removeArg(\&quot;%2$s\&quot;); }&quot;, option.getName(), option.keyValue());</span>
     }
 
     private static String getElementClass(final AntOption option) {
-<span class="fc" id="L223">        String elementConstructor =</span>
+<span class="fc" id="L224">        String elementConstructor =</span>
                 &quot;&quot;&quot;
-                            public class %1$s {
+                            public class %1$s {%n\
                                 %1$s() { }%n&quot;&quot;&quot;;
 
-<span class="fc" id="L228">        String funcName = WordUtils.capitalize(option.getName());</span>
-<span class="fc" id="L229">        StringBuilder result = new StringBuilder(format(elementConstructor, funcName));</span>
-<span class="fc" id="L230">        Set&lt;AntOption&gt; implementedOptions = new HashSet&lt;&gt;();</span>
-<span class="fc" id="L231">        implementedOptions.add(option);</span>
-<span class="fc" id="L232">        implementedOptions.addAll(option.convertedFrom());</span>
-<span class="fc" id="L233">        implementedOptions.forEach(antOption -&gt; result.append(getGenerateType(antOption).getMethod(antOption)));</span>
-<span class="fc" id="L234">        result.append(format(&quot;    }%n&quot;));</span>
+<span class="fc" id="L229">        String funcName = WordUtils.capitalize(option.getName());</span>
+<span class="fc" id="L230">        StringBuilder result = new StringBuilder(format(elementConstructor, funcName));</span>
+<span class="fc" id="L231">        Set&lt;AntOption&gt; implementedOptions = new HashSet&lt;&gt;();</span>
+<span class="fc" id="L232">        implementedOptions.add(option);</span>
+<span class="fc" id="L233">        implementedOptions.addAll(option.convertedFrom());</span>
+<span class="fc" id="L234">        implementedOptions.forEach(antOption -&gt; result.append(getGenerateType(antOption).getMethod(antOption)));</span>
+<span class="fc" id="L235">        result.append(format(&quot;    }%n&quot;));</span>
 
-<span class="fc" id="L236">        return result.toString();</span>
+<span class="fc" id="L237">        return result.toString();</span>
     }
 
     public static class GenerateType {
         /** The inner class name text. */
         protected final String innerClass;
 
-<span class="fc" id="L243">        GenerateType(final String innerClass) {</span>
-<span class="fc" id="L244">            this.innerClass = innerClass;</span>
-<span class="fc" id="L245">        }</span>
+<span class="fc" id="L244">        GenerateType(final String innerClass) {</span>
+<span class="fc" id="L245">            this.innerClass = innerClass;</span>
+<span class="fc" id="L246">        }</span>
 
         public String getMethod(final AntOption antOption) {
-<span class="fc" id="L248">            String variableName = WordUtils.uncapitalize(antOption.getArgName());</span>
-<span class="fc" id="L249">            return String.format(&quot;&quot;&quot;</span>
-                            public void addConfigured%1$s(%1$s %2$s) {
-                               addArg(&quot;%3$s&quot;, %2$s.value);
-<span class="fc" id="L252">                            }%n&quot;&quot;&quot;, innerClass, variableName, antOption.keyValue());</span>
+<span class="fc" id="L249">            String variableName = WordUtils.uncapitalize(antOption.getArgName());</span>
+<span class="fc" id="L250">            return String.format(&quot;&quot;&quot;</span>
+                            public void addConfigured%1$s(%1$s %2$s) {%n\
+                               addArg(&quot;%3$s&quot;, %2$s.value);%n\
+<span class="fc" id="L253">                            }%n&quot;&quot;&quot;, innerClass, variableName, antOption.keyValue());</span>
         }
 
         public String getPattern(final AntOption delegateOption, final AntOption antOption) {
-<span class="nc bnc" id="L256" title="All 2 branches missed.">            if (delegateOption.isAttribute()) {</span>
-<span class="nc" id="L257">                String fmt = &quot;&lt;rat:report %s='%s' /&gt;&quot;;</span>
-<span class="nc bnc" id="L258" title="All 2 branches missed.">                return format(fmt, delegateOption.getName(), antOption.hasArg() ? antOption.getArgName() : &quot;true&quot;);</span>
+<span class="nc bnc" id="L257" title="All 2 branches missed.">            if (delegateOption.isAttribute()) {</span>
+<span class="nc" id="L258">                String fmt = &quot;&lt;rat:report %s='%s' /&gt;&quot;;</span>
+<span class="nc bnc" id="L259" title="All 2 branches missed.">                return format(fmt, delegateOption.getName(), antOption.hasArg() ? antOption.getArgName() : &quot;true&quot;);</span>
             } else {
-<span class="nc" id="L260">                String fmt = &quot;&quot;&quot;</span>
-                    &lt;rat:report&gt;
-                      &lt;%1$s&gt;
-                        &lt;%2$s&gt;%3$s&lt;/%2$s&gt;
-                      &lt;/%1$s&gt;
-                    &lt;/rat:report&gt;
+<span class="nc" id="L261">                String fmt = &quot;&quot;&quot;</span>
+                    &lt;rat:report&gt;%n\
+                      &lt;%1$s&gt;%n\
+                        &lt;%2$s&gt;%3$s&lt;/%2$s&gt;%n\
+                      &lt;/%1$s&gt;%n\
+                    &lt;/rat:report&gt;%n\
                     &quot;&quot;&quot;;
-<span class="nc" id="L267">                return format(fmt, delegateOption.getName(), innerClass, antOption.getArgName());</span>
+<span class="nc" id="L268">                return format(fmt, delegateOption.getName(), innerClass, antOption.getArgName());</span>
             }
         }
     }
 
     private static String maybeAddParamDescription(final AntOption antOption, final String desc) {
-<span class="pc bpc" id="L273" title="1 of 2 branches missed.">        if (antOption.getArgName() != null) {</span>
-<span class="fc" id="L274">            Supplier&lt;String&gt; sup = OptionCollection.ArgumentType.forDisplayName(antOption.getArgName()).map(OptionCollection.ArgumentType::description)</span>
-<span class="fc" id="L275">                    .orElse(null);</span>
-<span class="pc bpc" id="L276" title="1 of 2 branches missed.">            if (sup == null) {</span>
-<span class="nc" id="L277">                throw new IllegalStateException(format(&quot;Argument type %s must be in OptionCollection.ARGUMENT_TYPES&quot;, antOption.getArgName()));</span>
+<span class="pc bpc" id="L274" title="1 of 2 branches missed.">        if (antOption.getArgName() != null) {</span>
+<span class="fc" id="L275">            Supplier&lt;String&gt; sup = OptionCollection.ArgumentType.forDisplayName(antOption.getArgName()).map(OptionCollection.ArgumentType::description)</span>
+<span class="fc" id="L276">                    .orElse(null);</span>
+<span class="pc bpc" id="L277" title="1 of 2 branches missed.">            if (sup == null) {</span>
+<span class="nc" id="L278">                throw new IllegalStateException(format(&quot;Argument type %s must be in OptionCollection.ARGUMENT_TYPES&quot;, antOption.getArgName()));</span>
             }
-<span class="pc bpc" id="L279" title="1 of 2 branches missed.">            return format(&quot;%s Argument%s should be %s%s. (See Argument Types for clarification)&quot;, desc, antOption.hasArgs() ? &quot;s&quot; : &quot;&quot;,</span>
-<span class="pc bpc" id="L280" title="1 of 2 branches missed.">                    antOption.hasArgs() ? &quot;&quot; : &quot;a &quot;, antOption.getArgName());</span>
+<span class="pc bpc" id="L280" title="1 of 2 branches missed.">            return format(&quot;%s Argument%s should be %s%s. (See Argument Types for clarification)&quot;, desc, antOption.hasArgs() ? &quot;s&quot; : &quot;&quot;,</span>
+<span class="pc bpc" id="L281" title="1 of 2 branches missed.">                    antOption.hasArgs() ? &quot;&quot; : &quot;a &quot;, antOption.getArgName());</span>
         }
-<span class="nc" id="L282">        return desc;</span>
+<span class="nc" id="L283">        return desc;</span>
     }
 
     /**
@@ -289,32 +290,32 @@ public final class AntGenerator {
      * @return the Comment block for the function.
      */
     private static String getComment(final AntOption antOption, final boolean addParam) {
-<span class="fc" id="L292">        StringBuilder sb = new StringBuilder();</span>
-<span class="fc" id="L293">        String desc = antOption.getDescription();</span>
-<span class="pc bpc" id="L294" title="1 of 2 branches missed.">        if (desc == null) {</span>
-<span class="nc" id="L295">            throw new IllegalStateException(format(&quot;Description for %s may not be null&quot;, antOption.getName()));</span>
+<span class="fc" id="L293">        StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L294">        String desc = antOption.getDescription();</span>
+<span class="pc bpc" id="L295" title="1 of 2 branches missed.">        if (desc == null) {</span>
+<span class="nc" id="L296">            throw new IllegalStateException(format(&quot;Description for %s may not be null&quot;, antOption.getName()));</span>
         }
-<span class="pc bpc" id="L297" title="1 of 2 branches missed.">        if (!desc.contains(&quot;.&quot;)) {</span>
-<span class="nc" id="L298">            throw new IllegalStateException(format(&quot;First sentence of description for %s must end with a '.'&quot;, antOption.getName()));</span>
+<span class="pc bpc" id="L298" title="1 of 2 branches missed.">        if (!desc.contains(&quot;.&quot;)) {</span>
+<span class="nc" id="L299">            throw new IllegalStateException(format(&quot;First sentence of description for %s must end with a '.'&quot;, antOption.getName()));</span>
         }
-<span class="fc bfc" id="L300" title="All 2 branches covered.">        if (addParam) {</span>
+<span class="fc bfc" id="L301" title="All 2 branches covered.">        if (addParam) {</span>
             String arg;
-<span class="fc bfc" id="L302" title="All 2 branches covered.">            if (antOption.hasArg()) {</span>
-<span class="fc" id="L303">                arg = desc.substring(desc.indexOf(&quot; &quot;) + 1, desc.indexOf(&quot;.&quot;) + 1);</span>
-<span class="fc" id="L304">                arg = WordUtils.capitalize(arg.substring(0, 1)) + arg.substring(1);</span>
+<span class="fc bfc" id="L303" title="All 2 branches covered.">            if (antOption.hasArg()) {</span>
+<span class="fc" id="L304">                arg = desc.substring(desc.indexOf(&quot; &quot;) + 1, desc.indexOf(&quot;.&quot;) + 1);</span>
+<span class="fc" id="L305">                arg = WordUtils.capitalize(arg.substring(0, 1)) + arg.substring(1);</span>
             } else {
-<span class="fc" id="L306">                arg = &quot;The state&quot;;</span>
+<span class="fc" id="L307">                arg = &quot;The state&quot;;</span>
             }
-<span class="fc" id="L308">            desc = maybeAddParamDescription(antOption, desc);</span>
-<span class="fc" id="L309">            sb.append(format(&quot;    /**%n     * %s%n     * @param %s %s%n&quot;, StringEscapeUtils.escapeHtml4(desc), antOption.getName(),</span>
-<span class="fc" id="L310">                    StringEscapeUtils.escapeHtml4(arg)));</span>
-<span class="fc" id="L311">        } else {</span>
-<span class="fc" id="L312">            sb.append(format(&quot;    /**%n     * %s%n&quot;, StringEscapeUtils.escapeHtml4(desc)));</span>
+<span class="fc" id="L309">            desc = maybeAddParamDescription(antOption, desc);</span>
+<span class="fc" id="L310">            sb.append(format(&quot;    /**%n     * %s%n     * @param %s %s%n&quot;, StringEscapeUtils.escapeHtml4(desc), antOption.getName(),</span>
+<span class="fc" id="L311">                    StringEscapeUtils.escapeHtml4(arg)));</span>
+<span class="fc" id="L312">        } else {</span>
+<span class="fc" id="L313">            sb.append(format(&quot;    /**%n     * %s%n&quot;, StringEscapeUtils.escapeHtml4(desc)));</span>
         }
-<span class="fc bfc" id="L314" title="All 2 branches covered.">        if (antOption.isDeprecated()) {</span>
-<span class="fc" id="L315">            sb.append(format(&quot;     * @deprecated %s%n&quot;, StringEscapeUtils.escapeHtml4(antOption.getDeprecated())));</span>
+<span class="fc bfc" id="L315" title="All 2 branches covered.">        if (antOption.isDeprecated()) {</span>
+<span class="fc" id="L316">            sb.append(format(&quot;     * @deprecated %s%n&quot;, StringEscapeUtils.escapeHtml4(antOption.getDeprecated())));</span>
         }
-<span class="fc" id="L317">        return sb.append(format(&quot;     */%n&quot;)).toString();</span>
+<span class="fc" id="L318">        return sb.append(format(&quot;     */%n&quot;)).toString();</span>
     }
 
     /**
@@ -323,10 +324,10 @@ public final class AntGenerator {
      * @return the signature of the attribute function.
      */
     public static String getAttributeFunctionName(final AntOption antOption) {
-<span class="fc" id="L326">        return &quot;set&quot; +</span>
-<span class="fc" id="L327">                WordUtils.capitalize(antOption.getName()) +</span>
-<span class="fc bfc" id="L328" title="All 2 branches covered.">                (antOption.hasArg() ? &quot;(String &quot; : &quot;(boolean &quot;) +</span>
-<span class="fc" id="L329">                antOption.getName() +</span>
+<span class="fc" id="L327">        return &quot;set&quot; +</span>
+<span class="fc" id="L328">                WordUtils.capitalize(antOption.getName()) +</span>
+<span class="fc bfc" id="L329" title="All 2 branches covered.">                (antOption.hasArg() ? &quot;(String &quot; : &quot;(boolean &quot;) +</span>
+<span class="fc" id="L330">                antOption.getName() +</span>
                 &quot;)&quot;;
     }
 }
