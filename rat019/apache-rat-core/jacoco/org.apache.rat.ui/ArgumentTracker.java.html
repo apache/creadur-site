@@ -146,10 +146,10 @@ public final class ArgumentTracker {
      * @param value the value to set.
      */
     public void setArg(final String trackerKey, final String value) {
-<span class="pc bpc" id="L149" title="2 of 4 branches missed.">        if (value == null || StringUtils.isNotBlank(value)) {</span>
+<span class="pc bpc" id="L149" title="1 of 4 branches missed.">        if (value == null || StringUtils.isNotBlank(value)) {</span>
 <span class="pc bpc" id="L150" title="1 of 2 branches missed.">            if (validateSet(trackerKey)) {</span>
 <span class="fc" id="L151">                Option ratOption = Arg.findArg(trackerKey).find(trackerKey);</span>
-<span class="pc bpc" id="L152" title="1 of 2 branches missed.">                if (ratOption.hasArg()) {</span>
+<span class="pc bpc" id="L152" title="1 of 4 branches missed.">                if (ratOption.hasArg() || value == null) {</span>
 <span class="fc" id="L153">                    List&lt;String&gt; values = new ArrayList&lt;&gt;();</span>
 <span class="pc bpc" id="L154" title="1 of 2 branches missed.">                    if (DefaultLog.getInstance().isEnabled(Log.Level.DEBUG)) {</span>
 <span class="nc" id="L155">                        DefaultLog.getInstance().debug(String.format(&quot;Setting %s to '%s'&quot;, trackerKey, value));</span>

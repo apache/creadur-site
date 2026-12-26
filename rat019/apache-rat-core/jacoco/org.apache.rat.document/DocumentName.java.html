@@ -44,7 +44,7 @@ import org.apache.commons.lang3.tuple.Pair;
  * naming on various operating systems. DocumentNames have several components:
  * &lt;ul&gt;
  *     &lt;li&gt;{@code root} - where in the file system the name starts (e.g C:\ on Microsoft Windows). May be empty but not null.&lt;/li&gt;
- *     &lt;li&gt;{@code dirSeparator} - the separator between name segments (e.g. &quot;\&quot; on Microsoft Windows, &quot;/&quot; on linux). May not be
+ *     &lt;li&gt;{@code dirSeparator} - the separator between name segments (e.g. &quot;\&quot; on Microsoft Windows, &quot;/&quot; on Linux). May not be
  *     empty or null.&lt;/li&gt;
  *     &lt;li&gt;{@code name} - the name of the file relative to the {@code root}. May not be null. Does NOT begin with a {@code dirSeparator}&lt;/li&gt;
  *     &lt;li&gt;{@code baseName} - the name of a directory or file from which this file is reported. A DocumentName with a
@@ -676,11 +676,12 @@ public class DocumentName implements Comparable&lt;DocumentName&gt; {
         /**
          * Create based on the file provided.
          * @param file the file to base the builder on.
+         * @see #setName(File)
          */
         private Builder(final File file) {
-<span class="fc" id="L681">            this(FSInfo.getDefault());</span>
-<span class="fc" id="L682">            setName(file);</span>
-<span class="fc" id="L683">        }</span>
+<span class="fc" id="L682">            this(FSInfo.getDefault());</span>
+<span class="fc" id="L683">            setName(file);</span>
+<span class="fc" id="L684">        }</span>
 
         /**
          * Used in testing.
@@ -688,51 +689,51 @@ public class DocumentName implements Comparable&lt;DocumentName&gt; {
          * @param file the file to process.
          */
         Builder(final FSInfo fsInfo, final File file) {
-<span class="fc" id="L691">            this(fsInfo);</span>
-<span class="fc" id="L692">            setName(file);</span>
-<span class="fc" id="L693">        }</span>
+<span class="fc" id="L692">            this(fsInfo);</span>
+<span class="fc" id="L693">            setName(file);</span>
+<span class="fc" id="L694">        }</span>
 
         /**
          * Create a Builder that clones the specified DocumentName.
          * @param documentName the DocumentName to clone.
          */
-<span class="fc" id="L699">        Builder(final DocumentName documentName) {</span>
-<span class="fc" id="L700">            this.root = documentName.root;</span>
-<span class="fc" id="L701">            this.name = documentName.name;</span>
-<span class="fc" id="L702">            this.baseName = documentName.baseName;</span>
-<span class="fc" id="L703">            this.fsInfo = documentName.fsInfo;</span>
-<span class="fc" id="L704">        }</span>
+<span class="fc" id="L700">        Builder(final DocumentName documentName) {</span>
+<span class="fc" id="L701">            this.root = documentName.root;</span>
+<span class="fc" id="L702">            this.name = documentName.name;</span>
+<span class="fc" id="L703">            this.baseName = documentName.baseName;</span>
+<span class="fc" id="L704">            this.fsInfo = documentName.fsInfo;</span>
+<span class="fc" id="L705">        }</span>
 
         /**
          * Get the directory separator for this builder.
          * @return the directory separator fo this builder.
          */
         public String directorySeparator() {
-<span class="fc" id="L711">            return fsInfo.dirSeparator();</span>
+<span class="fc" id="L712">            return fsInfo.dirSeparator();</span>
         }
 
         /**
          * Verify that the builder will build a proper DocumentName.
          */
         private void verify() {
-<span class="fc" id="L718">            Objects.requireNonNull(name, &quot;Name must not be null&quot;);</span>
-<span class="fc bfc" id="L719" title="All 2 branches covered.">            if (name.startsWith(fsInfo.dirSeparator())) {</span>
-<span class="fc" id="L720">                name = name.substring(fsInfo.dirSeparator().length());</span>
+<span class="fc" id="L719">            Objects.requireNonNull(name, &quot;Name must not be null&quot;);</span>
+<span class="fc bfc" id="L720" title="All 2 branches covered.">            if (name.startsWith(fsInfo.dirSeparator())) {</span>
+<span class="fc" id="L721">                name = name.substring(fsInfo.dirSeparator().length());</span>
             }
-<span class="fc bfc" id="L722" title="All 2 branches covered.">            if (!sameNameFlag) {</span>
-<span class="fc" id="L723">                Objects.requireNonNull(baseName, &quot;Basename must not be null&quot;);</span>
-<span class="fc bfc" id="L724" title="All 2 branches covered.">                if (this.root.isBlank()) {</span>
-<span class="fc" id="L725">                    this.root = this.baseName.getRoot();</span>
+<span class="fc bfc" id="L723" title="All 2 branches covered.">            if (!sameNameFlag) {</span>
+<span class="fc" id="L724">                Objects.requireNonNull(baseName, &quot;Basename must not be null&quot;);</span>
+<span class="fc bfc" id="L725" title="All 2 branches covered.">                if (this.root.isBlank()) {</span>
+<span class="fc" id="L726">                    this.root = this.baseName.getRoot();</span>
                 }
             }
-<span class="fc bfc" id="L728" title="All 2 branches covered.">            if (this.root.isBlank()) {</span>
-<span class="fc" id="L729">                this.root = this.fsInfo.roots()[0];</span>
+<span class="fc bfc" id="L729" title="All 2 branches covered.">            if (this.root.isBlank()) {</span>
+<span class="fc" id="L730">                this.root = this.fsInfo.roots()[0];</span>
             } else {
-<span class="pc bpc" id="L731" title="1 of 2 branches missed.">                if (!List.of(this.fsInfo.roots()).contains(this.root)) {</span>
-<span class="nc" id="L732">                    throw new IllegalArgumentException(String.format(&quot;'%s' is not a valid root for %s&quot;, this.root, this.fsInfo));</span>
+<span class="pc bpc" id="L732" title="1 of 2 branches missed.">                if (!List.of(this.fsInfo.roots()).contains(this.root)) {</span>
+<span class="nc" id="L733">                    throw new IllegalArgumentException(String.format(&quot;'%s' is not a valid root for %s&quot;, this.root, this.fsInfo));</span>
                 }
             }
-<span class="fc" id="L735">        }</span>
+<span class="fc" id="L736">        }</span>
 
         /**
          * Sets the root for the DocumentName.
@@ -740,8 +741,8 @@ public class DocumentName implements Comparable&lt;DocumentName&gt; {
          * @return this.
          */
         public Builder setRoot(final String root) {
-<span class="fc" id="L743">            this.root = StringUtils.defaultIfBlank(root, &quot;&quot;);</span>
-<span class="fc" id="L744">            return this;</span>
+<span class="fc" id="L744">            this.root = StringUtils.defaultIfBlank(root, &quot;&quot;);</span>
+<span class="fc" id="L745">            return this;</span>
         }
 
         /**
@@ -755,12 +756,12 @@ public class DocumentName implements Comparable&lt;DocumentName&gt; {
          * @return this
          */
         public Builder setName(final String name) {
-<span class="fc" id="L758">            Pair&lt;String, String&gt; pair = splitRoot(StringUtils.defaultIfBlank(name, &quot;&quot;));</span>
-<span class="fc bfc" id="L759" title="All 2 branches covered.">            if (this.root.isEmpty()) {</span>
-<span class="fc" id="L760">                setRoot(pair.getLeft());</span>
+<span class="fc" id="L759">            Pair&lt;String, String&gt; pair = splitRoot(StringUtils.defaultIfBlank(name, &quot;&quot;));</span>
+<span class="fc bfc" id="L760" title="All 2 branches covered.">            if (this.root.isEmpty()) {</span>
+<span class="fc" id="L761">                setRoot(pair.getLeft());</span>
             }
-<span class="fc" id="L762">            this.name = fsInfo.normalize(pair.getRight());</span>
-<span class="fc" id="L763">            return this;</span>
+<span class="fc" id="L763">            this.name = fsInfo.normalize(pair.getRight());</span>
+<span class="fc" id="L764">            return this;</span>
         }
 
         /**
@@ -772,12 +773,12 @@ public class DocumentName implements Comparable&lt;DocumentName&gt; {
          * @return the root/name pair.
          */
         Pair&lt;String, String&gt; splitRoot(final String name) {
-<span class="fc" id="L775">            String workingName = name;</span>
-<span class="fc" id="L776">            String workingRoot = fsInfo.rootFor(name).orElse(&quot;&quot;);</span>
-<span class="fc bfc" id="L777" title="All 2 branches covered.">            if (!workingRoot.isEmpty()) {</span>
-<span class="fc" id="L778">                workingName = workingName.substring(workingRoot.length());</span>
+<span class="fc" id="L776">            String workingName = name;</span>
+<span class="fc" id="L777">            String workingRoot = fsInfo.rootFor(name).orElse(&quot;&quot;);</span>
+<span class="fc bfc" id="L778" title="All 2 branches covered.">            if (!workingRoot.isEmpty()) {</span>
+<span class="fc" id="L779">                workingName = workingName.substring(workingRoot.length());</span>
             }
-<span class="fc" id="L780">            return ImmutablePair.of(workingRoot, workingName);</span>
+<span class="fc" id="L781">            return ImmutablePair.of(workingRoot, workingName);</span>
         }
 
         /**
@@ -785,33 +786,38 @@ public class DocumentName implements Comparable&lt;DocumentName&gt; {
          * @param root the root to set the builder root to if it is empty.
          */
         private void setEmptyRoot(final String root) {
-<span class="pc bpc" id="L788" title="1 of 2 branches missed.">            if (this.root.isEmpty()) {</span>
-<span class="fc" id="L789">                this.root = root;</span>
+<span class="pc bpc" id="L789" title="1 of 2 branches missed.">            if (this.root.isEmpty()) {</span>
+<span class="fc" id="L790">                this.root = root;</span>
             }
-<span class="fc" id="L791">        }</span>
+<span class="fc" id="L792">        }</span>
 
         /**
-         * Sets the properties from the file. Will reset the baseName appropriately.
+         * Sets the properties from the file.
+         * &lt;ul&gt;
+         * &lt;li&gt;If the file is a directory it is its own basename&lt;/li&gt;
+         * &lt;li&gt;If the file has no parent file then the file will be its own the basename.&lt;/li&gt;
+         * &lt;li&gt;Otherwise the parent directory will be the basename.&lt;/li&gt;
+         * &lt;/ul&gt;
          * @param file the file to set the properties from.
          * @return this.
          */
         public Builder setName(final File file) {
-<span class="fc" id="L799">            Pair&lt;String, String&gt; pair = splitRoot(file.getAbsolutePath());</span>
-<span class="fc" id="L800">            setEmptyRoot(pair.getLeft());</span>
-<span class="fc" id="L801">            this.name = fsInfo.normalize(pair.getRight());</span>
-<span class="fc bfc" id="L802" title="All 2 branches covered.">            if (file.isDirectory()) {</span>
-<span class="fc" id="L803">                sameNameFlag = true;</span>
+<span class="fc" id="L805">            Pair&lt;String, String&gt; pair = splitRoot(file.getAbsolutePath());</span>
+<span class="fc" id="L806">            setEmptyRoot(pair.getLeft());</span>
+<span class="fc" id="L807">            this.name = fsInfo.normalize(pair.getRight());</span>
+<span class="fc bfc" id="L808" title="All 2 branches covered.">            if (file.isDirectory()) {</span>
+<span class="fc" id="L809">                sameNameFlag = true;</span>
             } else {
-<span class="fc" id="L805">                File p = file.getParentFile();</span>
-<span class="pc bpc" id="L806" title="1 of 2 branches missed.">                if (p != null) {</span>
-<span class="fc" id="L807">                    setBaseName(p);</span>
+<span class="fc" id="L811">                File p = file.getParentFile();</span>
+<span class="pc bpc" id="L812" title="1 of 2 branches missed.">                if (p != null) {</span>
+<span class="fc" id="L813">                    setBaseName(p);</span>
                 } else {
-<span class="nc" id="L809">                    Builder baseBuilder = new Builder(this.fsInfo).setName(this.directorySeparator());</span>
-<span class="nc" id="L810">                    baseBuilder.sameNameFlag = true;</span>
-<span class="nc" id="L811">                    setBaseName(baseBuilder.build());</span>
+<span class="nc" id="L815">                    Builder baseBuilder = new Builder(this.fsInfo).setName(this.directorySeparator());</span>
+<span class="nc" id="L816">                    baseBuilder.sameNameFlag = true;</span>
+<span class="nc" id="L817">                    setBaseName(baseBuilder.build());</span>
                 }
             }
-<span class="fc" id="L814">            return this;</span>
+<span class="fc" id="L820">            return this;</span>
         }
 
         /**
@@ -824,10 +830,10 @@ public class DocumentName implements Comparable&lt;DocumentName&gt; {
          * @return this.
          */
         public Builder setBaseName(final String baseName) {
-<span class="fc" id="L827">            DocumentName.Builder builder = DocumentName.builder(fsInfo).setName(baseName);</span>
-<span class="fc" id="L828">            builder.sameNameFlag = true;</span>
-<span class="fc" id="L829">            setBaseName(builder);</span>
-<span class="fc" id="L830">            return this;</span>
+<span class="fc" id="L833">            DocumentName.Builder builder = DocumentName.builder(fsInfo).setName(baseName);</span>
+<span class="fc" id="L834">            builder.sameNameFlag = true;</span>
+<span class="fc" id="L835">            setBaseName(builder);</span>
+<span class="fc" id="L836">            return this;</span>
         }
 
         /**
@@ -837,11 +843,11 @@ public class DocumentName implements Comparable&lt;DocumentName&gt; {
          * @return this.
          */
         public Builder setBaseName(final DocumentName baseName) {
-<span class="fc" id="L840">            this.baseName = baseName;</span>
-<span class="pc bpc" id="L841" title="1 of 2 branches missed.">            if (!baseName.getRoot().isEmpty()) {</span>
-<span class="fc" id="L842">                this.root = baseName.getRoot();</span>
+<span class="fc" id="L846">            this.baseName = baseName;</span>
+<span class="pc bpc" id="L847" title="1 of 2 branches missed.">            if (!baseName.getRoot().isEmpty()) {</span>
+<span class="fc" id="L848">                this.root = baseName.getRoot();</span>
             }
-<span class="fc" id="L844">            return this;</span>
+<span class="fc" id="L850">            return this;</span>
         }
 
         /**
@@ -849,9 +855,9 @@ public class DocumentName implements Comparable&lt;DocumentName&gt; {
          * @param builder the builder for the base name.
          */
         private void setBaseName(final DocumentName.Builder builder) {
-<span class="fc" id="L852">            this.baseName = builder.build();</span>
-<span class="fc" id="L853">            this.sameNameFlag = false;</span>
-<span class="fc" id="L854">        }</span>
+<span class="fc" id="L858">            this.baseName = builder.build();</span>
+<span class="fc" id="L859">            this.sameNameFlag = false;</span>
+<span class="fc" id="L860">        }</span>
 
         /**
          * Sets the basename from a File. Sets {@link #root} and the {@link #baseName}
@@ -860,45 +866,45 @@ public class DocumentName implements Comparable&lt;DocumentName&gt; {
          * @return this.
          */
         public Builder setBaseName(final File file) {
-<span class="fc" id="L863">            DocumentName.Builder builder = DocumentName.builder(fsInfo).setName(file);</span>
-<span class="fc" id="L864">            builder.sameNameFlag = true;</span>
-<span class="fc" id="L865">            setBaseName(builder);</span>
-<span class="fc" id="L866">            return this;</span>
+<span class="fc" id="L869">            DocumentName.Builder builder = DocumentName.builder(fsInfo).setName(file);</span>
+<span class="fc" id="L870">            builder.sameNameFlag = true;</span>
+<span class="fc" id="L871">            setBaseName(builder);</span>
+<span class="fc" id="L872">            return this;</span>
         }
 
         // only called if basName is not null
         private void verifyBaseName() {
-<span class="fc bfc" id="L871" title="All 2 branches covered.">            if (!this.name.startsWith(baseName.name)) {</span>
-<span class="pc bpc" id="L872" title="1 of 2 branches missed.">                this.name = this.name.isEmpty() ? baseName.name :</span>
-<span class="fc" id="L873">                        baseName.name + fsInfo.dirSeparator() + this.name;</span>
+<span class="fc bfc" id="L877" title="All 2 branches covered.">            if (!this.name.startsWith(baseName.name)) {</span>
+<span class="pc bpc" id="L878" title="1 of 2 branches missed.">                this.name = this.name.isEmpty() ? baseName.name :</span>
+<span class="fc" id="L879">                        baseName.name + fsInfo.dirSeparator() + this.name;</span>
             }
-<span class="fc bfc" id="L875" title="All 2 branches covered.">            if (!this.baseName.getRoot().equals(root)) {</span>
-<span class="fc" id="L876">                Builder builder = new Builder(baseName).setRoot(root);</span>
-<span class="pc bpc" id="L877" title="2 of 4 branches missed.">                if (baseName.baseName != null &amp;&amp; baseName.baseName != baseName) {</span>
-<span class="nc" id="L878">                    builder.setBaseName(baseName.baseName);</span>
+<span class="fc bfc" id="L881" title="All 2 branches covered.">            if (!this.baseName.getRoot().equals(root)) {</span>
+<span class="fc" id="L882">                Builder builder = new Builder(baseName).setRoot(root);</span>
+<span class="pc bpc" id="L883" title="2 of 4 branches missed.">                if (baseName.baseName != null &amp;&amp; baseName.baseName != baseName) {</span>
+<span class="nc" id="L884">                    builder.setBaseName(baseName.baseName);</span>
                 } else {
-<span class="fc" id="L880">                    builder.baseName = null;</span>
-<span class="fc" id="L881">                    builder.sameNameFlag = true;</span>
+<span class="fc" id="L886">                    builder.baseName = null;</span>
+<span class="fc" id="L887">                    builder.sameNameFlag = true;</span>
                 }
-<span class="fc" id="L883">                this.baseName = builder.build();</span>
+<span class="fc" id="L889">                this.baseName = builder.build();</span>
             }
 
-<span class="fc" id="L886">        }</span>
+<span class="fc" id="L892">        }</span>
 
         /**
          * Build a DocumentName from this builder.
          * @return A new DocumentName.
          */
         public DocumentName build() {
-<span class="fc" id="L893">            verify();</span>
-<span class="fc bfc" id="L894" title="All 2 branches covered.">            if (this.baseName != null) {</span>
-<span class="fc" id="L895">                verifyBaseName();</span>
+<span class="fc" id="L899">            verify();</span>
+<span class="fc bfc" id="L900" title="All 2 branches covered.">            if (this.baseName != null) {</span>
+<span class="fc" id="L901">                verifyBaseName();</span>
             } else {
-<span class="pc bpc" id="L897" title="1 of 2 branches missed.">                if (this.name.startsWith(root)) {</span>
-<span class="nc" id="L898">                    this.name = this.name.substring(root.length());</span>
+<span class="pc bpc" id="L903" title="1 of 2 branches missed.">                if (this.name.startsWith(root)) {</span>
+<span class="nc" id="L904">                    this.name = this.name.substring(root.length());</span>
                 }
             }
-<span class="fc" id="L901">            return new DocumentName(this);</span>
+<span class="fc" id="L907">            return new DocumentName(this);</span>
         }
     }
 }

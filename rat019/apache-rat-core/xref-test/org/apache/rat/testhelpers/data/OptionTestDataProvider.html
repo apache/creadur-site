@@ -337,368 +337,365 @@
 <a class="jxr_linenumber" name="L329" href="#L329">329</a>     @Override
 <a class="jxr_linenumber" name="L330" href="#L330">330</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> inputSourceTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
 <a class="jxr_linenumber" name="L331" href="#L331">331</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">""</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"inputFile.txt"</span>})),
-<a class="jxr_linenumber" name="L332" href="#L332">332</a>                 dirPath -&gt; {
-<a class="jxr_linenumber" name="L333" href="#L333">333</a>                     File input = dirPath.resolve(<span class="jxr_string">"inputFile.txt"</span>).toFile();
-<a class="jxr_linenumber" name="L334" href="#L334">334</a>                     FileUtils.mkDir(input.getParentFile());
-<a class="jxr_linenumber" name="L335" href="#L335">335</a>                 },
-<a class="jxr_linenumber" name="L336" href="#L336">336</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().hasSource()).isTrue()));
-<a class="jxr_linenumber" name="L337" href="#L337">337</a>     }
-<a class="jxr_linenumber" name="L338" href="#L338">338</a> 
-<a class="jxr_linenumber" name="L339" href="#L339">339</a>     @Override
-<a class="jxr_linenumber" name="L340" href="#L340">340</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> helpLicenses(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L341" href="#L341">341</a>         PrintStream origin = System.out;
-<a class="jxr_linenumber" name="L342" href="#L342">342</a>         ByteArrayOutputStream baos = <strong class="jxr_keyword">new</strong> ByteArrayOutputStream();
-<a class="jxr_linenumber" name="L343" href="#L343">343</a>         PrintStream out = <strong class="jxr_keyword">new</strong> PrintStream(baos);
-<a class="jxr_linenumber" name="L344" href="#L344">344</a> 
-<a class="jxr_linenumber" name="L345" href="#L345">345</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"stdOut"</span>,
-<a class="jxr_linenumber" name="L346" href="#L346">346</a>                 Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
-<a class="jxr_linenumber" name="L347" href="#L347">347</a>                 basePath -&gt; System.setOut(out),
-<a class="jxr_linenumber" name="L348" href="#L348">348</a>                 validatorData -&gt; {
-<a class="jxr_linenumber" name="L349" href="#L349">349</a>                     System.setOut(origin);
-<a class="jxr_linenumber" name="L350" href="#L350">350</a>                     String txt = baos.toString();
-<a class="jxr_linenumber" name="L351" href="#L351">351</a>                     assertThat(txt).contains(<span class="jxr_string">"====== Licenses ======"</span>);
-<a class="jxr_linenumber" name="L352" href="#L352">352</a>                     assertThat(txt).contains(<span class="jxr_string">"====== Defined Matchers ======"</span>);
-<a class="jxr_linenumber" name="L353" href="#L353">353</a>                     assertThat(txt).contains(<span class="jxr_string">"====== Defined Families ======"</span>);
-<a class="jxr_linenumber" name="L354" href="#L354">354</a>                 }));
-<a class="jxr_linenumber" name="L355" href="#L355">355</a>     }
-<a class="jxr_linenumber" name="L356" href="#L356">356</a> 
-<a class="jxr_linenumber" name="L357" href="#L357">357</a>     @Override
-<a class="jxr_linenumber" name="L358" href="#L358">358</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licensesApprovedFileTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L359" href="#L359">359</a>         execLicensesApprovedTest(result, option,
-<a class="jxr_linenumber" name="L360" href="#L360">360</a>                 <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"licensesApproved.txt"</span>},
-<a class="jxr_linenumber" name="L361" href="#L361">361</a>                 basePath -&gt; writeFile(basePath.toFile(), <span class="jxr_string">"licensesApproved.txt"</span>, Arrays.asList(<span class="jxr_string">"one"</span>, <span class="jxr_string">"two"</span>)));
-<a class="jxr_linenumber" name="L362" href="#L362">362</a>     }
-<a class="jxr_linenumber" name="L363" href="#L363">363</a> 
-<a class="jxr_linenumber" name="L364" href="#L364">364</a>     @Override
-<a class="jxr_linenumber" name="L365" href="#L365">365</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licensesApprovedTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L366" href="#L366">366</a>         execLicensesApprovedTest(result, option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"one, two"</span>}, DataUtils.NO_SETUP);
-<a class="jxr_linenumber" name="L367" href="#L367">367</a>     }
-<a class="jxr_linenumber" name="L368" href="#L368">368</a> 
-<a class="jxr_linenumber" name="L369" href="#L369">369</a>     @Override
-<a class="jxr_linenumber" name="L370" href="#L370">370</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licensesDeniedTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L371" href="#L371">371</a>         result.add(execLicensesDeniedTest(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"ILLUMOS"</span>}, DataUtils.NO_SETUP));
-<a class="jxr_linenumber" name="L372" href="#L372">372</a>     }
-<a class="jxr_linenumber" name="L373" href="#L373">373</a> 
-<a class="jxr_linenumber" name="L374" href="#L374">374</a>     @Override
-<a class="jxr_linenumber" name="L375" href="#L375">375</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licensesDeniedFileTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L376" href="#L376">376</a>         result.add(execLicensesDeniedTest(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"licensesDenied.txt"</span>},
-<a class="jxr_linenumber" name="L377" href="#L377">377</a>                 basePath -&gt; writeFile(basePath.toFile(), <span class="jxr_string">"licensesDenied.txt"</span>, Collections.singletonList(<span class="jxr_string">"ILLUMOS"</span>))));
-<a class="jxr_linenumber" name="L378" href="#L378">378</a>     }
-<a class="jxr_linenumber" name="L379" href="#L379">379</a> 
-<a class="jxr_linenumber" name="L380" href="#L380">380</a>     @Override
-<a class="jxr_linenumber" name="L381" href="#L381">381</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licenseFamiliesApprovedFileTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L382" href="#L382">382</a>         execLicenseFamiliesApprovedTest(result, option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"familiesApproved.txt"</span>},
-<a class="jxr_linenumber" name="L383" href="#L383">383</a>                 basePath -&gt; writeFile(basePath.toFile(), <span class="jxr_string">"familiesApproved.txt"</span>, Collections.singletonList(<span class="jxr_string">"catz"</span>)));
-<a class="jxr_linenumber" name="L384" href="#L384">384</a>     }
-<a class="jxr_linenumber" name="L385" href="#L385">385</a> 
-<a class="jxr_linenumber" name="L386" href="#L386">386</a>     @Override
-<a class="jxr_linenumber" name="L387" href="#L387">387</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licenseFamiliesApprovedTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L388" href="#L388">388</a>         execLicenseFamiliesApprovedTest(result, option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"catz"</span>}, DataUtils.NO_SETUP);
-<a class="jxr_linenumber" name="L389" href="#L389">389</a>     }
-<a class="jxr_linenumber" name="L390" href="#L390">390</a> 
-<a class="jxr_linenumber" name="L391" href="#L391">391</a>     @Override
-<a class="jxr_linenumber" name="L392" href="#L392">392</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licenseFamiliesDeniedFileTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L393" href="#L393">393</a>         result.add(execLicenseFamiliesDeniedTest(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"familiesDenied.txt"</span>},
-<a class="jxr_linenumber" name="L394" href="#L394">394</a>                 baseDir -&gt; writeFile(baseDir.toFile(), <span class="jxr_string">"familiesDenied.txt"</span>, Collections.singletonList(<span class="jxr_string">"GPL"</span>))));
-<a class="jxr_linenumber" name="L395" href="#L395">395</a>     }
-<a class="jxr_linenumber" name="L396" href="#L396">396</a> 
-<a class="jxr_linenumber" name="L397" href="#L397">397</a>     @Override
-<a class="jxr_linenumber" name="L398" href="#L398">398</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licenseFamiliesDeniedTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L399" href="#L399">399</a>         result.add(execLicenseFamiliesDeniedTest(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"GPL"</span>}, DataUtils.NO_SETUP));
-<a class="jxr_linenumber" name="L400" href="#L400">400</a>     }
-<a class="jxr_linenumber" name="L401" href="#L401">401</a> 
-<a class="jxr_linenumber" name="L402" href="#L402">402</a>     @Override
-<a class="jxr_linenumber" name="L403" href="#L403">403</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> counterMaxTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L404" href="#L404">404</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(DataUtils.asDirName(option), Collections.singletonList(ImmutablePair.nullPair()),
-<a class="jxr_linenumber" name="L405" href="#L405">405</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L406" href="#L406">406</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.UNAPPROVED)).isZero()));
-<a class="jxr_linenumber" name="L407" href="#L407">407</a> 
-<a class="jxr_linenumber" name="L408" href="#L408">408</a> 
-<a class="jxr_linenumber" name="L409" href="#L409">409</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"negativeValue"</span>, Collections.singletonList(ImmutablePair.of(option,
-<a class="jxr_linenumber" name="L410" href="#L410">410</a>                 <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"Unapproved:-1"</span>, <span class="jxr_string">"ignored:1"</span>})),
-<a class="jxr_linenumber" name="L411" href="#L411">411</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L412" href="#L412">412</a>                 validatorData -&gt; {
-<a class="jxr_linenumber" name="L413" href="#L413">413</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMax(ClaimStatistic.Counter.UNAPPROVED)).isEqualTo(Integer.MAX_VALUE);
-<a class="jxr_linenumber" name="L414" href="#L414">414</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMax(ClaimStatistic.Counter.IGNORED)).isEqualTo(1);
-<a class="jxr_linenumber" name="L415" href="#L415">415</a>                 }));
-<a class="jxr_linenumber" name="L416" href="#L416">416</a> 
-<a class="jxr_linenumber" name="L417" href="#L417">417</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"standardValue"</span>, Collections.singletonList(ImmutablePair.of(option,
-<a class="jxr_linenumber" name="L418" href="#L418">418</a>                 <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"Unapproved:5"</span>, <span class="jxr_string">"ignored:0"</span>})),
-<a class="jxr_linenumber" name="L419" href="#L419">419</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L420" href="#L420">420</a>                 validatorData -&gt; {
-<a class="jxr_linenumber" name="L421" href="#L421">421</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMax(ClaimStatistic.Counter.UNAPPROVED)).isEqualTo(5);
-<a class="jxr_linenumber" name="L422" href="#L422">422</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMax(ClaimStatistic.Counter.IGNORED)).isZero();
-<a class="jxr_linenumber" name="L423" href="#L423">423</a>                 }));
-<a class="jxr_linenumber" name="L424" href="#L424">424</a>     }
-<a class="jxr_linenumber" name="L425" href="#L425">425</a> 
-<a class="jxr_linenumber" name="L426" href="#L426">426</a>     @Override
-<a class="jxr_linenumber" name="L427" href="#L427">427</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> counterMinTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L428" href="#L428">428</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(DataUtils.asDirName(option), Collections.singletonList(ImmutablePair.nullPair()),
-<a class="jxr_linenumber" name="L429" href="#L429">429</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L430" href="#L430">430</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.UNAPPROVED)).isZero()));
-<a class="jxr_linenumber" name="L431" href="#L431">431</a> 
-<a class="jxr_linenumber" name="L432" href="#L432">432</a>         String[] args = {<span class="jxr_string">"Unapproved:1"</span>, <span class="jxr_string">"ignored:1"</span>};
-<a class="jxr_linenumber" name="L433" href="#L433">433</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"capitalized"</span>, Collections.singletonList(ImmutablePair.of(option, args)),
-<a class="jxr_linenumber" name="L434" href="#L434">434</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L435" href="#L435">435</a>                 validatorData -&gt; {
-<a class="jxr_linenumber" name="L436" href="#L436">436</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.UNAPPROVED)).isEqualTo(1);
-<a class="jxr_linenumber" name="L437" href="#L437">437</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.IGNORED)).isEqualTo(1);
-<a class="jxr_linenumber" name="L438" href="#L438">438</a>                 }));
-<a class="jxr_linenumber" name="L439" href="#L439">439</a> 
-<a class="jxr_linenumber" name="L440" href="#L440">440</a>         args = <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"unapproved:5"</span>, <span class="jxr_string">"ignored:0"</span>};
-<a class="jxr_linenumber" name="L441" href="#L441">441</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"lowerCase"</span>, Collections.singletonList(ImmutablePair.of(option, args)),
-<a class="jxr_linenumber" name="L442" href="#L442">442</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L443" href="#L443">443</a>                 validatorData -&gt; {
-<a class="jxr_linenumber" name="L444" href="#L444">444</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.UNAPPROVED)).isEqualTo(5);
-<a class="jxr_linenumber" name="L445" href="#L445">445</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.IGNORED)).isZero();
-<a class="jxr_linenumber" name="L446" href="#L446">446</a>                 }));
-<a class="jxr_linenumber" name="L447" href="#L447">447</a> 
-<a class="jxr_linenumber" name="L448" href="#L448">448</a>         args = <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"unapproved:-5"</span>, <span class="jxr_string">"ignored:0"</span>};
-<a class="jxr_linenumber" name="L449" href="#L449">449</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"negativeValue"</span>, Collections.singletonList(ImmutablePair.of(option, args)),
-<a class="jxr_linenumber" name="L450" href="#L450">450</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L451" href="#L451">451</a>                 validatorData -&gt; {
-<a class="jxr_linenumber" name="L452" href="#L452">452</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.UNAPPROVED)).isEqualTo(-5);
-<a class="jxr_linenumber" name="L453" href="#L453">453</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.IGNORED)).isZero();
-<a class="jxr_linenumber" name="L454" href="#L454">454</a>                 }));
-<a class="jxr_linenumber" name="L455" href="#L455">455</a>     }
-<a class="jxr_linenumber" name="L456" href="#L456">456</a> 
-<a class="jxr_linenumber" name="L457" href="#L457">457</a>     @Override
-<a class="jxr_linenumber" name="L458" href="#L458">458</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> configTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L459" href="#L459">459</a>         Consumer&lt;Path&gt; setupFiles = basePath -&gt; {
-<a class="jxr_linenumber" name="L460" href="#L460">460</a>             Path ratDir = basePath.resolve(<span class="jxr_string">".rat"</span>);
-<a class="jxr_linenumber" name="L461" href="#L461">461</a>             FileUtils.mkDir(ratDir.toFile());
-<a class="jxr_linenumber" name="L462" href="#L462">462</a>             Path oneXml = ratDir.resolve(<span class="jxr_string">"One.xml"</span>);
-<a class="jxr_linenumber" name="L463" href="#L463">463</a>             DataUtils.generateTextConfig(oneXml, <span class="jxr_string">"ONE"</span>, <span class="jxr_string">"one"</span>);
-<a class="jxr_linenumber" name="L464" href="#L464">464</a> 
-<a class="jxr_linenumber" name="L465" href="#L465">465</a>             Path twoXml = ratDir.resolve(<span class="jxr_string">"Two.xml"</span>);
-<a class="jxr_linenumber" name="L466" href="#L466">466</a>             DataUtils.generateTextConfig(twoXml, <span class="jxr_string">"TWO"</span>, <span class="jxr_string">"two"</span>);
-<a class="jxr_linenumber" name="L467" href="#L467">467</a>         };
-<a class="jxr_linenumber" name="L468" href="#L468">468</a>         String[] args = {<span class="jxr_string">".rat/One.xml"</span>, <span class="jxr_string">".rat/Two.xml"</span>};
-<a class="jxr_linenumber" name="L469" href="#L469">469</a> 
-<a class="jxr_linenumber" name="L470" href="#L470">470</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"withDefaults"</span>, Collections.singletonList(ImmutablePair.of(option, args)),
-<a class="jxr_linenumber" name="L471" href="#L471">471</a>                 setupFiles,
-<a class="jxr_linenumber" name="L472" href="#L472">472</a>                 validatorData -&gt; {
-<a class="jxr_linenumber" name="L473" href="#L473">473</a>                     SortedSet&lt;ILicense&gt; set = validatorData.getConfiguration().getLicenses(LicenseSetFactory.LicenseFilter.ALL);
-<a class="jxr_linenumber" name="L474" href="#L474">474</a>                     assertThat(set).hasSizeGreaterThan(2);
-<a class="jxr_linenumber" name="L475" href="#L475">475</a>                     assertThat(LicenseSetFactory.search(<span class="jxr_string">"ONE"</span>, <span class="jxr_string">"ONE"</span>, set)).isPresent();
-<a class="jxr_linenumber" name="L476" href="#L476">476</a>                     assertThat(LicenseSetFactory.search(<span class="jxr_string">"TWO"</span>, <span class="jxr_string">"TWO"</span>, set)).isPresent();
-<a class="jxr_linenumber" name="L477" href="#L477">477</a>                 }));
-<a class="jxr_linenumber" name="L478" href="#L478">478</a> 
-<a class="jxr_linenumber" name="L479" href="#L479">479</a>         <strong class="jxr_keyword">if</strong> (!Arg.CONFIGURATION_NO_DEFAULTS.isEmpty()) {
-<a class="jxr_linenumber" name="L480" href="#L480">480</a>             result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"withoutDefaults"</span>, Arrays.asList(ImmutablePair.of(option, args),
-<a class="jxr_linenumber" name="L481" href="#L481">481</a>                     ImmutablePair.of(Arg.CONFIGURATION_NO_DEFAULTS.option(), <strong class="jxr_keyword">null</strong>)),
-<a class="jxr_linenumber" name="L482" href="#L482">482</a>                     setupFiles,
-<a class="jxr_linenumber" name="L483" href="#L483">483</a>                     validatorData -&gt; {
-<a class="jxr_linenumber" name="L484" href="#L484">484</a> 
-<a class="jxr_linenumber" name="L485" href="#L485">485</a>                         SortedSet&lt;ILicense&gt; set = validatorData.getConfiguration().getLicenses(LicenseSetFactory.LicenseFilter.ALL);
-<a class="jxr_linenumber" name="L486" href="#L486">486</a>                         assertThat(set).hasSize(2);
-<a class="jxr_linenumber" name="L487" href="#L487">487</a>                         assertThat(LicenseSetFactory.search(<span class="jxr_string">"ONE"</span>, <span class="jxr_string">"ONE"</span>, set)).isPresent();
-<a class="jxr_linenumber" name="L488" href="#L488">488</a>                         assertThat(LicenseSetFactory.search(<span class="jxr_string">"TWO"</span>, <span class="jxr_string">"TWO"</span>, set)).isPresent();
-<a class="jxr_linenumber" name="L489" href="#L489">489</a>                     }));
-<a class="jxr_linenumber" name="L490" href="#L490">490</a>         }
-<a class="jxr_linenumber" name="L491" href="#L491">491</a>     }
-<a class="jxr_linenumber" name="L492" href="#L492">492</a> 
-<a class="jxr_linenumber" name="L493" href="#L493">493</a>     @Override
-<a class="jxr_linenumber" name="L494" href="#L494">494</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> configurationNoDefaultsTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L495" href="#L495">495</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">""</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
-<a class="jxr_linenumber" name="L496" href="#L496">496</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L497" href="#L497">497</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getLicenses(LicenseSetFactory.LicenseFilter.ALL)).isEmpty()));
-<a class="jxr_linenumber" name="L498" href="#L498">498</a> 
-<a class="jxr_linenumber" name="L499" href="#L499">499</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(DataUtils.asDirName(option), Collections.singletonList(ImmutablePair.nullPair()),
-<a class="jxr_linenumber" name="L500" href="#L500">500</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L501" href="#L501">501</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getLicenses(LicenseSetFactory.LicenseFilter.ALL)).isNotEmpty()));
-<a class="jxr_linenumber" name="L502" href="#L502">502</a>     }
-<a class="jxr_linenumber" name="L503" href="#L503">503</a> 
-<a class="jxr_linenumber" name="L504" href="#L504">504</a>     @Override
-<a class="jxr_linenumber" name="L505" href="#L505">505</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> dryRunTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L506" href="#L506">506</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"stdRun"</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
-<a class="jxr_linenumber" name="L507" href="#L507">507</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L508" href="#L508">508</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isDryRun()).isTrue()));
-<a class="jxr_linenumber" name="L509" href="#L509">509</a> 
-<a class="jxr_linenumber" name="L510" href="#L510">510</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(DataUtils.asDirName(option), Collections.singletonList(ImmutablePair.nullPair()),
-<a class="jxr_linenumber" name="L511" href="#L511">511</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L512" href="#L512">512</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isDryRun()).isFalse()));
-<a class="jxr_linenumber" name="L513" href="#L513">513</a>     }
-<a class="jxr_linenumber" name="L514" href="#L514">514</a> 
-<a class="jxr_linenumber" name="L515" href="#L515">515</a>     @Override
-<a class="jxr_linenumber" name="L516" href="#L516">516</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> editCopyrightTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L517" href="#L517">517</a>         <strong class="jxr_keyword">if</strong> (Arg.EDIT_ADD.isEmpty()) {
-<a class="jxr_linenumber" name="L518" href="#L518">518</a>             <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(String.format(<span class="jxr_string">"%s can not be tested without a valid EDIT_ADD option"</span>, option.getKey()));
-<a class="jxr_linenumber" name="L519" href="#L519">519</a>         }
-<a class="jxr_linenumber" name="L520" href="#L520">520</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"noEditLicense"</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"MyCopyright"</span>})),
-<a class="jxr_linenumber" name="L521" href="#L521">521</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L522" href="#L522">522</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getCopyrightMessage()).as(<span class="jxr_string">"Copyright without --edit-license should not work"</span>).isNull()));
-<a class="jxr_linenumber" name="L523" href="#L523">523</a> 
-<a class="jxr_linenumber" name="L524" href="#L524">524</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"MyCopyright"</span>, Arrays.asList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"MyCopyright"</span>}),
-<a class="jxr_linenumber" name="L525" href="#L525">525</a>                 ImmutablePair.of(Arg.EDIT_ADD.option(), <strong class="jxr_keyword">null</strong>)),
-<a class="jxr_linenumber" name="L526" href="#L526">526</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L527" href="#L527">527</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getCopyrightMessage()).isEqualTo(<span class="jxr_string">"MyCopyright"</span>)));
-<a class="jxr_linenumber" name="L528" href="#L528">528</a>     }
-<a class="jxr_linenumber" name="L529" href="#L529">529</a> 
-<a class="jxr_linenumber" name="L530" href="#L530">530</a>     @Override
-<a class="jxr_linenumber" name="L531" href="#L531">531</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> editLicenseTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L532" href="#L532">532</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">""</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
-<a class="jxr_linenumber" name="L533" href="#L533">533</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L534" href="#L534">534</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isAddingLicenses()).isTrue()));
-<a class="jxr_linenumber" name="L535" href="#L535">535</a> 
-<a class="jxr_linenumber" name="L536" href="#L536">536</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(DataUtils.asDirName(option), Collections.singletonList(ImmutablePair.nullPair()),
-<a class="jxr_linenumber" name="L537" href="#L537">537</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L538" href="#L538">538</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isAddingLicenses()).isFalse()));
-<a class="jxr_linenumber" name="L539" href="#L539">539</a>     }
-<a class="jxr_linenumber" name="L540" href="#L540">540</a> 
-<a class="jxr_linenumber" name="L541" href="#L541">541</a>     @Override
-<a class="jxr_linenumber" name="L542" href="#L542">542</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> editOverwriteTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L543" href="#L543">543</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"noEditLicense"</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
-<a class="jxr_linenumber" name="L544" href="#L544">544</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L545" href="#L545">545</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isAddingLicensesForced())
-<a class="jxr_linenumber" name="L546" href="#L546">546</a>                         .describedAs(<span class="jxr_string">"Without edit-license should be false"</span>).isFalse()));
-<a class="jxr_linenumber" name="L547" href="#L547">547</a> 
-<a class="jxr_linenumber" name="L548" href="#L548">548</a>         <strong class="jxr_keyword">if</strong> (Arg.EDIT_ADD.isEmpty()) {
-<a class="jxr_linenumber" name="L549" href="#L549">549</a>             <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(String.format(<span class="jxr_string">"%s can not be tested without a valid EDIT_ADD option"</span>, option.getKey()));
-<a class="jxr_linenumber" name="L550" href="#L550">550</a>         }
-<a class="jxr_linenumber" name="L551" href="#L551">551</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">""</span>, Arrays.asList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>),
-<a class="jxr_linenumber" name="L552" href="#L552">552</a>                 ImmutablePair.of(Arg.EDIT_ADD.option(), <strong class="jxr_keyword">null</strong>)),
-<a class="jxr_linenumber" name="L553" href="#L553">553</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L554" href="#L554">554</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isAddingLicensesForced()).isTrue()));
-<a class="jxr_linenumber" name="L555" href="#L555">555</a>     }
-<a class="jxr_linenumber" name="L556" href="#L556">556</a> 
-<a class="jxr_linenumber" name="L557" href="#L557">557</a>     @Override
-<a class="jxr_linenumber" name="L558" href="#L558">558</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> logLevelTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L559" href="#L559">559</a>         Log.Level logLevel = DefaultLog.getInstance().getLevel();
-<a class="jxr_linenumber" name="L560" href="#L560">560</a> 
-<a class="jxr_linenumber" name="L561" href="#L561">561</a>         <strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">final</strong> Log.Level level : Log.Level.values()) {
-<a class="jxr_linenumber" name="L562" href="#L562">562</a>             <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a> testData = <strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(level.name(),
-<a class="jxr_linenumber" name="L563" href="#L563">563</a>                     Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{level.name()})),
-<a class="jxr_linenumber" name="L564" href="#L564">564</a>                     DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L565" href="#L565">565</a>                     validatorData -&gt; {
-<a class="jxr_linenumber" name="L566" href="#L566">566</a>                         <strong class="jxr_keyword">try</strong> {
-<a class="jxr_linenumber" name="L567" href="#L567">567</a>                             assertThat(DefaultLog.getInstance().getLevel()).isEqualTo(level);
-<a class="jxr_linenumber" name="L568" href="#L568">568</a>                         } <strong class="jxr_keyword">finally</strong> {
-<a class="jxr_linenumber" name="L569" href="#L569">569</a>                             DefaultLog.getInstance().setLevel(logLevel);
-<a class="jxr_linenumber" name="L570" href="#L570">570</a>                         }
-<a class="jxr_linenumber" name="L571" href="#L571">571</a>                     });
-<a class="jxr_linenumber" name="L572" href="#L572">572</a>             result.add(testData);
-<a class="jxr_linenumber" name="L573" href="#L573">573</a>         }
-<a class="jxr_linenumber" name="L574" href="#L574">574</a>     }
-<a class="jxr_linenumber" name="L575" href="#L575">575</a> 
-<a class="jxr_linenumber" name="L576" href="#L576">576</a>     @Override
-<a class="jxr_linenumber" name="L577" href="#L577">577</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputArchiveTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L578" href="#L578">578</a>         <strong class="jxr_keyword">for</strong> (ReportConfiguration.Processing processing : ReportConfiguration.Processing.values()) {
-<a class="jxr_linenumber" name="L579" href="#L579">579</a>             <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a> test = <strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(processing.name(),
-<a class="jxr_linenumber" name="L580" href="#L580">580</a>                     Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{processing.name()})),
-<a class="jxr_linenumber" name="L581" href="#L581">581</a>                     DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L582" href="#L582">582</a>                     validatorData -&gt; assertThat(validatorData.getConfiguration().getArchiveProcessing()).isEqualTo(processing));
-<a class="jxr_linenumber" name="L583" href="#L583">583</a>             result.add(test);
-<a class="jxr_linenumber" name="L584" href="#L584">584</a>         }
-<a class="jxr_linenumber" name="L585" href="#L585">585</a>     }
-<a class="jxr_linenumber" name="L586" href="#L586">586</a> 
-<a class="jxr_linenumber" name="L587" href="#L587">587</a>     @Override
-<a class="jxr_linenumber" name="L588" href="#L588">588</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputFamiliesTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L589" href="#L589">589</a>         <strong class="jxr_keyword">for</strong> (LicenseSetFactory.LicenseFilter filter : LicenseSetFactory.LicenseFilter.values()) {
-<a class="jxr_linenumber" name="L590" href="#L590">590</a>             <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a> test = <strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(filter.name(),
-<a class="jxr_linenumber" name="L591" href="#L591">591</a>                     Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{filter.name()})),
-<a class="jxr_linenumber" name="L592" href="#L592">592</a>                     DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L593" href="#L593">593</a>                     validatorData -&gt; assertThat(validatorData.getConfiguration().listFamilies()).isEqualTo(filter));
-<a class="jxr_linenumber" name="L594" href="#L594">594</a>             result.add(test);
-<a class="jxr_linenumber" name="L595" href="#L595">595</a>         }
-<a class="jxr_linenumber" name="L596" href="#L596">596</a>     }
-<a class="jxr_linenumber" name="L597" href="#L597">597</a> 
-<a class="jxr_linenumber" name="L598" href="#L598">598</a>     @Override
-<a class="jxr_linenumber" name="L599" href="#L599">599</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputFileTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L600" href="#L600">600</a>         String[] args = {<span class="jxr_string">"outexample"</span>};
-<a class="jxr_linenumber" name="L601" href="#L601">601</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">""</span>, Collections.singletonList(ImmutablePair.of(option, args)),
-<a class="jxr_linenumber" name="L602" href="#L602">602</a>                 DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L603" href="#L603">603</a>                 validatorData -&gt; {
-<a class="jxr_linenumber" name="L604" href="#L604">604</a>                     <strong class="jxr_keyword">try</strong> (OutputStream os = validatorData.getConfiguration().getOutput().get()) {
-<a class="jxr_linenumber" name="L605" href="#L605">605</a>                         os.write(<span class="jxr_string">"Hello world"</span>.getBytes());
-<a class="jxr_linenumber" name="L606" href="#L606">606</a>                     } <strong class="jxr_keyword">catch</strong> (IOException e) {
-<a class="jxr_linenumber" name="L607" href="#L607">607</a>                         <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
-<a class="jxr_linenumber" name="L608" href="#L608">608</a>                     }
-<a class="jxr_linenumber" name="L609" href="#L609">609</a>                     DocumentName outputDocument = validatorData.mkDocName(<span class="jxr_string">"outexample"</span>);
-<a class="jxr_linenumber" name="L610" href="#L610">610</a> 
-<a class="jxr_linenumber" name="L611" href="#L611">611</a>                     assertDoesNotThrow(() -&gt; TextUtils.readFile(outputDocument.asFile()).contains(<span class="jxr_string">"Hello world"</span>));
-<a class="jxr_linenumber" name="L612" href="#L612">612</a>                 }));
-<a class="jxr_linenumber" name="L613" href="#L613">613</a>     }
-<a class="jxr_linenumber" name="L614" href="#L614">614</a> 
-<a class="jxr_linenumber" name="L615" href="#L615">615</a>     @Override
-<a class="jxr_linenumber" name="L616" href="#L616">616</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputLicensesTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L617" href="#L617">617</a>         <strong class="jxr_keyword">for</strong> (LicenseSetFactory.LicenseFilter filter : LicenseSetFactory.LicenseFilter.values()) {
-<a class="jxr_linenumber" name="L618" href="#L618">618</a>             <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a> test = <strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(filter.name(), Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{filter.name()})),
-<a class="jxr_linenumber" name="L619" href="#L619">619</a>                     DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L620" href="#L620">620</a>                     validatorData -&gt; assertThat(validatorData.getConfiguration().listLicenses()).isEqualTo(filter));
-<a class="jxr_linenumber" name="L621" href="#L621">621</a>             result.add(test);
-<a class="jxr_linenumber" name="L622" href="#L622">622</a>         }
-<a class="jxr_linenumber" name="L623" href="#L623">623</a>     }
-<a class="jxr_linenumber" name="L624" href="#L624">624</a> 
-<a class="jxr_linenumber" name="L625" href="#L625">625</a>     @Override
-<a class="jxr_linenumber" name="L626" href="#L626">626</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputStandardTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L627" href="#L627">627</a>         <strong class="jxr_keyword">for</strong> (ReportConfiguration.Processing proc : ReportConfiguration.Processing.values()) {
-<a class="jxr_linenumber" name="L628" href="#L628">628</a>             <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a> test = <strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(proc.name(), Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{proc.name()})),
-<a class="jxr_linenumber" name="L629" href="#L629">629</a>                     DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L630" href="#L630">630</a>                     validatorData -&gt; assertThat(validatorData.getConfiguration().getStandardProcessing()).isEqualTo(proc));
-<a class="jxr_linenumber" name="L631" href="#L631">631</a>             result.add(test);
-<a class="jxr_linenumber" name="L632" href="#L632">632</a>         }
-<a class="jxr_linenumber" name="L633" href="#L633">633</a>     }
-<a class="jxr_linenumber" name="L634" href="#L634">634</a> 
-<a class="jxr_linenumber" name="L635" href="#L635">635</a>     @Override
-<a class="jxr_linenumber" name="L636" href="#L636">636</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputStyleTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
-<a class="jxr_linenumber" name="L637" href="#L637">637</a>         <strong class="jxr_keyword">if</strong> (!option.hasArg()) {
-<a class="jxr_linenumber" name="L638" href="#L638">638</a>             result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">""</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
-<a class="jxr_linenumber" name="L639" href="#L639">639</a>                     DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L640" href="#L640">640</a>                     validatorData -&gt; {
-<a class="jxr_linenumber" name="L641" href="#L641">641</a>                         <strong class="jxr_keyword">try</strong> (InputStream expected = StyleSheets.XML.getStyleSheet().ioSupplier().get();
-<a class="jxr_linenumber" name="L642" href="#L642">642</a>                              InputStream actual = validatorData.getConfiguration().getStyleSheet().get()) {
-<a class="jxr_linenumber" name="L643" href="#L643">643</a>                             assertThat(IOUtils.contentEquals(expected, actual)).as(() -&gt; String.format(<span class="jxr_string">"'%s' does not match"</span>, StyleSheets.XML)).isTrue();
-<a class="jxr_linenumber" name="L644" href="#L644">644</a>                         } <strong class="jxr_keyword">catch</strong> (IOException e) {
-<a class="jxr_linenumber" name="L645" href="#L645">645</a>                             <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
-<a class="jxr_linenumber" name="L646" href="#L646">646</a>                         }
-<a class="jxr_linenumber" name="L647" href="#L647">647</a>                     }));
-<a class="jxr_linenumber" name="L648" href="#L648">648</a>         } <strong class="jxr_keyword">else</strong> {
-<a class="jxr_linenumber" name="L649" href="#L649">649</a>             <strong class="jxr_keyword">for</strong> (StyleSheets sheet : StyleSheets.values()) {
-<a class="jxr_linenumber" name="L650" href="#L650">650</a>                 result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(sheet.name(), Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{sheet.arg()})),
-<a class="jxr_linenumber" name="L651" href="#L651">651</a>                         DataUtils.NO_SETUP,
-<a class="jxr_linenumber" name="L652" href="#L652">652</a>                         validatorData -&gt; {
-<a class="jxr_linenumber" name="L653" href="#L653">653</a>                             <strong class="jxr_keyword">try</strong> (InputStream expected = sheet.getStyleSheet().ioSupplier().get();
-<a class="jxr_linenumber" name="L654" href="#L654">654</a>                                  InputStream actual = validatorData.getConfiguration().getStyleSheet().get()) {
-<a class="jxr_linenumber" name="L655" href="#L655">655</a>                                 assertThat(IOUtils.contentEquals(expected, actual)).as(() -&gt; String.format(<span class="jxr_string">"'%s' does not match"</span>, sheet)).isTrue();
-<a class="jxr_linenumber" name="L656" href="#L656">656</a>                             } <strong class="jxr_keyword">catch</strong> (IOException e) {
-<a class="jxr_linenumber" name="L657" href="#L657">657</a>                                 <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
-<a class="jxr_linenumber" name="L658" href="#L658">658</a>                             }
-<a class="jxr_linenumber" name="L659" href="#L659">659</a>                         }));
-<a class="jxr_linenumber" name="L660" href="#L660">660</a>             }
-<a class="jxr_linenumber" name="L661" href="#L661">661</a> 
-<a class="jxr_linenumber" name="L662" href="#L662">662</a>             result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"fileStyleSheet"</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"fileStyleSheet.xslt"</span>})),
-<a class="jxr_linenumber" name="L663" href="#L663">663</a>                     basePath -&gt; {
-<a class="jxr_linenumber" name="L664" href="#L664">664</a>                         FileUtils.mkDir(basePath.toFile());
-<a class="jxr_linenumber" name="L665" href="#L665">665</a>                         DocumentName name = DocumentName.builder().setName(<span class="jxr_string">"fileStyleSheet.xslt"</span>)
-<a class="jxr_linenumber" name="L666" href="#L666">666</a>                                 .setBaseName(basePath.toString()).build();
-<a class="jxr_linenumber" name="L667" href="#L667">667</a>                         assertDoesNotThrow(() -&gt; {
-<a class="jxr_linenumber" name="L668" href="#L668">668</a>                             <strong class="jxr_keyword">try</strong> (FileWriter fileWriter = <strong class="jxr_keyword">new</strong> FileWriter(name.asFile());
-<a class="jxr_linenumber" name="L669" href="#L669">669</a>                                  XmlWriter writer = <strong class="jxr_keyword">new</strong> XmlWriter(fileWriter)) {
-<a class="jxr_linenumber" name="L670" href="#L670">670</a>                                 writer.startDocument()
-<a class="jxr_linenumber" name="L671" href="#L671">671</a>                                         .comment(DataUtils.ASF_TEXT)
-<a class="jxr_linenumber" name="L672" href="#L672">672</a>                                         .startElement(<span class="jxr_string">"xsl:stylesheet"</span>)
-<a class="jxr_linenumber" name="L673" href="#L673">673</a>                                         .attribute(<span class="jxr_string">"version"</span>, <span class="jxr_string">"1.0"</span>)
-<a class="jxr_linenumber" name="L674" href="#L674">674</a>                                         .attribute(<span class="jxr_string">"xmlns:xsl"</span>, <span class="jxr_string">"http://www.w3.org/1999/XSL/Transform"</span>)
-<a class="jxr_linenumber" name="L675" href="#L675">675</a>                                         .startElement(<span class="jxr_string">"xsl:template"</span>)
-<a class="jxr_linenumber" name="L676" href="#L676">676</a>                                         .attribute(<span class="jxr_string">"match"</span>, <span class="jxr_string">"@*|node()"</span>)
-<a class="jxr_linenumber" name="L677" href="#L677">677</a>                                         .startElement(<span class="jxr_string">"xsl:copy"</span>)
-<a class="jxr_linenumber" name="L678" href="#L678">678</a>                                         .closeDocument();
-<a class="jxr_linenumber" name="L679" href="#L679">679</a>                             }
-<a class="jxr_linenumber" name="L680" href="#L680">680</a>                         });
-<a class="jxr_linenumber" name="L681" href="#L681">681</a>                     },
-<a class="jxr_linenumber" name="L682" href="#L682">682</a> 
-<a class="jxr_linenumber" name="L683" href="#L683">683</a>                     validatorData -&gt; {
-<a class="jxr_linenumber" name="L684" href="#L684">684</a>                         <strong class="jxr_keyword">try</strong> (InputStream expected = StyleSheets.getStyleSheet(<span class="jxr_string">"fileStyleSheet.xslt"</span>, validatorData.getBaseName()).ioSupplier().get();
-<a class="jxr_linenumber" name="L685" href="#L685">685</a>                              InputStream actual = validatorData.getConfiguration().getStyleSheet().get()) {
-<a class="jxr_linenumber" name="L686" href="#L686">686</a>                             assertThat(IOUtils.contentEquals(expected, actual)).as(() -&gt; <span class="jxr_string">"'fileStyleSheet.xslt' does not match"</span>).isTrue();
-<a class="jxr_linenumber" name="L687" href="#L687">687</a>                         } <strong class="jxr_keyword">catch</strong> (IOException e) {
-<a class="jxr_linenumber" name="L688" href="#L688">688</a>                             <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
-<a class="jxr_linenumber" name="L689" href="#L689">689</a>                         }
-<a class="jxr_linenumber" name="L690" href="#L690">690</a>                     }));
-<a class="jxr_linenumber" name="L691" href="#L691">691</a>         }
-<a class="jxr_linenumber" name="L692" href="#L692">692</a>     }
-<a class="jxr_linenumber" name="L693" href="#L693">693</a> }
+<a class="jxr_linenumber" name="L332" href="#L332">332</a>                 dirPath -&gt; writeFile(dirPath.toFile(), <span class="jxr_string">"inputFile.txt"</span>, Collections.emptyList()),
+<a class="jxr_linenumber" name="L333" href="#L333">333</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().hasSource()).isTrue()));
+<a class="jxr_linenumber" name="L334" href="#L334">334</a>     }
+<a class="jxr_linenumber" name="L335" href="#L335">335</a> 
+<a class="jxr_linenumber" name="L336" href="#L336">336</a>     @Override
+<a class="jxr_linenumber" name="L337" href="#L337">337</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> helpLicenses(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L338" href="#L338">338</a>         PrintStream origin = System.out;
+<a class="jxr_linenumber" name="L339" href="#L339">339</a>         ByteArrayOutputStream baos = <strong class="jxr_keyword">new</strong> ByteArrayOutputStream();
+<a class="jxr_linenumber" name="L340" href="#L340">340</a>         PrintStream out = <strong class="jxr_keyword">new</strong> PrintStream(baos);
+<a class="jxr_linenumber" name="L341" href="#L341">341</a> 
+<a class="jxr_linenumber" name="L342" href="#L342">342</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"stdOut"</span>,
+<a class="jxr_linenumber" name="L343" href="#L343">343</a>                 Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
+<a class="jxr_linenumber" name="L344" href="#L344">344</a>                 basePath -&gt; System.setOut(out),
+<a class="jxr_linenumber" name="L345" href="#L345">345</a>                 validatorData -&gt; {
+<a class="jxr_linenumber" name="L346" href="#L346">346</a>                     System.setOut(origin);
+<a class="jxr_linenumber" name="L347" href="#L347">347</a>                     String txt = baos.toString();
+<a class="jxr_linenumber" name="L348" href="#L348">348</a>                     assertThat(txt).contains(<span class="jxr_string">"====== Licenses ======"</span>);
+<a class="jxr_linenumber" name="L349" href="#L349">349</a>                     assertThat(txt).contains(<span class="jxr_string">"====== Defined Matchers ======"</span>);
+<a class="jxr_linenumber" name="L350" href="#L350">350</a>                     assertThat(txt).contains(<span class="jxr_string">"====== Defined Families ======"</span>);
+<a class="jxr_linenumber" name="L351" href="#L351">351</a>                 }));
+<a class="jxr_linenumber" name="L352" href="#L352">352</a>     }
+<a class="jxr_linenumber" name="L353" href="#L353">353</a> 
+<a class="jxr_linenumber" name="L354" href="#L354">354</a>     @Override
+<a class="jxr_linenumber" name="L355" href="#L355">355</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licensesApprovedFileTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L356" href="#L356">356</a>         execLicensesApprovedTest(result, option,
+<a class="jxr_linenumber" name="L357" href="#L357">357</a>                 <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"licensesApproved.txt"</span>},
+<a class="jxr_linenumber" name="L358" href="#L358">358</a>                 basePath -&gt; writeFile(basePath.toFile(), <span class="jxr_string">"licensesApproved.txt"</span>, Arrays.asList(<span class="jxr_string">"one"</span>, <span class="jxr_string">"two"</span>)));
+<a class="jxr_linenumber" name="L359" href="#L359">359</a>     }
+<a class="jxr_linenumber" name="L360" href="#L360">360</a> 
+<a class="jxr_linenumber" name="L361" href="#L361">361</a>     @Override
+<a class="jxr_linenumber" name="L362" href="#L362">362</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licensesApprovedTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L363" href="#L363">363</a>         execLicensesApprovedTest(result, option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"one, two"</span>}, DataUtils.NO_SETUP);
+<a class="jxr_linenumber" name="L364" href="#L364">364</a>     }
+<a class="jxr_linenumber" name="L365" href="#L365">365</a> 
+<a class="jxr_linenumber" name="L366" href="#L366">366</a>     @Override
+<a class="jxr_linenumber" name="L367" href="#L367">367</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licensesDeniedTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L368" href="#L368">368</a>         result.add(execLicensesDeniedTest(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"ILLUMOS"</span>}, DataUtils.NO_SETUP));
+<a class="jxr_linenumber" name="L369" href="#L369">369</a>     }
+<a class="jxr_linenumber" name="L370" href="#L370">370</a> 
+<a class="jxr_linenumber" name="L371" href="#L371">371</a>     @Override
+<a class="jxr_linenumber" name="L372" href="#L372">372</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licensesDeniedFileTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L373" href="#L373">373</a>         result.add(execLicensesDeniedTest(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"licensesDenied.txt"</span>},
+<a class="jxr_linenumber" name="L374" href="#L374">374</a>                 basePath -&gt; writeFile(basePath.toFile(), <span class="jxr_string">"licensesDenied.txt"</span>, Collections.singletonList(<span class="jxr_string">"ILLUMOS"</span>))));
+<a class="jxr_linenumber" name="L375" href="#L375">375</a>     }
+<a class="jxr_linenumber" name="L376" href="#L376">376</a> 
+<a class="jxr_linenumber" name="L377" href="#L377">377</a>     @Override
+<a class="jxr_linenumber" name="L378" href="#L378">378</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licenseFamiliesApprovedFileTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L379" href="#L379">379</a>         execLicenseFamiliesApprovedTest(result, option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"familiesApproved.txt"</span>},
+<a class="jxr_linenumber" name="L380" href="#L380">380</a>                 basePath -&gt; writeFile(basePath.toFile(), <span class="jxr_string">"familiesApproved.txt"</span>, Collections.singletonList(<span class="jxr_string">"catz"</span>)));
+<a class="jxr_linenumber" name="L381" href="#L381">381</a>     }
+<a class="jxr_linenumber" name="L382" href="#L382">382</a> 
+<a class="jxr_linenumber" name="L383" href="#L383">383</a>     @Override
+<a class="jxr_linenumber" name="L384" href="#L384">384</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licenseFamiliesApprovedTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L385" href="#L385">385</a>         execLicenseFamiliesApprovedTest(result, option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"catz"</span>}, DataUtils.NO_SETUP);
+<a class="jxr_linenumber" name="L386" href="#L386">386</a>     }
+<a class="jxr_linenumber" name="L387" href="#L387">387</a> 
+<a class="jxr_linenumber" name="L388" href="#L388">388</a>     @Override
+<a class="jxr_linenumber" name="L389" href="#L389">389</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licenseFamiliesDeniedFileTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L390" href="#L390">390</a>         result.add(execLicenseFamiliesDeniedTest(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"familiesDenied.txt"</span>},
+<a class="jxr_linenumber" name="L391" href="#L391">391</a>                 baseDir -&gt; writeFile(baseDir.toFile(), <span class="jxr_string">"familiesDenied.txt"</span>, Collections.singletonList(<span class="jxr_string">"GPL"</span>))));
+<a class="jxr_linenumber" name="L392" href="#L392">392</a>     }
+<a class="jxr_linenumber" name="L393" href="#L393">393</a> 
+<a class="jxr_linenumber" name="L394" href="#L394">394</a>     @Override
+<a class="jxr_linenumber" name="L395" href="#L395">395</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> licenseFamiliesDeniedTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L396" href="#L396">396</a>         result.add(execLicenseFamiliesDeniedTest(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"GPL"</span>}, DataUtils.NO_SETUP));
+<a class="jxr_linenumber" name="L397" href="#L397">397</a>     }
+<a class="jxr_linenumber" name="L398" href="#L398">398</a> 
+<a class="jxr_linenumber" name="L399" href="#L399">399</a>     @Override
+<a class="jxr_linenumber" name="L400" href="#L400">400</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> counterMaxTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L401" href="#L401">401</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(DataUtils.asDirName(option), Collections.singletonList(ImmutablePair.nullPair()),
+<a class="jxr_linenumber" name="L402" href="#L402">402</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L403" href="#L403">403</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.UNAPPROVED)).isZero()));
+<a class="jxr_linenumber" name="L404" href="#L404">404</a> 
+<a class="jxr_linenumber" name="L405" href="#L405">405</a> 
+<a class="jxr_linenumber" name="L406" href="#L406">406</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"negativeValue"</span>, Collections.singletonList(ImmutablePair.of(option,
+<a class="jxr_linenumber" name="L407" href="#L407">407</a>                 <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"Unapproved:-1"</span>, <span class="jxr_string">"ignored:1"</span>})),
+<a class="jxr_linenumber" name="L408" href="#L408">408</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L409" href="#L409">409</a>                 validatorData -&gt; {
+<a class="jxr_linenumber" name="L410" href="#L410">410</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMax(ClaimStatistic.Counter.UNAPPROVED)).isEqualTo(Integer.MAX_VALUE);
+<a class="jxr_linenumber" name="L411" href="#L411">411</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMax(ClaimStatistic.Counter.IGNORED)).isEqualTo(1);
+<a class="jxr_linenumber" name="L412" href="#L412">412</a>                 }));
+<a class="jxr_linenumber" name="L413" href="#L413">413</a> 
+<a class="jxr_linenumber" name="L414" href="#L414">414</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"standardValue"</span>, Collections.singletonList(ImmutablePair.of(option,
+<a class="jxr_linenumber" name="L415" href="#L415">415</a>                 <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"Unapproved:5"</span>, <span class="jxr_string">"ignored:0"</span>})),
+<a class="jxr_linenumber" name="L416" href="#L416">416</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L417" href="#L417">417</a>                 validatorData -&gt; {
+<a class="jxr_linenumber" name="L418" href="#L418">418</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMax(ClaimStatistic.Counter.UNAPPROVED)).isEqualTo(5);
+<a class="jxr_linenumber" name="L419" href="#L419">419</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMax(ClaimStatistic.Counter.IGNORED)).isZero();
+<a class="jxr_linenumber" name="L420" href="#L420">420</a>                 }));
+<a class="jxr_linenumber" name="L421" href="#L421">421</a>     }
+<a class="jxr_linenumber" name="L422" href="#L422">422</a> 
+<a class="jxr_linenumber" name="L423" href="#L423">423</a>     @Override
+<a class="jxr_linenumber" name="L424" href="#L424">424</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> counterMinTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L425" href="#L425">425</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(DataUtils.asDirName(option), Collections.singletonList(ImmutablePair.nullPair()),
+<a class="jxr_linenumber" name="L426" href="#L426">426</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L427" href="#L427">427</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.UNAPPROVED)).isZero()));
+<a class="jxr_linenumber" name="L428" href="#L428">428</a> 
+<a class="jxr_linenumber" name="L429" href="#L429">429</a>         String[] args = {<span class="jxr_string">"Unapproved:1"</span>, <span class="jxr_string">"ignored:1"</span>};
+<a class="jxr_linenumber" name="L430" href="#L430">430</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"capitalized"</span>, Collections.singletonList(ImmutablePair.of(option, args)),
+<a class="jxr_linenumber" name="L431" href="#L431">431</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L432" href="#L432">432</a>                 validatorData -&gt; {
+<a class="jxr_linenumber" name="L433" href="#L433">433</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.UNAPPROVED)).isEqualTo(1);
+<a class="jxr_linenumber" name="L434" href="#L434">434</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.IGNORED)).isEqualTo(1);
+<a class="jxr_linenumber" name="L435" href="#L435">435</a>                 }));
+<a class="jxr_linenumber" name="L436" href="#L436">436</a> 
+<a class="jxr_linenumber" name="L437" href="#L437">437</a>         args = <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"unapproved:5"</span>, <span class="jxr_string">"ignored:0"</span>};
+<a class="jxr_linenumber" name="L438" href="#L438">438</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"lowerCase"</span>, Collections.singletonList(ImmutablePair.of(option, args)),
+<a class="jxr_linenumber" name="L439" href="#L439">439</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L440" href="#L440">440</a>                 validatorData -&gt; {
+<a class="jxr_linenumber" name="L441" href="#L441">441</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.UNAPPROVED)).isEqualTo(5);
+<a class="jxr_linenumber" name="L442" href="#L442">442</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.IGNORED)).isZero();
+<a class="jxr_linenumber" name="L443" href="#L443">443</a>                 }));
+<a class="jxr_linenumber" name="L444" href="#L444">444</a> 
+<a class="jxr_linenumber" name="L445" href="#L445">445</a>         args = <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"unapproved:-5"</span>, <span class="jxr_string">"ignored:0"</span>};
+<a class="jxr_linenumber" name="L446" href="#L446">446</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"negativeValue"</span>, Collections.singletonList(ImmutablePair.of(option, args)),
+<a class="jxr_linenumber" name="L447" href="#L447">447</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L448" href="#L448">448</a>                 validatorData -&gt; {
+<a class="jxr_linenumber" name="L449" href="#L449">449</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.UNAPPROVED)).isEqualTo(-5);
+<a class="jxr_linenumber" name="L450" href="#L450">450</a>                     assertThat(validatorData.getConfiguration().getClaimValidator().getMin(ClaimStatistic.Counter.IGNORED)).isZero();
+<a class="jxr_linenumber" name="L451" href="#L451">451</a>                 }));
+<a class="jxr_linenumber" name="L452" href="#L452">452</a>     }
+<a class="jxr_linenumber" name="L453" href="#L453">453</a> 
+<a class="jxr_linenumber" name="L454" href="#L454">454</a>     @Override
+<a class="jxr_linenumber" name="L455" href="#L455">455</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> configTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L456" href="#L456">456</a>         Consumer&lt;Path&gt; setupFiles = basePath -&gt; {
+<a class="jxr_linenumber" name="L457" href="#L457">457</a>             Path ratDir = basePath.resolve(<span class="jxr_string">".rat"</span>);
+<a class="jxr_linenumber" name="L458" href="#L458">458</a>             FileUtils.mkDir(ratDir.toFile());
+<a class="jxr_linenumber" name="L459" href="#L459">459</a>             Path oneXml = ratDir.resolve(<span class="jxr_string">"One.xml"</span>);
+<a class="jxr_linenumber" name="L460" href="#L460">460</a>             DataUtils.generateTextConfig(oneXml, <span class="jxr_string">"ONE"</span>, <span class="jxr_string">"one"</span>);
+<a class="jxr_linenumber" name="L461" href="#L461">461</a> 
+<a class="jxr_linenumber" name="L462" href="#L462">462</a>             Path twoXml = ratDir.resolve(<span class="jxr_string">"Two.xml"</span>);
+<a class="jxr_linenumber" name="L463" href="#L463">463</a>             DataUtils.generateTextConfig(twoXml, <span class="jxr_string">"TWO"</span>, <span class="jxr_string">"two"</span>);
+<a class="jxr_linenumber" name="L464" href="#L464">464</a>         };
+<a class="jxr_linenumber" name="L465" href="#L465">465</a>         String[] args = {<span class="jxr_string">".rat/One.xml"</span>, <span class="jxr_string">".rat/Two.xml"</span>};
+<a class="jxr_linenumber" name="L466" href="#L466">466</a> 
+<a class="jxr_linenumber" name="L467" href="#L467">467</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"withDefaults"</span>, Collections.singletonList(ImmutablePair.of(option, args)),
+<a class="jxr_linenumber" name="L468" href="#L468">468</a>                 setupFiles,
+<a class="jxr_linenumber" name="L469" href="#L469">469</a>                 validatorData -&gt; {
+<a class="jxr_linenumber" name="L470" href="#L470">470</a>                     SortedSet&lt;ILicense&gt; set = validatorData.getConfiguration().getLicenses(LicenseSetFactory.LicenseFilter.ALL);
+<a class="jxr_linenumber" name="L471" href="#L471">471</a>                     assertThat(set).hasSizeGreaterThan(2);
+<a class="jxr_linenumber" name="L472" href="#L472">472</a>                     assertThat(LicenseSetFactory.search(<span class="jxr_string">"ONE"</span>, <span class="jxr_string">"ONE"</span>, set)).isPresent();
+<a class="jxr_linenumber" name="L473" href="#L473">473</a>                     assertThat(LicenseSetFactory.search(<span class="jxr_string">"TWO"</span>, <span class="jxr_string">"TWO"</span>, set)).isPresent();
+<a class="jxr_linenumber" name="L474" href="#L474">474</a>                 }));
+<a class="jxr_linenumber" name="L475" href="#L475">475</a> 
+<a class="jxr_linenumber" name="L476" href="#L476">476</a>         <strong class="jxr_keyword">if</strong> (!Arg.CONFIGURATION_NO_DEFAULTS.isEmpty()) {
+<a class="jxr_linenumber" name="L477" href="#L477">477</a>             result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"withoutDefaults"</span>, Arrays.asList(ImmutablePair.of(option, args),
+<a class="jxr_linenumber" name="L478" href="#L478">478</a>                     ImmutablePair.of(Arg.CONFIGURATION_NO_DEFAULTS.option(), <strong class="jxr_keyword">null</strong>)),
+<a class="jxr_linenumber" name="L479" href="#L479">479</a>                     setupFiles,
+<a class="jxr_linenumber" name="L480" href="#L480">480</a>                     validatorData -&gt; {
+<a class="jxr_linenumber" name="L481" href="#L481">481</a> 
+<a class="jxr_linenumber" name="L482" href="#L482">482</a>                         SortedSet&lt;ILicense&gt; set = validatorData.getConfiguration().getLicenses(LicenseSetFactory.LicenseFilter.ALL);
+<a class="jxr_linenumber" name="L483" href="#L483">483</a>                         assertThat(set).hasSize(2);
+<a class="jxr_linenumber" name="L484" href="#L484">484</a>                         assertThat(LicenseSetFactory.search(<span class="jxr_string">"ONE"</span>, <span class="jxr_string">"ONE"</span>, set)).isPresent();
+<a class="jxr_linenumber" name="L485" href="#L485">485</a>                         assertThat(LicenseSetFactory.search(<span class="jxr_string">"TWO"</span>, <span class="jxr_string">"TWO"</span>, set)).isPresent();
+<a class="jxr_linenumber" name="L486" href="#L486">486</a>                     }));
+<a class="jxr_linenumber" name="L487" href="#L487">487</a>         }
+<a class="jxr_linenumber" name="L488" href="#L488">488</a>     }
+<a class="jxr_linenumber" name="L489" href="#L489">489</a> 
+<a class="jxr_linenumber" name="L490" href="#L490">490</a>     @Override
+<a class="jxr_linenumber" name="L491" href="#L491">491</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> configurationNoDefaultsTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L492" href="#L492">492</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">""</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
+<a class="jxr_linenumber" name="L493" href="#L493">493</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L494" href="#L494">494</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getLicenses(LicenseSetFactory.LicenseFilter.ALL)).isEmpty()));
+<a class="jxr_linenumber" name="L495" href="#L495">495</a> 
+<a class="jxr_linenumber" name="L496" href="#L496">496</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(DataUtils.asDirName(option), Collections.singletonList(ImmutablePair.nullPair()),
+<a class="jxr_linenumber" name="L497" href="#L497">497</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L498" href="#L498">498</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getLicenses(LicenseSetFactory.LicenseFilter.ALL)).isNotEmpty()));
+<a class="jxr_linenumber" name="L499" href="#L499">499</a>     }
+<a class="jxr_linenumber" name="L500" href="#L500">500</a> 
+<a class="jxr_linenumber" name="L501" href="#L501">501</a>     @Override
+<a class="jxr_linenumber" name="L502" href="#L502">502</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> dryRunTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L503" href="#L503">503</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"stdRun"</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
+<a class="jxr_linenumber" name="L504" href="#L504">504</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L505" href="#L505">505</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isDryRun()).isTrue()));
+<a class="jxr_linenumber" name="L506" href="#L506">506</a> 
+<a class="jxr_linenumber" name="L507" href="#L507">507</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(DataUtils.asDirName(option), Collections.singletonList(ImmutablePair.nullPair()),
+<a class="jxr_linenumber" name="L508" href="#L508">508</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L509" href="#L509">509</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isDryRun()).isFalse()));
+<a class="jxr_linenumber" name="L510" href="#L510">510</a>     }
+<a class="jxr_linenumber" name="L511" href="#L511">511</a> 
+<a class="jxr_linenumber" name="L512" href="#L512">512</a>     @Override
+<a class="jxr_linenumber" name="L513" href="#L513">513</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> editCopyrightTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L514" href="#L514">514</a>         <strong class="jxr_keyword">if</strong> (Arg.EDIT_ADD.isEmpty()) {
+<a class="jxr_linenumber" name="L515" href="#L515">515</a>             <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(String.format(<span class="jxr_string">"%s can not be tested without a valid EDIT_ADD option"</span>, option.getKey()));
+<a class="jxr_linenumber" name="L516" href="#L516">516</a>         }
+<a class="jxr_linenumber" name="L517" href="#L517">517</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"noEditLicense"</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"MyCopyright"</span>})),
+<a class="jxr_linenumber" name="L518" href="#L518">518</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L519" href="#L519">519</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getCopyrightMessage()).as(<span class="jxr_string">"Copyright without --edit-license should not work"</span>).isNull()));
+<a class="jxr_linenumber" name="L520" href="#L520">520</a> 
+<a class="jxr_linenumber" name="L521" href="#L521">521</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"MyCopyright"</span>, Arrays.asList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"MyCopyright"</span>}),
+<a class="jxr_linenumber" name="L522" href="#L522">522</a>                 ImmutablePair.of(Arg.EDIT_ADD.option(), <strong class="jxr_keyword">null</strong>)),
+<a class="jxr_linenumber" name="L523" href="#L523">523</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L524" href="#L524">524</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().getCopyrightMessage()).isEqualTo(<span class="jxr_string">"MyCopyright"</span>)));
+<a class="jxr_linenumber" name="L525" href="#L525">525</a>     }
+<a class="jxr_linenumber" name="L526" href="#L526">526</a> 
+<a class="jxr_linenumber" name="L527" href="#L527">527</a>     @Override
+<a class="jxr_linenumber" name="L528" href="#L528">528</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> editLicenseTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L529" href="#L529">529</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">""</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
+<a class="jxr_linenumber" name="L530" href="#L530">530</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L531" href="#L531">531</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isAddingLicenses()).isTrue()));
+<a class="jxr_linenumber" name="L532" href="#L532">532</a> 
+<a class="jxr_linenumber" name="L533" href="#L533">533</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(DataUtils.asDirName(option), Collections.singletonList(ImmutablePair.nullPair()),
+<a class="jxr_linenumber" name="L534" href="#L534">534</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L535" href="#L535">535</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isAddingLicenses()).isFalse()));
+<a class="jxr_linenumber" name="L536" href="#L536">536</a>     }
+<a class="jxr_linenumber" name="L537" href="#L537">537</a> 
+<a class="jxr_linenumber" name="L538" href="#L538">538</a>     @Override
+<a class="jxr_linenumber" name="L539" href="#L539">539</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> editOverwriteTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L540" href="#L540">540</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"noEditLicense"</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
+<a class="jxr_linenumber" name="L541" href="#L541">541</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L542" href="#L542">542</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isAddingLicensesForced())
+<a class="jxr_linenumber" name="L543" href="#L543">543</a>                         .describedAs(<span class="jxr_string">"Without edit-license should be false"</span>).isFalse()));
+<a class="jxr_linenumber" name="L544" href="#L544">544</a> 
+<a class="jxr_linenumber" name="L545" href="#L545">545</a>         <strong class="jxr_keyword">if</strong> (Arg.EDIT_ADD.isEmpty()) {
+<a class="jxr_linenumber" name="L546" href="#L546">546</a>             <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(String.format(<span class="jxr_string">"%s can not be tested without a valid EDIT_ADD option"</span>, option.getKey()));
+<a class="jxr_linenumber" name="L547" href="#L547">547</a>         }
+<a class="jxr_linenumber" name="L548" href="#L548">548</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">""</span>, Arrays.asList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>),
+<a class="jxr_linenumber" name="L549" href="#L549">549</a>                 ImmutablePair.of(Arg.EDIT_ADD.option(), <strong class="jxr_keyword">null</strong>)),
+<a class="jxr_linenumber" name="L550" href="#L550">550</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L551" href="#L551">551</a>                 validatorData -&gt; assertThat(validatorData.getConfiguration().isAddingLicensesForced()).isTrue()));
+<a class="jxr_linenumber" name="L552" href="#L552">552</a>     }
+<a class="jxr_linenumber" name="L553" href="#L553">553</a> 
+<a class="jxr_linenumber" name="L554" href="#L554">554</a>     @Override
+<a class="jxr_linenumber" name="L555" href="#L555">555</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> logLevelTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L556" href="#L556">556</a>         Log.Level logLevel = DefaultLog.getInstance().getLevel();
+<a class="jxr_linenumber" name="L557" href="#L557">557</a> 
+<a class="jxr_linenumber" name="L558" href="#L558">558</a>         <strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">final</strong> Log.Level level : Log.Level.values()) {
+<a class="jxr_linenumber" name="L559" href="#L559">559</a>             <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a> testData = <strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(level.name(),
+<a class="jxr_linenumber" name="L560" href="#L560">560</a>                     Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{level.name()})),
+<a class="jxr_linenumber" name="L561" href="#L561">561</a>                     DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L562" href="#L562">562</a>                     validatorData -&gt; {
+<a class="jxr_linenumber" name="L563" href="#L563">563</a>                         <strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L564" href="#L564">564</a>                             assertThat(DefaultLog.getInstance().getLevel()).isEqualTo(level);
+<a class="jxr_linenumber" name="L565" href="#L565">565</a>                         } <strong class="jxr_keyword">finally</strong> {
+<a class="jxr_linenumber" name="L566" href="#L566">566</a>                             DefaultLog.getInstance().setLevel(logLevel);
+<a class="jxr_linenumber" name="L567" href="#L567">567</a>                         }
+<a class="jxr_linenumber" name="L568" href="#L568">568</a>                     });
+<a class="jxr_linenumber" name="L569" href="#L569">569</a>             result.add(testData);
+<a class="jxr_linenumber" name="L570" href="#L570">570</a>         }
+<a class="jxr_linenumber" name="L571" href="#L571">571</a>     }
+<a class="jxr_linenumber" name="L572" href="#L572">572</a> 
+<a class="jxr_linenumber" name="L573" href="#L573">573</a>     @Override
+<a class="jxr_linenumber" name="L574" href="#L574">574</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputArchiveTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L575" href="#L575">575</a>         <strong class="jxr_keyword">for</strong> (ReportConfiguration.Processing processing : ReportConfiguration.Processing.values()) {
+<a class="jxr_linenumber" name="L576" href="#L576">576</a>             <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a> test = <strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(processing.name(),
+<a class="jxr_linenumber" name="L577" href="#L577">577</a>                     Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{processing.name()})),
+<a class="jxr_linenumber" name="L578" href="#L578">578</a>                     DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L579" href="#L579">579</a>                     validatorData -&gt; assertThat(validatorData.getConfiguration().getArchiveProcessing()).isEqualTo(processing));
+<a class="jxr_linenumber" name="L580" href="#L580">580</a>             result.add(test);
+<a class="jxr_linenumber" name="L581" href="#L581">581</a>         }
+<a class="jxr_linenumber" name="L582" href="#L582">582</a>     }
+<a class="jxr_linenumber" name="L583" href="#L583">583</a> 
+<a class="jxr_linenumber" name="L584" href="#L584">584</a>     @Override
+<a class="jxr_linenumber" name="L585" href="#L585">585</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputFamiliesTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L586" href="#L586">586</a>         <strong class="jxr_keyword">for</strong> (LicenseSetFactory.LicenseFilter filter : LicenseSetFactory.LicenseFilter.values()) {
+<a class="jxr_linenumber" name="L587" href="#L587">587</a>             <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a> test = <strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(filter.name(),
+<a class="jxr_linenumber" name="L588" href="#L588">588</a>                     Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{filter.name()})),
+<a class="jxr_linenumber" name="L589" href="#L589">589</a>                     DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L590" href="#L590">590</a>                     validatorData -&gt; assertThat(validatorData.getConfiguration().listFamilies()).isEqualTo(filter));
+<a class="jxr_linenumber" name="L591" href="#L591">591</a>             result.add(test);
+<a class="jxr_linenumber" name="L592" href="#L592">592</a>         }
+<a class="jxr_linenumber" name="L593" href="#L593">593</a>     }
+<a class="jxr_linenumber" name="L594" href="#L594">594</a> 
+<a class="jxr_linenumber" name="L595" href="#L595">595</a>     @Override
+<a class="jxr_linenumber" name="L596" href="#L596">596</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputFileTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L597" href="#L597">597</a>         String[] args = {<span class="jxr_string">"outexample"</span>};
+<a class="jxr_linenumber" name="L598" href="#L598">598</a>         result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">""</span>, Collections.singletonList(ImmutablePair.of(option, args)),
+<a class="jxr_linenumber" name="L599" href="#L599">599</a>                 DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L600" href="#L600">600</a>                 validatorData -&gt; {
+<a class="jxr_linenumber" name="L601" href="#L601">601</a>                     <strong class="jxr_keyword">try</strong> (OutputStream os = validatorData.getConfiguration().getOutput().get()) {
+<a class="jxr_linenumber" name="L602" href="#L602">602</a>                         os.write(<span class="jxr_string">"Hello world"</span>.getBytes());
+<a class="jxr_linenumber" name="L603" href="#L603">603</a>                     } <strong class="jxr_keyword">catch</strong> (IOException e) {
+<a class="jxr_linenumber" name="L604" href="#L604">604</a>                         <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
+<a class="jxr_linenumber" name="L605" href="#L605">605</a>                     }
+<a class="jxr_linenumber" name="L606" href="#L606">606</a>                     DocumentName outputDocument = validatorData.mkDocName(<span class="jxr_string">"outexample"</span>);
+<a class="jxr_linenumber" name="L607" href="#L607">607</a> 
+<a class="jxr_linenumber" name="L608" href="#L608">608</a>                     assertDoesNotThrow(() -&gt; TextUtils.readFile(outputDocument.asFile()).contains(<span class="jxr_string">"Hello world"</span>));
+<a class="jxr_linenumber" name="L609" href="#L609">609</a>                 }));
+<a class="jxr_linenumber" name="L610" href="#L610">610</a>     }
+<a class="jxr_linenumber" name="L611" href="#L611">611</a> 
+<a class="jxr_linenumber" name="L612" href="#L612">612</a>     @Override
+<a class="jxr_linenumber" name="L613" href="#L613">613</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputLicensesTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L614" href="#L614">614</a>         <strong class="jxr_keyword">for</strong> (LicenseSetFactory.LicenseFilter filter : LicenseSetFactory.LicenseFilter.values()) {
+<a class="jxr_linenumber" name="L615" href="#L615">615</a>             <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a> test = <strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(filter.name(), Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{filter.name()})),
+<a class="jxr_linenumber" name="L616" href="#L616">616</a>                     DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L617" href="#L617">617</a>                     validatorData -&gt; assertThat(validatorData.getConfiguration().listLicenses()).isEqualTo(filter));
+<a class="jxr_linenumber" name="L618" href="#L618">618</a>             result.add(test);
+<a class="jxr_linenumber" name="L619" href="#L619">619</a>         }
+<a class="jxr_linenumber" name="L620" href="#L620">620</a>     }
+<a class="jxr_linenumber" name="L621" href="#L621">621</a> 
+<a class="jxr_linenumber" name="L622" href="#L622">622</a>     @Override
+<a class="jxr_linenumber" name="L623" href="#L623">623</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputStandardTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L624" href="#L624">624</a>         <strong class="jxr_keyword">for</strong> (ReportConfiguration.Processing proc : ReportConfiguration.Processing.values()) {
+<a class="jxr_linenumber" name="L625" href="#L625">625</a>             <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a> test = <strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(proc.name(), Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{proc.name()})),
+<a class="jxr_linenumber" name="L626" href="#L626">626</a>                     DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L627" href="#L627">627</a>                     validatorData -&gt; assertThat(validatorData.getConfiguration().getStandardProcessing()).isEqualTo(proc));
+<a class="jxr_linenumber" name="L628" href="#L628">628</a>             result.add(test);
+<a class="jxr_linenumber" name="L629" href="#L629">629</a>         }
+<a class="jxr_linenumber" name="L630" href="#L630">630</a>     }
+<a class="jxr_linenumber" name="L631" href="#L631">631</a> 
+<a class="jxr_linenumber" name="L632" href="#L632">632</a>     @Override
+<a class="jxr_linenumber" name="L633" href="#L633">633</a>     <strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> outputStyleTest(<strong class="jxr_keyword">final</strong> Set&lt;TestData&gt; result, <strong class="jxr_keyword">final</strong> Option option) {
+<a class="jxr_linenumber" name="L634" href="#L634">634</a>         <strong class="jxr_keyword">if</strong> (!option.hasArg()) {
+<a class="jxr_linenumber" name="L635" href="#L635">635</a>             result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">""</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">null</strong>)),
+<a class="jxr_linenumber" name="L636" href="#L636">636</a>                     DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L637" href="#L637">637</a>                     validatorData -&gt; {
+<a class="jxr_linenumber" name="L638" href="#L638">638</a>                         <strong class="jxr_keyword">try</strong> (InputStream expected = StyleSheets.XML.getStyleSheet().ioSupplier().get();
+<a class="jxr_linenumber" name="L639" href="#L639">639</a>                              InputStream actual = validatorData.getConfiguration().getStyleSheet().get()) {
+<a class="jxr_linenumber" name="L640" href="#L640">640</a>                             assertThat(IOUtils.contentEquals(expected, actual)).as(() -&gt; String.format(<span class="jxr_string">"'%s' does not match"</span>, StyleSheets.XML)).isTrue();
+<a class="jxr_linenumber" name="L641" href="#L641">641</a>                         } <strong class="jxr_keyword">catch</strong> (IOException e) {
+<a class="jxr_linenumber" name="L642" href="#L642">642</a>                             <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
+<a class="jxr_linenumber" name="L643" href="#L643">643</a>                         }
+<a class="jxr_linenumber" name="L644" href="#L644">644</a>                     }));
+<a class="jxr_linenumber" name="L645" href="#L645">645</a>         } <strong class="jxr_keyword">else</strong> {
+<a class="jxr_linenumber" name="L646" href="#L646">646</a>             <strong class="jxr_keyword">for</strong> (StyleSheets sheet : StyleSheets.values()) {
+<a class="jxr_linenumber" name="L647" href="#L647">647</a>                 result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(sheet.name(), Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{sheet.arg()})),
+<a class="jxr_linenumber" name="L648" href="#L648">648</a>                         DataUtils.NO_SETUP,
+<a class="jxr_linenumber" name="L649" href="#L649">649</a>                         validatorData -&gt; {
+<a class="jxr_linenumber" name="L650" href="#L650">650</a>                             <strong class="jxr_keyword">try</strong> (InputStream expected = sheet.getStyleSheet().ioSupplier().get();
+<a class="jxr_linenumber" name="L651" href="#L651">651</a>                                  InputStream actual = validatorData.getConfiguration().getStyleSheet().get()) {
+<a class="jxr_linenumber" name="L652" href="#L652">652</a>                                 assertThat(IOUtils.contentEquals(expected, actual)).as(() -&gt; String.format(<span class="jxr_string">"'%s' does not match"</span>, sheet)).isTrue();
+<a class="jxr_linenumber" name="L653" href="#L653">653</a>                             } <strong class="jxr_keyword">catch</strong> (IOException e) {
+<a class="jxr_linenumber" name="L654" href="#L654">654</a>                                 <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
+<a class="jxr_linenumber" name="L655" href="#L655">655</a>                             }
+<a class="jxr_linenumber" name="L656" href="#L656">656</a>                         }));
+<a class="jxr_linenumber" name="L657" href="#L657">657</a>             }
+<a class="jxr_linenumber" name="L658" href="#L658">658</a> 
+<a class="jxr_linenumber" name="L659" href="#L659">659</a>             result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"fileStyleSheet"</span>, Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"fileStyleSheet.xslt"</span>})),
+<a class="jxr_linenumber" name="L660" href="#L660">660</a>                     basePath -&gt; {
+<a class="jxr_linenumber" name="L661" href="#L661">661</a>                         FileUtils.mkDir(basePath.toFile());
+<a class="jxr_linenumber" name="L662" href="#L662">662</a>                         DocumentName name = DocumentName.builder().setName(<span class="jxr_string">"fileStyleSheet.xslt"</span>)
+<a class="jxr_linenumber" name="L663" href="#L663">663</a>                                 .setBaseName(basePath.toString()).build();
+<a class="jxr_linenumber" name="L664" href="#L664">664</a>                         assertDoesNotThrow(() -&gt; {
+<a class="jxr_linenumber" name="L665" href="#L665">665</a>                             <strong class="jxr_keyword">try</strong> (FileWriter fileWriter = <strong class="jxr_keyword">new</strong> FileWriter(name.asFile());
+<a class="jxr_linenumber" name="L666" href="#L666">666</a>                                  XmlWriter writer = <strong class="jxr_keyword">new</strong> XmlWriter(fileWriter)) {
+<a class="jxr_linenumber" name="L667" href="#L667">667</a>                                 writer.startDocument()
+<a class="jxr_linenumber" name="L668" href="#L668">668</a>                                         .comment(DataUtils.ASF_TEXT)
+<a class="jxr_linenumber" name="L669" href="#L669">669</a>                                         .startElement(<span class="jxr_string">"xsl:stylesheet"</span>)
+<a class="jxr_linenumber" name="L670" href="#L670">670</a>                                         .attribute(<span class="jxr_string">"version"</span>, <span class="jxr_string">"1.0"</span>)
+<a class="jxr_linenumber" name="L671" href="#L671">671</a>                                         .attribute(<span class="jxr_string">"xmlns:xsl"</span>, <span class="jxr_string">"http://www.w3.org/1999/XSL/Transform"</span>)
+<a class="jxr_linenumber" name="L672" href="#L672">672</a>                                         .startElement(<span class="jxr_string">"xsl:template"</span>)
+<a class="jxr_linenumber" name="L673" href="#L673">673</a>                                         .attribute(<span class="jxr_string">"match"</span>, <span class="jxr_string">"@*|node()"</span>)
+<a class="jxr_linenumber" name="L674" href="#L674">674</a>                                         .startElement(<span class="jxr_string">"xsl:copy"</span>)
+<a class="jxr_linenumber" name="L675" href="#L675">675</a>                                         .closeDocument();
+<a class="jxr_linenumber" name="L676" href="#L676">676</a>                             }
+<a class="jxr_linenumber" name="L677" href="#L677">677</a>                         });
+<a class="jxr_linenumber" name="L678" href="#L678">678</a>                     },
+<a class="jxr_linenumber" name="L679" href="#L679">679</a> 
+<a class="jxr_linenumber" name="L680" href="#L680">680</a>                     validatorData -&gt; {
+<a class="jxr_linenumber" name="L681" href="#L681">681</a>                         <strong class="jxr_keyword">try</strong> (InputStream expected = StyleSheets.getStyleSheet(<span class="jxr_string">"fileStyleSheet.xslt"</span>, validatorData.getBaseName()).ioSupplier().get();
+<a class="jxr_linenumber" name="L682" href="#L682">682</a>                              InputStream actual = validatorData.getConfiguration().getStyleSheet().get()) {
+<a class="jxr_linenumber" name="L683" href="#L683">683</a>                             assertThat(IOUtils.contentEquals(expected, actual)).as(() -&gt; <span class="jxr_string">"'fileStyleSheet.xslt' does not match"</span>).isTrue();
+<a class="jxr_linenumber" name="L684" href="#L684">684</a>                         } <strong class="jxr_keyword">catch</strong> (IOException e) {
+<a class="jxr_linenumber" name="L685" href="#L685">685</a>                             <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
+<a class="jxr_linenumber" name="L686" href="#L686">686</a>                         }
+<a class="jxr_linenumber" name="L687" href="#L687">687</a>                     }));
+<a class="jxr_linenumber" name="L688" href="#L688">688</a>         }
+<a class="jxr_linenumber" name="L689" href="#L689">689</a>     }
+<a class="jxr_linenumber" name="L690" href="#L690">690</a> }
 </pre>
 <hr/>
 <div id="footer">© 2006–2026 <a href="https://www.apache.org">Apache Software Foundation</a></div>

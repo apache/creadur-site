@@ -42,6 +42,8 @@ import org.apache.rat.utils.DefaultLog;
  * already.
  */
 public abstract class AbstractLicenseAppender {
+    /** The number of code points of a document name that are used in the name of its temporary file. */
+    private static final int MAX_NAME_PREFIX = 30;
     /** Whether to overwrite existing files. */
     private boolean isOverwrite;
 
@@ -49,8 +51,8 @@ public abstract class AbstractLicenseAppender {
      * Constructor.
      */
     public AbstractLicenseAppender() {
-<span class="fc" id="L52">        super();</span>
-<span class="fc" id="L53">    }</span>
+<span class="fc" id="L54">        super();</span>
+<span class="fc" id="L55">    }</span>
 
     /**
      * Append the default license header to the supplied document.
@@ -59,8 +61,8 @@ public abstract class AbstractLicenseAppender {
      * @throws IOException if there is a problem while reading or writing the file.
      */
     public void append(final File document) throws IOException {
-<span class="fc" id="L62">        append(document, null);</span>
-<span class="fc" id="L63">    }</span>
+<span class="fc" id="L64">        append(document, null);</span>
+<span class="fc" id="L65">    }</span>
 
     /**
      * Appends a header using already detected content metadata when available.
@@ -70,63 +72,88 @@ public abstract class AbstractLicenseAppender {
      */
     public void append(final File document, final MetaData metaData) throws IOException {
         // Resolve through the protected hook so subclasses retain control of typing.
-<span class="fc" id="L73">        int typeId = getType(document, metaData);</span>
-<span class="fc bfc" id="L74" title="All 2 branches covered.">        if (typeId == FileType.UNKNOWN.legacyId()) {</span>
-<span class="fc" id="L75">            return;</span>
+<span class="fc" id="L75">        int typeId = getType(document, metaData);</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if (typeId == FileType.UNKNOWN.legacyId()) {</span>
+<span class="fc" id="L77">            return;</span>
         }
         // Custom nonzero IDs retain the legacy plain-placement behavior.
-<span class="fc" id="L78">        HeaderPlacement placement = FileType.fromLegacyId(typeId).placement();</span>
-<span class="fc" id="L79">        LicenseEditor editor = placement.editor();</span>
-<span class="fc" id="L80">        String header = getLicenseHeader(document, metaData);</span>
+<span class="fc" id="L80">        HeaderPlacement placement = FileType.fromLegacyId(typeId).placement();</span>
+<span class="fc" id="L81">        LicenseEditor editor = placement.editor();</span>
+<span class="fc" id="L82">        String header = getLicenseHeader(document, metaData);</span>
 
-<span class="fc" id="L82">        File newDocument = new File(document.getAbsolutePath() + &quot;.new&quot;);</span>
+        // When overwriting, the new file is only temporary and must not replace a user's &quot;.new&quot; file.
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        File newDocument = isOverwrite ? createTemporaryFile(document) : new File(document.getAbsolutePath() + &quot;.new&quot;);</span>
         try {
             boolean written;
-<span class="fc" id="L85">            try (FileWriter writer = new FileWriter(newDocument, StandardCharsets.UTF_8)) {</span>
-<span class="fc" id="L86">                written = attachLicense(writer, document, editor, header);</span>
+<span class="fc" id="L88">            try (FileWriter writer = new FileWriter(newDocument, StandardCharsets.UTF_8)) {</span>
+<span class="fc" id="L89">                written = attachLicense(writer, document, editor, header);</span>
             }
-<span class="fc bfc" id="L88" title="All 4 branches covered.">            if (!written &amp;&amp; placement.needsFallback()) {</span>
-<span class="fc" id="L89">                try (FileWriter writer2 = new FileWriter(newDocument, StandardCharsets.UTF_8)) {</span>
-<span class="fc" id="L90">                    writer2.write(placement.fallbackPrefix());</span>
-<span class="fc" id="L91">                    attachLicense(writer2, document, HeaderPlacement.FRONT.editor(), header);</span>
+<span class="fc bfc" id="L91" title="All 4 branches covered.">            if (!written &amp;&amp; placement.needsFallback()) {</span>
+<span class="fc" id="L92">                try (FileWriter writer2 = new FileWriter(newDocument, StandardCharsets.UTF_8)) {</span>
+<span class="fc" id="L93">                    writer2.write(placement.fallbackPrefix());</span>
+<span class="fc" id="L94">                    attachLicense(writer2, document, HeaderPlacement.FRONT.editor(), header);</span>
                 }
             }
-<span class="fc" id="L94">        } catch (IOException e) {</span>
+<span class="fc" id="L97">        } catch (IOException e) {</span>
             try {
-<span class="fc" id="L96">                Files.deleteIfExists(newDocument.toPath());</span>
-<span class="nc" id="L97">            } catch (IOException cleanupException) {</span>
-<span class="nc" id="L98">                e.addSuppressed(cleanupException);</span>
-<span class="fc" id="L99">            }</span>
-<span class="fc" id="L100">            throw e;</span>
-<span class="fc" id="L101">        }</span>
+<span class="fc" id="L99">                Files.deleteIfExists(newDocument.toPath());</span>
+<span class="nc" id="L100">            } catch (IOException cleanupException) {</span>
+<span class="nc" id="L101">                e.addSuppressed(cleanupException);</span>
+<span class="fc" id="L102">            }</span>
+<span class="fc" id="L103">            throw e;</span>
+<span class="fc" id="L104">        }</span>
 
-<span class="fc bfc" id="L103" title="All 2 branches covered.">        if (isOverwrite) {</span>
-<span class="fc" id="L104">            replaceOriginalDocument(document, newDocument);</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">        if (isOverwrite) {</span>
+<span class="fc" id="L107">            replaceOriginalDocument(document, newDocument);</span>
         }
-<span class="fc" id="L106">    }</span>
+<span class="fc" id="L109">    }</span>
+
+    /**
+     * Creates a uniquely named file next to the document, whose name contains the name of the document.
+     */
+    private static File createTemporaryFile(final File document) throws IOException {
+        // Keep the name within the usual limit of 255 bytes, as one code point can take 4 bytes.
+<span class="fc" id="L116">        String name = document.getName().codePoints().limit(MAX_NAME_PREFIX)</span>
+<span class="fc" id="L117">                .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append).toString();</span>
+        try {
+            // File.createTempFile, unlike Files.createTempFile, applies the default file permissions.
+<span class="fc" id="L120">            return File.createTempFile(&quot;rat-&quot; + name + &quot;-&quot;, &quot;.new&quot;, document.getAbsoluteFile().getParentFile());</span>
+<span class="fc" id="L121">        } catch (IOException e) {</span>
+<span class="fc" id="L122">            throw new IOException(String.format(&quot;Could not create a temporary file to update %s: %s&quot;, document, e.getMessage()), e);</span>
+        }
+    }
 
     /**
      * Replace the original document while preserving its executable flag.
+     * @throws IOException if the original document was lost.
      */
-    private void replaceOriginalDocument(final File document, final File newDocument) {
+    private void replaceOriginalDocument(final File document, final File newDocument) throws IOException {
         try {
-<span class="fc" id="L113">            Path docPath = document.toPath();</span>
-<span class="fc" id="L114">            boolean isExecutable = Files.isExecutable(docPath);</span>
-<span class="fc" id="L115">            Files.move(newDocument.toPath(), docPath, StandardCopyOption.REPLACE_EXISTING);</span>
-<span class="pc bpc" id="L116" title="1 of 4 branches missed.">            if (isExecutable &amp;&amp; !document.setExecutable(true)) {</span>
-<span class="nc" id="L117">                DefaultLog.getInstance().warn(String.format(&quot;Could not set %s as executable.&quot;, document));</span>
+<span class="fc" id="L132">            Path docPath = document.toPath();</span>
+<span class="fc" id="L133">            boolean isExecutable = Files.isExecutable(docPath);</span>
+<span class="fc" id="L134">            Files.move(newDocument.toPath(), docPath, StandardCopyOption.REPLACE_EXISTING);</span>
+<span class="pc bpc" id="L135" title="1 of 4 branches missed.">            if (isExecutable &amp;&amp; !document.setExecutable(true)) {</span>
+<span class="nc" id="L136">                DefaultLog.getInstance().warn(String.format(&quot;Could not set %s as executable.&quot;, document));</span>
             }
-<span class="nc" id="L119">        } catch (InvalidPathException | IOException e) {</span>
-<span class="nc" id="L120">            DefaultLog.getInstance().error(String.format(&quot;Failed to rename new file to %s, original file is unchanged.&quot;, document), e);</span>
-<span class="fc" id="L121">        }</span>
-<span class="fc" id="L122">    }</span>
+<span class="fc" id="L138">        } catch (InvalidPathException | IOException e) {</span>
+            // A failed move may already have removed the original, leaving the new file as the only copy.
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">            if (!document.exists()) {</span>
+<span class="fc" id="L141">                throw new IOException(String.format(&quot;Failed to replace %s and the original is gone; the new content is kept in %s&quot;,</span>
+                        document, newDocument), e);
+            }
+<span class="nc" id="L144">            DefaultLog.getInstance().error(String.format(&quot;Failed to rename new file to %s, original file is unchanged.&quot;, document), e);</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">            if (!newDocument.delete()) {</span>
+<span class="nc" id="L146">                DefaultLog.getInstance().warn(String.format(&quot;Could not delete temporary file %s.&quot;, newDocument));</span>
+            }
+<span class="fc" id="L148">        }</span>
+<span class="fc" id="L149">    }</span>
 
     private boolean attachLicense(final Writer writer, final File document, final LicenseEditor editor,
                                   final String header) throws IOException {
-<span class="fc" id="L126">        try (FileInputStream stream = new FileInputStream(document);</span>
-<span class="fc" id="L127">             BOMInputStream bom = BOMInputStream.builder().setInputStream(stream).get();</span>
-<span class="fc" id="L128">             BufferedReader reader = new BufferedReader(new InputStreamReader(bom, StandardCharsets.UTF_8))) {</span>
-<span class="fc" id="L129">            return editor.edit(document, reader, writer, header);</span>
+<span class="fc" id="L153">        try (FileInputStream stream = new FileInputStream(document);</span>
+<span class="fc" id="L154">             BOMInputStream bom = BOMInputStream.builder().setInputStream(stream).get();</span>
+<span class="fc" id="L155">             BufferedReader reader = new BufferedReader(new InputStreamReader(bom, StandardCharsets.UTF_8))) {</span>
+<span class="fc" id="L156">            return editor.edit(document, reader, writer, header);</span>
         }
     }
 
@@ -138,11 +165,11 @@ public abstract class AbstractLicenseAppender {
      * @return the stable legacy type ID, or zero for an unknown type.
      */
     protected int getType(final File document, final MetaData metaData) {
-<span class="fc" id="L141">        int type = getType(document);</span>
-<span class="fc bfc" id="L142" title="All 4 branches covered.">        if (type != FileType.UNKNOWN.legacyId() || metaData == null) {</span>
-<span class="fc" id="L143">            return type;</span>
+<span class="fc" id="L168">        int type = getType(document);</span>
+<span class="fc bfc" id="L169" title="All 4 branches covered.">        if (type != FileType.UNKNOWN.legacyId() || metaData == null) {</span>
+<span class="fc" id="L170">            return type;</span>
         }
-<span class="fc" id="L145">        return FileType.fromMediaType(metaData.getMediaType()).legacyId();</span>
+<span class="fc" id="L172">        return FileType.fromMediaType(metaData.getMediaType()).legacyId();</span>
     }
 
     /**
@@ -152,12 +179,12 @@ public abstract class AbstractLicenseAppender {
      * @return the stable legacy type ID, or zero for an unknown type.
      */
     protected int getType(final File document) {
-<span class="fc" id="L155">        String path = document.getPath();</span>
-<span class="fc" id="L156">        int lastDot = path.lastIndexOf('.');</span>
-<span class="fc bfc" id="L157" title="All 4 branches covered.">        if (lastDot &gt;= 0 &amp;&amp; lastDot &lt; path.length() - 1) {</span>
-<span class="fc" id="L158">            return FileType.fromExtension(path.substring(lastDot + 1)).legacyId();</span>
+<span class="fc" id="L182">        String path = document.getPath();</span>
+<span class="fc" id="L183">        int lastDot = path.lastIndexOf('.');</span>
+<span class="fc bfc" id="L184" title="All 4 branches covered.">        if (lastDot &gt;= 0 &amp;&amp; lastDot &lt; path.length() - 1) {</span>
+<span class="fc" id="L185">            return FileType.fromExtension(path.substring(lastDot + 1)).legacyId();</span>
         }
-<span class="fc" id="L160">        return FileType.UNKNOWN.legacyId();</span>
+<span class="fc" id="L187">        return FileType.UNKNOWN.legacyId();</span>
     }
 
     /**
@@ -168,8 +195,8 @@ public abstract class AbstractLicenseAppender {
      * @param overwrite force flag.
      */
     public void setOverwrite(final boolean overwrite) {
-<span class="fc" id="L171">        isOverwrite = overwrite;</span>
-<span class="fc" id="L172">    }</span>
+<span class="fc" id="L198">        isOverwrite = overwrite;</span>
+<span class="fc" id="L199">    }</span>
 
     /**
      * Gets the header text to insert into the file.
@@ -185,7 +212,7 @@ public abstract class AbstractLicenseAppender {
      * @return the formatted header.
      */
     protected String getLicenseHeader(final File document, final MetaData metaData) {
-<span class="fc" id="L188">        return getLicenseHeader(document);</span>
+<span class="fc" id="L215">        return getLicenseHeader(document);</span>
     }
 
     /**
@@ -194,7 +221,7 @@ public abstract class AbstractLicenseAppender {
      * @return the opening comment line, or an empty string.
      */
     protected String getFirstLine(final int type) {
-<span class="fc" id="L197">        return FileType.fromLegacyId(type).commentStyle().firstLine();</span>
+<span class="fc" id="L224">        return FileType.fromLegacyId(type).commentStyle().firstLine();</span>
     }
 
     /**
@@ -203,7 +230,7 @@ public abstract class AbstractLicenseAppender {
      * @return the closing comment line, or an empty string.
      */
     protected String getLastLine(final int type) {
-<span class="fc" id="L206">        return FileType.fromLegacyId(type).commentStyle().lastLine();</span>
+<span class="fc" id="L233">        return FileType.fromLegacyId(type).commentStyle().lastLine();</span>
     }
 
     /**
@@ -213,7 +240,7 @@ public abstract class AbstractLicenseAppender {
      * @return the formatted line, or an empty string for an unknown type.
      */
     protected String getLine(final int type, final String content) {
-<span class="fc" id="L216">        return FileType.fromLegacyId(type).commentStyle().line(content);</span>
+<span class="fc" id="L243">        return FileType.fromLegacyId(type).commentStyle().line(content);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

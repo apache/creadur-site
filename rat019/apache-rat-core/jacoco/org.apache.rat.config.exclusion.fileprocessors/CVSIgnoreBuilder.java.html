@@ -30,10 +30,10 @@ import org.apache.rat.config.exclusion.MatcherSet;
 import org.apache.rat.document.DocumentName;
 
 /**
- * A file processor for the {@code .csvignore} file.
+ * A file processor for the {@code .cvsignore} file.
  * @see &lt;a href=&quot;https://www.gnu.org/software/trans-coord/manual/cvs/html_node/cvsignore.html#cvsignore&quot;&gt;Ignoring files via cvsignore&lt;/a&gt;
  * &lt;p&gt;
- *     The patterns found in {@code .csvignore} are only valid for the directory that contains them, not for any subdirectories.
+ *     The patterns found in {@code .cvsignore} are only valid for the directory that contains them, not for any subdirectories.
  * &lt;/p&gt;
  */
 public class CVSIgnoreBuilder extends AbstractFileProcessorBuilder {
@@ -51,10 +51,10 @@ public class CVSIgnoreBuilder extends AbstractFileProcessorBuilder {
 <span class="fc" id="L51">        Iterator&lt;String&gt; iter = ExclusionUtils.asIterator(dir, StringUtils::isNotBlank);</span>
 <span class="fc bfc" id="L52" title="All 2 branches covered.">        while (iter.hasNext()) {</span>
 <span class="fc" id="L53">            String line = iter.next();</span>
-<span class="fc" id="L54">            String[] parts = line.split(&quot;\\s+&quot;);</span>
+<span class="fc" id="L54">            String[] parts = line.split(&quot;\\s+&quot;); // cvsignore has multiple patterns on a line separated by spaces</span>
 <span class="fc bfc" id="L55" title="All 2 branches covered.">            for (String part : parts) {</span>
 <span class="pc bpc" id="L56" title="1 of 2 branches missed.">                if (!part.isEmpty()) {</span>
-<span class="fc" id="L57">                    result.add(ExclusionUtils.qualifyPattern(documentName, part));</span>
+<span class="fc" id="L57">                    result.add(ExclusionUtils.qualifyPattern(documentName.getBaseDocumentName(), part));</span>
                 }
             }
 <span class="fc" id="L60">        }</span>

@@ -22,13 +22,16 @@ import java.io.File;
 import java.io.FileFilter;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Collections;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
 import org.apache.rat.api.Document;
 import org.apache.rat.config.exclusion.ExclusionUtils;
+import org.apache.rat.utils.DefaultLog;
 
 /**
  * Document wrapping a File object.
@@ -45,9 +48,9 @@ public class FileDocument extends Document {
      * @param nameMatcher the path matcher to filter files/directories with.
      */
     public FileDocument(final DocumentName basedir, final File file, final DocumentNameMatcher nameMatcher) {
-<span class="fc" id="L48">        super(DocumentName.builder(file).setBaseName(basedir.getBaseName()).build(), nameMatcher);</span>
-<span class="fc" id="L49">        this.file = file;</span>
-<span class="fc" id="L50">    }</span>
+<span class="fc" id="L51">        super(DocumentName.builder(file).setBaseName(basedir.getBaseName()).build(), nameMatcher);</span>
+<span class="fc" id="L52">        this.file = file;</span>
+<span class="fc" id="L53">    }</span>
 
     /**
      * Creates a File document where the baseDir is the root directory.
@@ -55,35 +58,78 @@ public class FileDocument extends Document {
      * @param nameMatcher the path matcher to filter files/directories with.
      */
     public FileDocument(final File file, final DocumentNameMatcher nameMatcher) {
-<span class="fc" id="L58">        super(DocumentName.builder(file).setBaseName(File.separator).build(), nameMatcher);</span>
-<span class="fc" id="L59">        this.file = file;</span>
-<span class="fc" id="L60">    }</span>
+<span class="fc" id="L61">        super(DocumentName.builder(file).setBaseName(File.separator).build(), nameMatcher);</span>
+<span class="fc" id="L62">        this.file = file;</span>
+<span class="fc" id="L63">    }</span>
 
     @Override
     public boolean isDirectory() {
-<span class="fc" id="L64">        return file.isDirectory();</span>
+<span class="fc" id="L67">        return file.isDirectory();</span>
     }
 
     @Override
     public SortedSet&lt;Document&gt; listChildren() {
-<span class="pc bpc" id="L69" title="1 of 2 branches missed.">        if (isDirectory()) {</span>
-<span class="fc" id="L70">            SortedSet&lt;Document&gt; result = new TreeSet&lt;&gt;();</span>
-<span class="fc" id="L71">            File[] files = file.listFiles();</span>
-<span class="pc bpc" id="L72" title="1 of 2 branches missed.">            if (files != null) {</span>
-<span class="fc" id="L73">                FileFilter fileFilter = ExclusionUtils.asFileFilter(name, nameMatcher);</span>
-<span class="fc bfc" id="L74" title="All 2 branches covered.">                for (File child : files) {</span>
-<span class="fc bfc" id="L75" title="All 2 branches covered.">                    Document childDoc = fileFilter.accept(child) ? new FileDocument(name, child, nameMatcher) : new IgnoredDocument(name, child, nameMatcher);</span>
-<span class="fc" id="L76">                    result.add(childDoc);</span>
+<span class="pc bpc" id="L72" title="1 of 2 branches missed.">        if (isDirectory()) {</span>
+<span class="fc" id="L73">            SortedSet&lt;Document&gt; result = new TreeSet&lt;&gt;();</span>
+<span class="fc" id="L74">            File[] files = file.listFiles();</span>
+<span class="pc bpc" id="L75" title="1 of 2 branches missed.">            if (files != null) {</span>
+<span class="fc" id="L76">                FileFilter fileFilter = ExclusionUtils.asFileFilter(name, nameMatcher);</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">                for (File child : files) {</span>
+<span class="fc" id="L78">                    result.add(createChild(fileFilter, child));</span>
                 }
             }
-<span class="fc" id="L79">            return result;</span>
+<span class="fc" id="L81">            return result;</span>
         }
-<span class="nc" id="L81">        return Collections.emptySortedSet();</span>
+<span class="nc" id="L83">        return Collections.emptySortedSet();</span>
+    }
+
+    /**
+     * Creates the document for a child of this directory. Excluded files, symbolic links that do not resolve,
+     * which have no content to check, and links that lead back to a directory being walked are ignored.
+     * @param fileFilter the exclusion filter.
+     * @param child the child file.
+     * @return the document for the child.
+     */
+    private Document createChild(final FileFilter fileFilter, final File child) {
+<span class="fc bfc" id="L94" title="All 2 branches covered.">        if (!fileFilter.accept(child)) {</span>
+<span class="fc" id="L95">            return new IgnoredDocument(name, child, nameMatcher);</span>
+        }
+<span class="fc bfc" id="L97" title="All 2 branches covered.">        if (Files.isSymbolicLink(child.toPath())) {</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">            if (!child.exists()) {</span>
+<span class="fc" id="L99">                DefaultLog.getInstance().warn(String.format(&quot;Ignoring broken symbolic link: %s&quot;, child));</span>
+<span class="fc" id="L100">                return new IgnoredDocument(name, child, nameMatcher);</span>
+            }
+<span class="pc bpc" id="L102" title="2 of 4 branches missed.">            if (child.isDirectory() &amp;&amp; leadsToAncestor(child)) {</span>
+<span class="fc" id="L103">                DefaultLog.getInstance().warn(String.format(&quot;Ignoring symbolic link cycle: %s&quot;, child));</span>
+<span class="fc" id="L104">                return new IgnoredDocument(name, child, nameMatcher);</span>
+            }
+        }
+<span class="fc" id="L107">        return new FileDocument(name, child, nameMatcher);</span>
+    }
+
+    /**
+     * Determines whether a symbolic link to a directory leads to one of the directories on the path to the link.
+     * Following such a link would walk the same files again, without end if there is more than one.
+     * @param link the symbolic link.
+     * @return {@code true} if the target of the link is a directory that contains the link.
+     */
+    private static boolean leadsToAncestor(final File link) {
+        try {
+<span class="fc" id="L118">            Path target = link.toPath().toRealPath();</span>
+<span class="pc bpc" id="L119" title="1 of 2 branches missed.">            for (File parent = link.getAbsoluteFile().getParentFile(); parent != null; parent = parent.getParentFile()) {</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">                if (target.equals(parent.toPath().toRealPath())) {</span>
+<span class="fc" id="L121">                    return true;</span>
+                }
+            }
+<span class="nc" id="L124">            return false;</span>
+<span class="nc" id="L125">        } catch (IOException e) {</span>
+<span class="nc" id="L126">            throw new UncheckedIOException(String.format(&quot;Cannot resolve symbolic link %s&quot;, link), e);</span>
+        }
     }
 
     @Override
     public InputStream inputStream() throws IOException {
-<span class="fc" id="L86">        return Files.newInputStream(file.toPath());</span>
+<span class="fc" id="L132">        return Files.newInputStream(file.toPath());</span>
     }
 
     /**
@@ -91,7 +137,7 @@ public class FileDocument extends Document {
      * @return the file underlying this document.
      */
     public File getFile() {
-<span class="fc" id="L94">        return file;</span>
+<span class="fc" id="L140">        return file;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

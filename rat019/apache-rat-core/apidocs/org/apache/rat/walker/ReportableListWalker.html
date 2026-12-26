@@ -130,7 +130,7 @@ implements <a href="../report/Reportable.html" title="interface in org.apache.ra
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#run(org.apache.rat.report.RatReport)" class="member-name-link">run</a><wbr>(<a href="../report/RatReport.html" title="interface in org.apache.rat.report">RatReport</a>&nbsp;report)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds the reportable to the RatReport.</div>
+<div class="block">Runs each reportable in order and stops at the first one that fails.</div>
 </div>
 </div>
 </div>
@@ -168,14 +168,16 @@ implements <a href="../report/Reportable.html" title="interface in org.apache.ra
 <section class="detail" id="run(org.apache.rat.report.RatReport)">
 <h3>run</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">run</span><wbr><span class="parameters">(<a href="../report/RatReport.html" title="interface in org.apache.rat.report">RatReport</a>&nbsp;report)</span></div>
-<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="../report/Reportable.html#run(org.apache.rat.report.RatReport)">Reportable</a></code></span></div>
-<div class="block">Adds the reportable to the RatReport.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">run</span><wbr><span class="parameters">(<a href="../report/RatReport.html" title="interface in org.apache.rat.report">RatReport</a>&nbsp;report)</span>
+         throws <span class="exceptions"><a href="../api/RatException.html" title="class in org.apache.rat.api">RatException</a></span></div>
+<div class="block">Runs each reportable in order and stops at the first one that fails.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../report/Reportable.html#run(org.apache.rat.report.RatReport)">run</a></code>&nbsp;in interface&nbsp;<code><a href="../report/Reportable.html" title="interface in org.apache.rat.report">Reportable</a></code></dd>
 <dt>Parameters:</dt>
-<dd><code>report</code> - the report to add the results to.</dd>
+<dd><code>report</code> - the report to run the reportables against.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../api/RatException.html" title="class in org.apache.rat.api">RatException</a></code> - if a reportable fails; the message names that reportable and the reason.</dd>
 </dl>
 </div>
 </section>
