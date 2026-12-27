@@ -21,6 +21,7 @@ package org.apache.rat.configuration;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
@@ -29,6 +30,9 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.WordUtils;
 import org.apache.rat.ConfigurationException;
 import org.apache.rat.Defaults;
+import org.apache.rat.config.parameters.ComponentType;
+import org.apache.rat.config.parameters.ConfigComponent;
+import org.apache.rat.config.parameters.DescriptionBuilder;
 import org.apache.rat.configuration.builders.AbstractBuilder;
 
 /**
@@ -48,22 +52,23 @@ public final class MatcherBuilderTracker {
      * @return the instance of the MatcherBuilderTracker.
      */
     public  static synchronized MatcherBuilderTracker instance() {
-<span class="fc bfc" id="L51" title="All 2 branches covered.">        if (instance == null) {</span>
-<span class="fc" id="L52">            instance = new MatcherBuilderTracker();</span>
-<span class="fc" id="L53">            Defaults.init();</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (instance == null) {</span>
+<span class="fc" id="L56">            instance = new MatcherBuilderTracker();</span>
+<span class="fc" id="L57">            Defaults.init();</span>
         }
-<span class="fc" id="L55">        return instance;</span>
+<span class="fc" id="L59">        return instance;</span>
     }
 
     /**
      * Adds a builder to the tracker.
-     * If the {@code name} is null then the builder class name simple is used with the &quot;Builder&quot; suffix removed.
+     * If the {@code name} is blank then the simple class name of the builder is used with the &quot;Builder&quot; suffix removed. The
+     * name that the matcher declares with {@link ConfigComponent} is added as a second name, unless another builder has it.
      * @param className the Class name for the builder.
      * @param name the short name for the builder.
      */
     public static void addBuilder(final String className, final String name) {
-<span class="fc" id="L65">        instance().addBuilderImpl(className, name);</span>
-<span class="fc" id="L66">    }</span>
+<span class="fc" id="L70">        instance().addBuilderImpl(className, name);</span>
+<span class="fc" id="L71">    }</span>
 
     /**
      * Get the matching builder for the name.
@@ -71,63 +76,78 @@ public final class MatcherBuilderTracker {
      * @return the builder for that name. (not null)
      */
     public static AbstractBuilder getMatcherBuilder(final String name) {
-<span class="fc" id="L74">        Class&lt;? extends AbstractBuilder&gt; clazz = instance().matcherBuilders.get(name);</span>
-<span class="pc bpc" id="L75" title="1 of 2 branches missed.">        if (clazz == null) {</span>
-<span class="nc" id="L76">            StringBuilder sb = new StringBuilder(System.lineSeparator()).append(&quot;Valid builders&quot;).append(System.lineSeparator());</span>
-<span class="nc" id="L77">            instance().matcherBuilders.keySet().forEach(x -&gt; sb.append(x).append(System.lineSeparator()));</span>
-<span class="nc" id="L78">            sb.append(&quot;ERROR MSG&quot;).append(System.lineSeparator());</span>
-<span class="nc" id="L79">            throw new ConfigurationException(sb.append(&quot;No matcher builder named &quot;).append(name).toString());</span>
+<span class="fc" id="L79">        Class&lt;? extends AbstractBuilder&gt; clazz = instance().matcherBuilders.get(name);</span>
+<span class="pc bpc" id="L80" title="1 of 2 branches missed.">        if (clazz == null) {</span>
+<span class="nc" id="L81">            StringBuilder sb = new StringBuilder(System.lineSeparator()).append(&quot;Valid builders&quot;).append(System.lineSeparator());</span>
+<span class="nc" id="L82">            instance().matcherBuilders.keySet().forEach(x -&gt; sb.append(x).append(System.lineSeparator()));</span>
+<span class="nc" id="L83">            sb.append(&quot;ERROR MSG&quot;).append(System.lineSeparator());</span>
+<span class="nc" id="L84">            throw new ConfigurationException(sb.append(&quot;No matcher builder named &quot;).append(name).toString());</span>
         }
         try {
-<span class="fc" id="L82">            return clazz.getConstructor().newInstance();</span>
-<span class="nc" id="L83">        } catch (NoSuchMethodException | SecurityException | InstantiationException | IllegalAccessException</span>
+<span class="fc" id="L87">            return clazz.getConstructor().newInstance();</span>
+<span class="nc" id="L88">        } catch (NoSuchMethodException | SecurityException | InstantiationException | IllegalAccessException</span>
                 | IllegalArgumentException | InvocationTargetException e) {
-<span class="nc" id="L85">            throw new ConfigurationException(</span>
-<span class="nc" id="L86">                    String.format(&quot;Can not instantiate matcher builder named %s (%s)&quot;, name, clazz.getName()), e);</span>
+<span class="nc" id="L90">            throw new ConfigurationException(</span>
+<span class="nc" id="L91">                    String.format(&quot;Can not instantiate matcher builder named %s (%s)&quot;, name, clazz.getName()), e);</span>
         }
     }
 
-<span class="fc" id="L90">    private MatcherBuilderTracker() {</span>
-<span class="fc" id="L91">        matcherBuilders = new ConcurrentHashMap&lt;&gt;();</span>
-<span class="fc" id="L92">    }</span>
+<span class="fc" id="L95">    private MatcherBuilderTracker() {</span>
+<span class="fc" id="L96">        matcherBuilders = new ConcurrentHashMap&lt;&gt;();</span>
+<span class="fc" id="L97">    }</span>
 
     /**
-     * Gets a collection of classes that are recognized as builders.
+     * Gets a collection of classes that are recognized as builders. A class with several names is contained once.
      * @return the collection of builder classes
      */
     public Collection&lt;Class&lt;? extends AbstractBuilder&gt;&gt; getClasses() {
-<span class="fc" id="L99">        return Collections.unmodifiableCollection(matcherBuilders.values());</span>
+<span class="fc" id="L104">        return Collections.unmodifiableSet(new LinkedHashSet&lt;&gt;(matcherBuilders.values()));</span>
     }
 
+    /**
+     * Adds the builder under the name that its matcher declares with {@link ConfigComponent}, unless that name is taken.
+     * The annotation of a superclass does not count, as it names a different matcher.
+     * @param builder the class of the builder.
+     */
+    private void addDeclaredName(final Class&lt;? extends AbstractBuilder&gt; builder) {
+<span class="fc" id="L113">        ConfigComponent component = DescriptionBuilder.getBuiltClass(builder).getDeclaredAnnotation(ConfigComponent.class);</span>
+<span class="pc bpc" id="L114" title="2 of 6 branches missed.">        if (component != null &amp;&amp; component.type() == ComponentType.MATCHER &amp;&amp; StringUtils.isNotBlank(component.name())) {</span>
+<span class="fc" id="L115">            matcherBuilders.putIfAbsent(component.name(), builder);</span>
+        }
+<span class="fc" id="L117">    }</span>
+
     private void addBuilderImpl(final String className, final String name) {
-<span class="fc" id="L103">        Objects.requireNonNull(className, &quot;className may not be null&quot;);</span>
+<span class="fc" id="L120">        Objects.requireNonNull(className, &quot;className may not be null&quot;);</span>
         Class&lt;?&gt; clazz;
         try {
-<span class="fc" id="L106">            clazz = getClass().getClassLoader().loadClass(className);</span>
-<span class="nc" id="L107">        } catch (ClassNotFoundException e) {</span>
-<span class="nc" id="L108">            throw new ConfigurationException(e);</span>
-<span class="fc" id="L109">        }</span>
-<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (AbstractBuilder.class.isAssignableFrom(clazz)) {</span>
+<span class="fc" id="L123">            clazz = getClass().getClassLoader().loadClass(className);</span>
+<span class="nc" id="L124">        } catch (ClassNotFoundException e) {</span>
+<span class="nc" id="L125">            throw new ConfigurationException(e);</span>
+<span class="fc" id="L126">        }</span>
+<span class="pc bpc" id="L127" title="1 of 2 branches missed.">        if (AbstractBuilder.class.isAssignableFrom(clazz)) {</span>
             @SuppressWarnings(&quot;unchecked&quot;)
-<span class="fc" id="L112">            Class&lt;? extends AbstractBuilder&gt; candidate = (Class&lt;? extends AbstractBuilder&gt;) clazz;</span>
-<span class="fc" id="L113">            String workingName = name;</span>
-<span class="pc bpc" id="L114" title="1 of 2 branches missed.">            if (StringUtils.isBlank(workingName)) {</span>
-<span class="fc" id="L115">                workingName = candidate.getSimpleName();</span>
-<span class="pc bpc" id="L116" title="1 of 2 branches missed.">                if (!workingName.endsWith(&quot;Builder&quot;)) {</span>
-<span class="nc" id="L117">                    throw new ConfigurationException(</span>
-<span class="nc" id="L118">                            &quot;name is required, or &quot; + candidate.getName() + &quot; must end with 'Builder'&quot;);</span>
+<span class="fc" id="L129">            Class&lt;? extends AbstractBuilder&gt; candidate = (Class&lt;? extends AbstractBuilder&gt;) clazz;</span>
+<span class="fc" id="L130">            String workingName = name;</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">            if (StringUtils.isBlank(workingName)) {</span>
+<span class="fc" id="L132">                workingName = candidate.getSimpleName();</span>
+<span class="pc bpc" id="L133" title="1 of 2 branches missed.">                if (!workingName.endsWith(&quot;Builder&quot;)) {</span>
+<span class="nc" id="L134">                    throw new ConfigurationException(</span>
+<span class="nc" id="L135">                            &quot;name is required, or &quot; + candidate.getName() + &quot; must end with 'Builder'&quot;);</span>
                 }
-<span class="fc" id="L120">                workingName = workingName.substring(0, workingName.lastIndexOf(&quot;Builder&quot;));</span>
-<span class="pc bpc" id="L121" title="1 of 2 branches missed.">                if (StringUtils.isBlank(workingName)) {</span>
-<span class="nc" id="L122">                    throw new ConfigurationException(&quot;Last segment of &quot; + candidate.getName()</span>
+<span class="fc" id="L137">                workingName = workingName.substring(0, workingName.lastIndexOf(&quot;Builder&quot;));</span>
+<span class="pc bpc" id="L138" title="1 of 2 branches missed.">                if (StringUtils.isBlank(workingName)) {</span>
+<span class="nc" id="L139">                    throw new ConfigurationException(&quot;Last segment of &quot; + candidate.getName()</span>
                             + &quot; may not be 'Builder', but must end in 'Builder'&quot;);
                 }
-<span class="fc" id="L125">                workingName = WordUtils.uncapitalize(workingName);</span>
+<span class="fc" id="L142">                workingName = WordUtils.uncapitalize(workingName);</span>
             }
-<span class="fc" id="L127">            matcherBuilders.put(workingName, candidate);</span>
-<span class="fc" id="L128">        } else {</span>
-<span class="nc" id="L129">            throw new ConfigurationException(&quot;Class &quot; + clazz.getName() + &quot; does not extend &quot; + AbstractBuilder.class);</span>
+<span class="fc" id="L144">            matcherBuilders.put(workingName, candidate);</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">            if (StringUtils.isBlank(name)) {</span>
+<span class="fc" id="L146">                addDeclaredName(candidate);</span>
+            }
+<span class="fc" id="L148">        } else {</span>
+<span class="nc" id="L149">            throw new ConfigurationException(&quot;Class &quot; + clazz.getName() + &quot; does not extend &quot; + AbstractBuilder.class);</span>
         }
-<span class="fc" id="L131">    }</span>
+<span class="fc" id="L151">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -52,7 +52,11 @@ import static java.lang.String.format;
     /**
      * Official HTML5 stylesheet.
      */
-<span class="fc" id="L55">    XHTML5(&quot;xhtml5&quot;, &quot;Produces a HTML5 report.&quot;);</span>
+<span class="fc" id="L55">    XHTML5(&quot;xhtml5&quot;, &quot;Produces a HTML5 report.&quot;),</span>
+    /**
+     * The Markdown style sheet.
+     */
+<span class="fc" id="L59">    MARKDOWN(&quot;markdown&quot;, &quot;Produces a report in Markdown.&quot;);</span>
     /**
      * The name of the style sheet. Must map to bundled resource XSLT file
      */
@@ -67,10 +71,10 @@ import static java.lang.String.format;
      * @param name the name of the XSLT file.
      * @param description what this XSLT produces.
      */
-<span class="fc" id="L70">    StyleSheets(final String name, final String description) {</span>
-<span class="fc" id="L71">        this.name = name;</span>
-<span class="fc" id="L72">        this.desc = description;</span>
-<span class="fc" id="L73">    }</span>
+<span class="fc" id="L74">    StyleSheets(final String name, final String description) {</span>
+<span class="fc" id="L75">        this.name = name;</span>
+<span class="fc" id="L76">        this.desc = description;</span>
+<span class="fc" id="L77">    }</span>
 
     /**
      * Gets the IODescriptor for a style sheet.
@@ -78,9 +82,9 @@ import static java.lang.String.format;
      * @throws NullPointerException if the name can not be resolved.
      */
     public ReportConfiguration.IODescriptor&lt;InputStream&gt; getStyleSheet() {
-<span class="fc" id="L81">        URL url = StyleSheets.class.getClassLoader().getResource(format(&quot;org/apache/rat/%s.xsl&quot;, name));</span>
-<span class="fc" id="L82">        Objects.requireNonNull(url, &quot;missing stylesheet: &quot; + name);</span>
-<span class="fc" id="L83">        return new ReportConfiguration.IODescriptor&lt;&gt;(name, url::openStream);</span>
+<span class="fc" id="L85">        URL url = StyleSheets.class.getClassLoader().getResource(format(&quot;org/apache/rat/%s.xsl&quot;, name));</span>
+<span class="fc" id="L86">        Objects.requireNonNull(url, &quot;missing stylesheet: &quot; + name);</span>
+<span class="fc" id="L87">        return new ReportConfiguration.IODescriptor&lt;&gt;(name, url::openStream);</span>
     }
 
     /**
@@ -91,15 +95,15 @@ import static java.lang.String.format;
      * @throws ConfigurationException if the style sheet can not be found.
      */
     public static ReportConfiguration.IODescriptor&lt;InputStream&gt; getStyleSheet(final String name, final DocumentName workingDirectory) {
-<span class="fc" id="L94">        URL url = StyleSheets.class.getClassLoader().getResource(format(&quot;org/apache/rat/%s.xsl&quot;, name));</span>
-<span class="fc bfc" id="L95" title="All 2 branches covered.">        if (url != null) {</span>
-<span class="fc" id="L96">            return new ReportConfiguration.IODescriptor&lt;&gt;(name, url::openStream);</span>
+<span class="fc" id="L98">        URL url = StyleSheets.class.getClassLoader().getResource(format(&quot;org/apache/rat/%s.xsl&quot;, name));</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">        if (url != null) {</span>
+<span class="fc" id="L100">            return new ReportConfiguration.IODescriptor&lt;&gt;(name, url::openStream);</span>
         }
-<span class="fc" id="L98">        DocumentName xslt = workingDirectory.resolve(name);</span>
-<span class="fc bfc" id="L99" title="All 2 branches covered.">        if (xslt.asFile().exists()) {</span>
-<span class="fc" id="L100">            return new ReportConfiguration.IODescriptor&lt;&gt;(xslt.toString(), () -&gt; Files.newInputStream(xslt.asFile().toPath()));</span>
+<span class="fc" id="L102">        DocumentName xslt = workingDirectory.resolve(name);</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">        if (xslt.asFile().exists()) {</span>
+<span class="fc" id="L104">            return new ReportConfiguration.IODescriptor&lt;&gt;(xslt.toString(), () -&gt; Files.newInputStream(xslt.asFile().toPath()));</span>
         }
-<span class="fc" id="L102">        throw new ConfigurationException(format(&quot;Stylesheet file '%s' not found: %s&quot;, name, xslt.getName()));</span>
+<span class="fc" id="L106">        throw new ConfigurationException(format(&quot;Stylesheet file '%s' not found: %s&quot;, name, xslt.getName()));</span>
     }
 
     /**
@@ -107,7 +111,7 @@ import static java.lang.String.format;
      * @return the name of the XSLT file, without the extension.
      */
     public String arg() {
-<span class="fc" id="L110">        return name;</span>
+<span class="fc" id="L114">        return name;</span>
     }
 
     /**
@@ -115,7 +119,7 @@ import static java.lang.String.format;
      * @return the description of the XSLT file.
      */
     public String desc() {
-<span class="fc" id="L118">        return desc;</span>
+<span class="fc" id="L122">        return desc;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
