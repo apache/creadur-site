@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Licensed to the Apache Software Foundation (ASF) under one or more
+  contributor license agreements.  See the NOTICE file distributed with
+  this work for additional information regarding copyright ownership.
+  The ASF licenses this file to You under the Apache License, Version 2.0
+  (the "License"); you may not use this file except in compliance with
+  the License.  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<project name="Apache RAT Ant task examples" default="javasources" basedir="."
+         xmlns:rat="antlib:org.apache.rat.anttasks">
+  <description>
+    Examples of using the Ant task of Apache RAT 0.19-SNAPSHOT.
+    Override the properties with -D, for example: ant -f ant-task-examples.xml -Dsrc.dir=source
+  </description>
+
+  <property name="ratlib.jar" location="apache-rat-0.19-SNAPSHOT.jar"/>
+  <property name="src.dir" location="src"/>
+  <property name="output.dir" location="target/rat"/>
+  <property name="url" value="https://www.apache.org/"/>
+
+  <target name="-taskdef">
+    <mkdir dir="${output.dir}"/>
+    <typedef resource="org/apache/rat/anttasks/antlib.xml" uri="antlib:org.apache.rat.anttasks">
+      <classpath>
+        <pathelement location="${ratlib.jar}"/>
+      </classpath>
+    </typedef>
+  </target>
+
+  <target name="javasources" depends="-taskdef"
+          description="Checks the source directory, except for its generated files">
+    <rat:report>
+      <fileset dir="${src.dir}">
+        <exclude name="**/generated/"/>
+      </fileset>
+    </rat:report>
+  </target>
+
+  <!-- RAT only reads the content of an archive if outputArchive is PRESENCE or ABSENCE. -->
+  <target name="jar" depends="-taskdef"
+          description="Creates a jar of the source directory and checks the files in it">
+    <!-- unlike the jar task, zip adds no manifest, which would be reported as a file without a license -->
+    <zip destfile="${output.dir}/sources.jar">
+      <fileset dir="${src.dir}"/>
+    </zip>
+    <rat:report outputArchive="ABSENCE">
+      <file file="${output.dir}/sources.jar"/>
+    </rat:report>
+  </target>
+
+  <target name="tarball" depends="-taskdef"
+          description="Creates a compressed tarball of the source directory and checks the files in it">
+    <tar destfile="${output.dir}/sources.tar.gz" compression="gzip">
+      <fileset dir="${src.dir}"/>
+    </tar>
+    <rat:report outputArchive="ABSENCE">
+      <file file="${output.dir}/sources.tar.gz"/>
+    </rat:report>
+  </target>
+
+  <!-- RAT checks files only, so a remote resource has to be downloaded first. -->
+  <target name="url" depends="-taskdef"
+          description="Downloads a web page and checks it">
+    <get src="${url}" dest="${output.dir}/download.html"/>
+    <rat:report>
+      <file file="${output.dir}/download.html"/>
+    </rat:report>
+  </target>
+
+  <target name="javasources-w3c" depends="-taskdef"
+          description="Checks the source directory and accepts only licenses of the family W3C">
+    <rat:report>
+      <licenseFamiliesDenied>
+        <lst>AL</lst>
+        <lst>BSD-3</lst>
+        <lst>CDDL1</lst>
+        <lst>GPL</lst>
+        <lst>MIT</lst>
+        <lst>OASIS</lst>
+        <lst>W3CD</lst>
+      </licenseFamiliesDenied>
+      <fileset dir="${src.dir}"/>
+    </rat:report>
+  </target>
+
+  <target name="modified-today" depends="-taskdef"
+          description="Checks the files of the source directory that have been modified today">
+    <tstamp/>
+    <rat:report>
+      <restrict>
+        <fileset dir="${src.dir}"/>
+        <date when="after" datetime="${DSTAMP}" pattern="yyyyMMdd"/>
+      </restrict>
+    </rat:report>
+  </target>
+
+  <!-- One target for each style sheet that is part of RAT. -->
+  <target name="output-markdown" depends="-taskdef"
+          description="Writes a report to a file, using the style markdown: Produces a report in Markdown.">
+    <rat:report outputStyle="markdown" outputFile="${output.dir}/rat-markdown.md">
+      <fileset dir="${src.dir}"/>
+    </rat:report>
+  </target>
+
+  <target name="output-missing-headers" depends="-taskdef"
+          description="Writes a report to a file, using the style missing-headers: Produces a report of files that are missing headers.">
+    <rat:report outputStyle="missing-headers" outputFile="${output.dir}/rat-missing-headers.txt">
+      <fileset dir="${src.dir}"/>
+    </rat:report>
+  </target>
+
+  <target name="output-plain-rat" depends="-taskdef"
+          description="Writes a report to a file, using the style plain-rat: The default style.">
+    <rat:report outputStyle="plain-rat" outputFile="${output.dir}/rat-plain-rat.txt">
+      <fileset dir="${src.dir}"/>
+    </rat:report>
+  </target>
+
+  <target name="output-unapproved-licenses" depends="-taskdef"
+          description="Writes a report to a file, using the style unapproved-licenses: Produces a report of the files with unapproved licenses.">
+    <rat:report outputStyle="unapproved-licenses" outputFile="${output.dir}/rat-unapproved-licenses.txt">
+      <fileset dir="${src.dir}"/>
+    </rat:report>
+  </target>
+
+  <target name="output-xhtml5" depends="-taskdef"
+          description="Writes a report to a file, using the style xhtml5: Produces a HTML5 report.">
+    <rat:report outputStyle="xhtml5" outputFile="${output.dir}/rat-xhtml5.html">
+      <fileset dir="${src.dir}"/>
+    </rat:report>
+  </target>
+
+  <target name="output-xml" depends="-taskdef"
+          description="Writes a report to a file, using the style xml: Produces output in pretty-printed XML.">
+    <rat:report outputStyle="xml" outputFile="${output.dir}/rat-xml.xml">
+      <fileset dir="${src.dir}"/>
+    </rat:report>
+  </target>
+
+</project>
