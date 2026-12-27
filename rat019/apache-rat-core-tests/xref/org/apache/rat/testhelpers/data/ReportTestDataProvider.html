@@ -1279,57 +1279,62 @@
 <a class="jxr_linenumber" name="L1271" href="#L1271">1271</a>                                     <strong class="jxr_keyword">case</strong> UNAPPROVED_LICENSES:
 <a class="jxr_linenumber" name="L1272" href="#L1272">1272</a>                                         assertThat(actualText).containsOnlyOnce(<span class="jxr_string">"Files with unapproved licenses:"</span> + System.lineSeparator() + <span class="jxr_string">"  /Missing.java"</span>);
 <a class="jxr_linenumber" name="L1273" href="#L1273">1273</a>                                         <strong class="jxr_keyword">break</strong>;
-<a class="jxr_linenumber" name="L1274" href="#L1274">1274</a>                                     <strong class="jxr_keyword">case</strong> XHTML5:
-<a class="jxr_linenumber" name="L1275" href="#L1275">1275</a>                                         assertThat(actualText).containsPattern(<span class="jxr_string">"&lt;td&gt;Approved&lt;/td&gt;&#92;&#92;s+&lt;td&gt;&#92;&#92;d+&lt;/td&gt;&#92;&#92;s+&lt;td&gt;A count of approved licenses.&lt;/td&gt;"</span>);
-<a class="jxr_linenumber" name="L1276" href="#L1276">1276</a>                                         <strong class="jxr_keyword">break</strong>;
-<a class="jxr_linenumber" name="L1277" href="#L1277">1277</a>                                     <strong class="jxr_keyword">default</strong>:
-<a class="jxr_linenumber" name="L1278" href="#L1278">1278</a>                                         fail(<span class="jxr_string">"No test for stylesheet "</span> + sheet);
-<a class="jxr_linenumber" name="L1279" href="#L1279">1279</a>                                         <strong class="jxr_keyword">break</strong>;
-<a class="jxr_linenumber" name="L1280" href="#L1280">1280</a>                                 }
-<a class="jxr_linenumber" name="L1281" href="#L1281">1281</a>                             } <strong class="jxr_keyword">catch</strong> (IOException | RatException e) {
-<a class="jxr_linenumber" name="L1282" href="#L1282">1282</a>                                 <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
-<a class="jxr_linenumber" name="L1283" href="#L1283">1283</a>                             }
-<a class="jxr_linenumber" name="L1284" href="#L1284">1284</a>                         }));
-<a class="jxr_linenumber" name="L1285" href="#L1285">1285</a>             }
-<a class="jxr_linenumber" name="L1286" href="#L1286">1286</a> 
-<a class="jxr_linenumber" name="L1287" href="#L1287">1287</a>             result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"fileStyleSheet"</span>,
-<a class="jxr_linenumber" name="L1288" href="#L1288">1288</a>                     Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"fileStyleSheet.xslt"</span>})),
-<a class="jxr_linenumber" name="L1289" href="#L1289">1289</a>                     basePath -&gt; {
-<a class="jxr_linenumber" name="L1290" href="#L1290">1290</a>                         DefaultLog.getInstance().warn(<span class="jxr_string">"outputStyleTest setup for "</span> + basePath);
-<a class="jxr_linenumber" name="L1291" href="#L1291">1291</a>                         DocumentName name = DocumentName.builder().setName(<span class="jxr_string">"fileStyleSheet.xslt"</span>)
-<a class="jxr_linenumber" name="L1292" href="#L1292">1292</a>                                 .setBaseName(basePath.toString()).build();
-<a class="jxr_linenumber" name="L1293" href="#L1293">1293</a>                         assertDoesNotThrow(() -&gt; {
-<a class="jxr_linenumber" name="L1294" href="#L1294">1294</a>                             <strong class="jxr_keyword">try</strong> (FileWriter fileWriter = <strong class="jxr_keyword">new</strong> FileWriter(name.asFile(), StandardCharsets.UTF_8);
-<a class="jxr_linenumber" name="L1295" href="#L1295">1295</a>                                  XmlWriter writer = <strong class="jxr_keyword">new</strong> XmlWriter(fileWriter)) {
-<a class="jxr_linenumber" name="L1296" href="#L1296">1296</a>                                 writer.startDocument()
-<a class="jxr_linenumber" name="L1297" href="#L1297">1297</a>                                         .comment(DataUtils.ASF_TEXT)
-<a class="jxr_linenumber" name="L1298" href="#L1298">1298</a>                                         .startElement(<span class="jxr_string">"xsl:stylesheet"</span>)
-<a class="jxr_linenumber" name="L1299" href="#L1299">1299</a>                                         .attribute(<span class="jxr_string">"version"</span>, <span class="jxr_string">"1.0"</span>)
-<a class="jxr_linenumber" name="L1300" href="#L1300">1300</a>                                         .attribute(<span class="jxr_string">"xmlns:xsl"</span>, <span class="jxr_string">"http://www.w3.org/1999/XSL/Transform"</span>)
-<a class="jxr_linenumber" name="L1301" href="#L1301">1301</a>                                         .startElement(<span class="jxr_string">"xsl:template"</span>)
-<a class="jxr_linenumber" name="L1302" href="#L1302">1302</a>                                         .attribute(<span class="jxr_string">"match"</span>, <span class="jxr_string">"@*|node()"</span>)
-<a class="jxr_linenumber" name="L1303" href="#L1303">1303</a>                                         .content(<span class="jxr_string">"Hello World"</span>)
-<a class="jxr_linenumber" name="L1304" href="#L1304">1304</a>                                         .closeDocument();
-<a class="jxr_linenumber" name="L1305" href="#L1305">1305</a>                             }
-<a class="jxr_linenumber" name="L1306" href="#L1306">1306</a>                         });
-<a class="jxr_linenumber" name="L1307" href="#L1307">1307</a>                     },
-<a class="jxr_linenumber" name="L1308" href="#L1308">1308</a> 
-<a class="jxr_linenumber" name="L1309" href="#L1309">1309</a>                     validatorData -&gt; {
-<a class="jxr_linenumber" name="L1310" href="#L1310">1310</a>                         DefaultLog.getInstance().warn(<span class="jxr_string">"validating outputStyleTest for "</span> + validatorData.getBaseDir());
-<a class="jxr_linenumber" name="L1311" href="#L1311">1311</a>                         <strong class="jxr_keyword">try</strong> (InputStream expected = StyleSheets.getStyleSheet(<span class="jxr_string">"fileStyleSheet.xslt"</span>, validatorData.getBaseName()).ioSupplier().get();
-<a class="jxr_linenumber" name="L1312" href="#L1312">1312</a>                              InputStream actual = validatorData.getConfiguration().getStyleSheet().get()) {
-<a class="jxr_linenumber" name="L1313" href="#L1313">1313</a>                             assertThat(IOUtils.contentEquals(expected, actual)).as(() -&gt; <span class="jxr_string">"'fileStyleSheet.xslt' does not match"</span>).isTrue();
-<a class="jxr_linenumber" name="L1314" href="#L1314">1314</a>                             baos.reset();
-<a class="jxr_linenumber" name="L1315" href="#L1315">1315</a>                             validatorData.getOutput().format(validatorData.getConfiguration().getStyleSheet(), () -&gt; baos);
-<a class="jxr_linenumber" name="L1316" href="#L1316">1316</a>                             String actualText = baos.toString();
-<a class="jxr_linenumber" name="L1317" href="#L1317">1317</a>                             assertThat(actualText).containsOnlyOnce(<span class="jxr_string">"Hello World"</span>);
-<a class="jxr_linenumber" name="L1318" href="#L1318">1318</a>                         } <strong class="jxr_keyword">catch</strong> (IOException | RatException e) {
-<a class="jxr_linenumber" name="L1319" href="#L1319">1319</a>                             <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
-<a class="jxr_linenumber" name="L1320" href="#L1320">1320</a>                         }
-<a class="jxr_linenumber" name="L1321" href="#L1321">1321</a>                     }));
-<a class="jxr_linenumber" name="L1322" href="#L1322">1322</a>         }
-<a class="jxr_linenumber" name="L1323" href="#L1323">1323</a>     }
-<a class="jxr_linenumber" name="L1324" href="#L1324">1324</a> }
+<a class="jxr_linenumber" name="L1274" href="#L1274">1274</a>                                     <strong class="jxr_keyword">case</strong> MARKDOWN:
+<a class="jxr_linenumber" name="L1275" href="#L1275">1275</a>                                         assertThat(actualText).containsOnlyOnce(<span class="jxr_string">"## Files with unapproved licenses"</span> + System.lineSeparator()
+<a class="jxr_linenumber" name="L1276" href="#L1276">1276</a>                                                 + System.lineSeparator() + <span class="jxr_string">"- /Missing.java"</span> + System.lineSeparator())
+<a class="jxr_linenumber" name="L1277" href="#L1277">1277</a>                                                 .containsOnlyOnce(<span class="jxr_string">"| ????? | 1 |"</span>);
+<a class="jxr_linenumber" name="L1278" href="#L1278">1278</a>                                         <strong class="jxr_keyword">break</strong>;
+<a class="jxr_linenumber" name="L1279" href="#L1279">1279</a>                                     <strong class="jxr_keyword">case</strong> XHTML5:
+<a class="jxr_linenumber" name="L1280" href="#L1280">1280</a>                                         assertThat(actualText).containsPattern(<span class="jxr_string">"&lt;td&gt;Approved&lt;/td&gt;&#92;&#92;s+&lt;td&gt;&#92;&#92;d+&lt;/td&gt;&#92;&#92;s+&lt;td&gt;A count of approved licenses.&lt;/td&gt;"</span>);
+<a class="jxr_linenumber" name="L1281" href="#L1281">1281</a>                                         <strong class="jxr_keyword">break</strong>;
+<a class="jxr_linenumber" name="L1282" href="#L1282">1282</a>                                     <strong class="jxr_keyword">default</strong>:
+<a class="jxr_linenumber" name="L1283" href="#L1283">1283</a>                                         fail(<span class="jxr_string">"No test for stylesheet "</span> + sheet);
+<a class="jxr_linenumber" name="L1284" href="#L1284">1284</a>                                         <strong class="jxr_keyword">break</strong>;
+<a class="jxr_linenumber" name="L1285" href="#L1285">1285</a>                                 }
+<a class="jxr_linenumber" name="L1286" href="#L1286">1286</a>                             } <strong class="jxr_keyword">catch</strong> (IOException | RatException e) {
+<a class="jxr_linenumber" name="L1287" href="#L1287">1287</a>                                 <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
+<a class="jxr_linenumber" name="L1288" href="#L1288">1288</a>                             }
+<a class="jxr_linenumber" name="L1289" href="#L1289">1289</a>                         }));
+<a class="jxr_linenumber" name="L1290" href="#L1290">1290</a>             }
+<a class="jxr_linenumber" name="L1291" href="#L1291">1291</a> 
+<a class="jxr_linenumber" name="L1292" href="#L1292">1292</a>             result.add(<strong class="jxr_keyword">new</strong> <a name="TestData" href="../../../../../org/apache/rat/testhelpers/data/TestData.html#TestData">TestData</a>(<span class="jxr_string">"fileStyleSheet"</span>,
+<a class="jxr_linenumber" name="L1293" href="#L1293">1293</a>                     Collections.singletonList(ImmutablePair.of(option, <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"fileStyleSheet.xslt"</span>})),
+<a class="jxr_linenumber" name="L1294" href="#L1294">1294</a>                     basePath -&gt; {
+<a class="jxr_linenumber" name="L1295" href="#L1295">1295</a>                         DefaultLog.getInstance().warn(<span class="jxr_string">"outputStyleTest setup for "</span> + basePath);
+<a class="jxr_linenumber" name="L1296" href="#L1296">1296</a>                         DocumentName name = DocumentName.builder().setName(<span class="jxr_string">"fileStyleSheet.xslt"</span>)
+<a class="jxr_linenumber" name="L1297" href="#L1297">1297</a>                                 .setBaseName(basePath.toString()).build();
+<a class="jxr_linenumber" name="L1298" href="#L1298">1298</a>                         assertDoesNotThrow(() -&gt; {
+<a class="jxr_linenumber" name="L1299" href="#L1299">1299</a>                             <strong class="jxr_keyword">try</strong> (FileWriter fileWriter = <strong class="jxr_keyword">new</strong> FileWriter(name.asFile(), StandardCharsets.UTF_8);
+<a class="jxr_linenumber" name="L1300" href="#L1300">1300</a>                                  XmlWriter writer = <strong class="jxr_keyword">new</strong> XmlWriter(fileWriter)) {
+<a class="jxr_linenumber" name="L1301" href="#L1301">1301</a>                                 writer.startDocument()
+<a class="jxr_linenumber" name="L1302" href="#L1302">1302</a>                                         .comment(DataUtils.ASF_TEXT)
+<a class="jxr_linenumber" name="L1303" href="#L1303">1303</a>                                         .startElement(<span class="jxr_string">"xsl:stylesheet"</span>)
+<a class="jxr_linenumber" name="L1304" href="#L1304">1304</a>                                         .attribute(<span class="jxr_string">"version"</span>, <span class="jxr_string">"1.0"</span>)
+<a class="jxr_linenumber" name="L1305" href="#L1305">1305</a>                                         .attribute(<span class="jxr_string">"xmlns:xsl"</span>, <span class="jxr_string">"http://www.w3.org/1999/XSL/Transform"</span>)
+<a class="jxr_linenumber" name="L1306" href="#L1306">1306</a>                                         .startElement(<span class="jxr_string">"xsl:template"</span>)
+<a class="jxr_linenumber" name="L1307" href="#L1307">1307</a>                                         .attribute(<span class="jxr_string">"match"</span>, <span class="jxr_string">"@*|node()"</span>)
+<a class="jxr_linenumber" name="L1308" href="#L1308">1308</a>                                         .content(<span class="jxr_string">"Hello World"</span>)
+<a class="jxr_linenumber" name="L1309" href="#L1309">1309</a>                                         .closeDocument();
+<a class="jxr_linenumber" name="L1310" href="#L1310">1310</a>                             }
+<a class="jxr_linenumber" name="L1311" href="#L1311">1311</a>                         });
+<a class="jxr_linenumber" name="L1312" href="#L1312">1312</a>                     },
+<a class="jxr_linenumber" name="L1313" href="#L1313">1313</a> 
+<a class="jxr_linenumber" name="L1314" href="#L1314">1314</a>                     validatorData -&gt; {
+<a class="jxr_linenumber" name="L1315" href="#L1315">1315</a>                         DefaultLog.getInstance().warn(<span class="jxr_string">"validating outputStyleTest for "</span> + validatorData.getBaseDir());
+<a class="jxr_linenumber" name="L1316" href="#L1316">1316</a>                         <strong class="jxr_keyword">try</strong> (InputStream expected = StyleSheets.getStyleSheet(<span class="jxr_string">"fileStyleSheet.xslt"</span>, validatorData.getBaseName()).ioSupplier().get();
+<a class="jxr_linenumber" name="L1317" href="#L1317">1317</a>                              InputStream actual = validatorData.getConfiguration().getStyleSheet().get()) {
+<a class="jxr_linenumber" name="L1318" href="#L1318">1318</a>                             assertThat(IOUtils.contentEquals(expected, actual)).as(() -&gt; <span class="jxr_string">"'fileStyleSheet.xslt' does not match"</span>).isTrue();
+<a class="jxr_linenumber" name="L1319" href="#L1319">1319</a>                             baos.reset();
+<a class="jxr_linenumber" name="L1320" href="#L1320">1320</a>                             validatorData.getOutput().format(validatorData.getConfiguration().getStyleSheet(), () -&gt; baos);
+<a class="jxr_linenumber" name="L1321" href="#L1321">1321</a>                             String actualText = baos.toString();
+<a class="jxr_linenumber" name="L1322" href="#L1322">1322</a>                             assertThat(actualText).containsOnlyOnce(<span class="jxr_string">"Hello World"</span>);
+<a class="jxr_linenumber" name="L1323" href="#L1323">1323</a>                         } <strong class="jxr_keyword">catch</strong> (IOException | RatException e) {
+<a class="jxr_linenumber" name="L1324" href="#L1324">1324</a>                             <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(e);
+<a class="jxr_linenumber" name="L1325" href="#L1325">1325</a>                         }
+<a class="jxr_linenumber" name="L1326" href="#L1326">1326</a>                     }));
+<a class="jxr_linenumber" name="L1327" href="#L1327">1327</a>         }
+<a class="jxr_linenumber" name="L1328" href="#L1328">1328</a>     }
+<a class="jxr_linenumber" name="L1329" href="#L1329">1329</a> }
 </pre>
 <hr/>
 <div id="footer">© 2006–2026 <a href="https://www.apache.org">Apache Software Foundation</a></div>

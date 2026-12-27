@@ -154,7 +154,8 @@ This class tracks them so that they can be referenced across the configuration f
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addBuilder</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;className,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Adds a builder to the tracker.
-If the <code>name</code> is null then the builder class name simple is used with the "Builder" suffix removed.</div>
+If the <code>name</code> is blank then the simple class name of the builder is used with the "Builder" suffix removed. The
+name that the matcher declares with <a href="../config/parameters/ConfigComponent.html" title="annotation interface in org.apache.rat.config.parameters"><code>ConfigComponent</code></a> is added as a second name, unless another builder has it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>className</code> - the Class name for the builder.</dd>
@@ -183,7 +184,7 @@ If the <code>name</code> is null then the builder class name simple is used with
 <h3>getClasses</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="builders/AbstractBuilder.html" title="class in org.apache.rat.configuration.builders">AbstractBuilder</a>&gt;&gt;</span>&nbsp;<span class="element-name">getClasses</span>()</div>
-<div class="block">Gets a collection of classes that are recognized as builders.</div>
+<div class="block">Gets a collection of classes that are recognized as builders. A class with several names is contained once.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the collection of builder classes</dd>
