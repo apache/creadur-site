@@ -559,11 +559,11 @@ public class Report extends BaseAntTask {
      * @return the equivalent RAT log level.
      */
     public static Log.Level fromProjectLevel(final int level) {
-<span class="pc bpc" id="L562" title="2 of 5 branches missed.">        return switch (level) {</span>
+<span class="pc bpc" id="L562" title="1 of 5 branches missed.">        return switch (level) {</span>
 <span class="fc" id="L563">            case Project.MSG_DEBUG, Project.MSG_VERBOSE -&gt; Log.Level.DEBUG;</span>
 <span class="fc" id="L564">            case Project.MSG_INFO -&gt; Log.Level.INFO;</span>
 <span class="fc" id="L565">            case Project.MSG_WARN -&gt; Log.Level.WARN;</span>
-<span class="nc" id="L566">            case Project.MSG_ERR -&gt; Log.Level.ERROR;</span>
+<span class="fc" id="L566">            case Project.MSG_ERR -&gt; Log.Level.ERROR;</span>
 <span class="nc" id="L567">            default -&gt; Log.Level.OFF;</span>
         };
     }
@@ -574,11 +574,11 @@ public class Report extends BaseAntTask {
      * @return the equivalent Ant Project log level.
      */
     static int toProjectLevel(final Log.Level level) {
-<span class="pc bpc" id="L577" title="3 of 5 branches missed.">        return switch (level) {</span>
+<span class="pc bpc" id="L577" title="2 of 5 branches missed.">        return switch (level) {</span>
 <span class="fc" id="L578">            case DEBUG -&gt; Project.MSG_DEBUG;</span>
 <span class="nc" id="L579">            case INFO -&gt; Project.MSG_INFO;</span>
 <span class="fc" id="L580">            case WARN -&gt; Project.MSG_WARN;</span>
-<span class="nc" id="L581">            case ERROR -&gt; Project.MSG_ERR;</span>
+<span class="fc" id="L581">            case ERROR -&gt; Project.MSG_ERR;</span>
 <span class="nc" id="L582">            default -&gt; -1;</span>
         };
     }

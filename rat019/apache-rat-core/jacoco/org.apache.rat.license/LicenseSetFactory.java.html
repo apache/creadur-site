@@ -416,61 +416,62 @@ public class LicenseSetFactory {
     /**
      * Search a SortedSet of licenses for the matching license id.
      *
+     * @param familyId the family id to search for.
      * @param licenseId the id to search for.
      * @param licenses the SortedSet of licenses to search.
      * @return the matching license or {@code null} if not found.
      */
     public static Optional&lt;ILicense&gt; search(final String familyId, final String licenseId, final SortedSet&lt;ILicense&gt; licenses) {
-<span class="fc" id="L424">        ILicenseFamily searchFamily = ILicenseFamily.builder().setLicenseFamilyCategory(familyId)</span>
-<span class="fc" id="L425">                .setLicenseFamilyName(&quot;searching proxy&quot;).build();</span>
-<span class="fc" id="L426">        ILicense target = new ILicense() {</span>
+<span class="fc" id="L425">        ILicenseFamily searchFamily = ILicenseFamily.builder().setLicenseFamilyCategory(familyId)</span>
+<span class="fc" id="L426">                .setLicenseFamilyName(&quot;searching proxy&quot;).build();</span>
+<span class="fc" id="L427">        ILicense target = new ILicense() {</span>
             @Override
             public String getId() {
-<span class="fc" id="L429">                return licenseId;</span>
+<span class="fc" id="L430">                return licenseId;</span>
             }
 
             @Override
             public void reset() {
                 // do nothing
-<span class="nc" id="L435">            }</span>
+<span class="nc" id="L436">            }</span>
 
             @Override
             public boolean matches(final IHeaders headers) {
-<span class="nc" id="L439">                return false;</span>
+<span class="nc" id="L440">                return false;</span>
             }
 
             @Override
             public boolean equals(final Object o) {
-<span class="nc" id="L444">                return ILicense.equals(this, o);</span>
+<span class="nc" id="L445">                return ILicense.equals(this, o);</span>
             }
 
             @Override
             public int hashCode() {
-<span class="nc" id="L449">                return ILicense.hash(this);</span>
+<span class="nc" id="L450">                return ILicense.hash(this);</span>
             }
 
             @Override
             public ILicenseFamily getLicenseFamily() {
-<span class="fc" id="L454">                return searchFamily;</span>
+<span class="fc" id="L455">                return searchFamily;</span>
             }
 
             @Override
             public String getNote() {
-<span class="nc" id="L459">                return null;</span>
+<span class="nc" id="L460">                return null;</span>
             }
 
             @Override
             public String getName() {
-<span class="nc" id="L464">                return searchFamily.getFamilyName();</span>
+<span class="nc" id="L465">                return searchFamily.getFamilyName();</span>
             }
 
             @Override
             public IHeaderMatcher getMatcher() {
-<span class="nc" id="L469">                return null;</span>
+<span class="nc" id="L470">                return null;</span>
             }
 
         };
-<span class="fc" id="L473">        return search(target, licenses);</span>
+<span class="fc" id="L474">        return search(target, licenses);</span>
     }
 
     /**
@@ -482,11 +483,11 @@ public class LicenseSetFactory {
      * @return the matching license or {@code null} if not found.
      */
     public static Optional&lt;ILicense&gt; search(final ILicense target, final SortedSet&lt;ILicense&gt; licenses) {
-<span class="fc bfc" id="L485" title="All 2 branches covered.">        if (licenses == null) {</span>
-<span class="fc" id="L486">            return Optional.empty();</span>
+<span class="fc bfc" id="L486" title="All 2 branches covered.">        if (licenses == null) {</span>
+<span class="fc" id="L487">            return Optional.empty();</span>
         }
-<span class="fc" id="L488">        SortedSet&lt;ILicense&gt; part = licenses.tailSet(target);</span>
-<span class="fc bfc" id="L489" title="All 4 branches covered.">        return Optional.ofNullable((!part.isEmpty() &amp;&amp; part.first().compareTo(target) == 0) ? part.first() : null);</span>
+<span class="fc" id="L489">        SortedSet&lt;ILicense&gt; part = licenses.tailSet(target);</span>
+<span class="fc bfc" id="L490" title="All 4 branches covered.">        return Optional.ofNullable((!part.isEmpty() &amp;&amp; part.first().compareTo(target) == 0) ? part.first() : null);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

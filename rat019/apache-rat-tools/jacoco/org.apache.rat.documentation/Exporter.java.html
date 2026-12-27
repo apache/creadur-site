@@ -63,6 +63,7 @@ import org.apache.velocity.tools.generic.EscapeTool;
      * tree looking for files ending in {@code .vm} and processes them.&lt;/li&gt;
      * &lt;li&gt;Output directory - The top level directory to writhe the processed files to. The process removes the {@code .vm}
      * from the input file name and writes the resulting file to an equivalent directory entry in the output directory.&lt;/li&gt;
+     * &lt;li&gt;Project version (optional) - The version that is available to the templates as {@code projectVersion}.&lt;/li&gt;
      * &lt;/ol&gt;
      *
      * @param args the arguments
@@ -70,23 +71,24 @@ import org.apache.velocity.tools.generic.EscapeTool;
      */
     public static void main(final String[] args) throws
             RatException {
-<span class="nc" id="L73">        String templateDir = args[0];</span>
-<span class="nc" id="L74">        String outputDir = args[1];</span>
+<span class="fc" id="L74">        String templateDir = args[0];</span>
+<span class="fc" id="L75">        String outputDir = args[1];</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        String projectVersion = args.length &gt; 2 ? args[2] : null;</span>
 
         // create a DirectoryWalker to walk the template tree.
-<span class="nc" id="L77">        File sourceDir = new File(templateDir);</span>
-<span class="nc" id="L78">        DocumentName sourceName = DocumentName.builder(sourceDir).build();</span>
-<span class="nc" id="L79">        FileFilter fileFilter = new OrFileFilter(new SuffixFileFilter(&quot;.vm&quot;), DirectoryFileFilter.INSTANCE);</span>
-<span class="nc" id="L80">        Document document = new FileDocument(sourceName, sourceDir, new DocumentNameMatcher(fileFilter));</span>
-<span class="nc" id="L81">        DirectoryWalker walker = new DirectoryWalker(document);</span>
+<span class="fc" id="L79">        File sourceDir = new File(templateDir);</span>
+<span class="fc" id="L80">        DocumentName sourceName = DocumentName.builder(sourceDir).build();</span>
+<span class="fc" id="L81">        FileFilter fileFilter = new OrFileFilter(new SuffixFileFilter(&quot;.vm&quot;), DirectoryFileFilter.INSTANCE);</span>
+<span class="fc" id="L82">        Document document = new FileDocument(sourceName, sourceDir, new DocumentNameMatcher(fileFilter));</span>
+<span class="fc" id="L83">        DirectoryWalker walker = new DirectoryWalker(document);</span>
 
         // create a rewriter that writes to the target directory.
-<span class="nc" id="L84">        DocumentName targetDir = DocumentName.builder(new File(outputDir)).build();</span>
+<span class="fc" id="L86">        DocumentName targetDir = DocumentName.builder(new File(outputDir)).build();</span>
 
         // have the walker process clean and then the rewrite.
-<span class="nc" id="L87">        walker.run(new Cleaner(targetDir));</span>
-<span class="nc" id="L88">        walker.run(new Rewriter(targetDir));</span>
-<span class="nc" id="L89">    }</span>
+<span class="fc" id="L89">        walker.run(new Cleaner(targetDir));</span>
+<span class="fc" id="L90">        walker.run(new Rewriter(targetDir, projectVersion));</span>
+<span class="fc" id="L91">    }</span>
 
     /**
      * A RatReport implementation that processes the {@code .vm} files in the template tree and writes the
@@ -114,18 +116,22 @@ import org.apache.velocity.tools.generic.EscapeTool;
          * Create a rewriter.
          *
          * @param targetDir the root of the output directory tree.
+         * @param projectVersion the version to provide to the templates. May be {@code null}.
          */
-<span class="nc" id="L118">        Rewriter(final DocumentName targetDir) {</span>
-<span class="nc" id="L119">            this.targetDir = targetDir;</span>
-<span class="nc" id="L120">            this.rootDir = DocumentName.builder(new File(&quot;.&quot;)).build();</span>
-<span class="nc" id="L121">            velocityEngine = new VelocityEngine();</span>
-<span class="nc" id="L122">            velocityEngine.setProperty(RuntimeConstants.RESOURCE_LOADER, &quot;file&quot;);</span>
-<span class="nc" id="L123">            velocityEngine.setProperty(&quot;file.resource.loader.class&quot;, FileResourceLoader.class.getName());</span>
-<span class="nc" id="L124">            velocityEngine.init();</span>
-<span class="nc" id="L125">            context = new VelocityContext();</span>
-<span class="nc" id="L126">            context.put(&quot;esc&quot;, new EscapeTool());</span>
-<span class="nc" id="L127">            context.put(&quot;rat&quot;, new RatTool());</span>
-<span class="nc" id="L128">        }</span>
+<span class="fc" id="L121">        Rewriter(final DocumentName targetDir, final String projectVersion) {</span>
+<span class="fc" id="L122">            this.targetDir = targetDir;</span>
+<span class="fc" id="L123">            this.rootDir = DocumentName.builder(new File(&quot;.&quot;)).build();</span>
+<span class="fc" id="L124">            velocityEngine = new VelocityEngine();</span>
+<span class="fc" id="L125">            velocityEngine.setProperty(RuntimeConstants.RESOURCE_LOADER, &quot;file&quot;);</span>
+<span class="fc" id="L126">            velocityEngine.setProperty(&quot;file.resource.loader.class&quot;, FileResourceLoader.class.getName());</span>
+<span class="fc" id="L127">            velocityEngine.init();</span>
+<span class="fc" id="L128">            context = new VelocityContext();</span>
+<span class="fc" id="L129">            context.put(&quot;esc&quot;, new EscapeTool());</span>
+<span class="fc" id="L130">            context.put(&quot;rat&quot;, new RatTool());</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">            if (projectVersion != null) {</span>
+<span class="fc" id="L132">                context.put(&quot;projectVersion&quot;, projectVersion);</span>
+            }
+<span class="fc" id="L134">        }</span>
 
         /**
          * Processes the input document and creates an output document at an equivalent place in the output tree.
@@ -134,23 +140,23 @@ import org.apache.velocity.tools.generic.EscapeTool;
          */
         @Override
         public void report(final Document document) {
-<span class="nc" id="L137">            String localized = document.getName().localized();</span>
-<span class="nc" id="L138">            DocumentName outputFile = targetDir.resolve(localized.substring(0, localized.length() - 3));</span>
-<span class="nc" id="L139">            DocumentName relativeFile = DocumentName.builder(document.getName()).setBaseName(rootDir).build();</span>
+<span class="fc" id="L143">            String localized = document.getName().localized();</span>
+<span class="fc" id="L144">            DocumentName outputFile = targetDir.resolve(localized.substring(0, localized.length() - 3));</span>
+<span class="fc" id="L145">            DocumentName relativeFile = DocumentName.builder(document.getName()).setBaseName(rootDir).build();</span>
             try {
-<span class="nc" id="L141">                final File file = outputFile.asFile();</span>
-<span class="nc bnc" id="L142" title="All 4 branches missed.">                if (!file.getParentFile().exists() &amp;&amp; !file.getParentFile().mkdirs()) {</span>
-<span class="nc" id="L143">                    throw new IOException(&quot;Unable to create directory: &quot; + file.getParentFile());</span>
+<span class="fc" id="L147">                final File file = outputFile.asFile();</span>
+<span class="pc bpc" id="L148" title="3 of 4 branches missed.">                if (!file.getParentFile().exists() &amp;&amp; !file.getParentFile().mkdirs()) {</span>
+<span class="nc" id="L149">                    throw new IOException(&quot;Unable to create directory: &quot; + file.getParentFile());</span>
                 }
-<span class="nc" id="L145">                final Template template = velocityEngine.getTemplate(relativeFile.localized());</span>
+<span class="fc" id="L151">                final Template template = velocityEngine.getTemplate(relativeFile.localized());</span>
 
-<span class="nc" id="L147">                try (BufferedWriter writer = Files.newBufferedWriter(file.toPath(), StandardCharsets.UTF_8)) {</span>
-<span class="nc" id="L148">                    template.merge(context, writer);</span>
+<span class="fc" id="L153">                try (BufferedWriter writer = Files.newBufferedWriter(file.toPath(), StandardCharsets.UTF_8)) {</span>
+<span class="fc" id="L154">                    template.merge(context, writer);</span>
                 }
-<span class="nc" id="L150">            } catch (IOException e) {</span>
-<span class="nc" id="L151">                throw new RuntimeException(e);</span>
-<span class="nc" id="L152">            }</span>
-<span class="nc" id="L153">        }</span>
+<span class="nc" id="L156">            } catch (IOException e) {</span>
+<span class="nc" id="L157">                throw new RuntimeException(e);</span>
+<span class="fc" id="L158">            }</span>
+<span class="fc" id="L159">        }</span>
     }
 
     /**
@@ -165,8 +171,8 @@ import org.apache.velocity.tools.generic.EscapeTool;
          *
          * @param targetDir the root of the output directory tree.
          */
-<span class="nc" id="L168">        private Cleaner {</span>
-<span class="nc" id="L169">        }</span>
+<span class="fc" id="L174">        private Cleaner {</span>
+<span class="fc" id="L175">        }</span>
 
             /**
              * Processes the input document and creates an output document at an equivalent place in the output tree.
@@ -175,17 +181,17 @@ import org.apache.velocity.tools.generic.EscapeTool;
              */
             @Override
             public void report(final Document document) {
-<span class="nc" id="L178">                String localized = document.getName().localized();</span>
-<span class="nc" id="L179">                DocumentName outputFile = targetDir.resolve(localized.substring(0, localized.length() - 3));</span>
+<span class="fc" id="L184">                String localized = document.getName().localized();</span>
+<span class="fc" id="L185">                DocumentName outputFile = targetDir.resolve(localized.substring(0, localized.length() - 3));</span>
                 try {
-<span class="nc" id="L181">                    final File file = outputFile.asFile();</span>
-<span class="nc bnc" id="L182" title="All 2 branches missed.">                    if (file.exists()) {</span>
-<span class="nc" id="L183">                        Files.delete(file.toPath());</span>
+<span class="fc" id="L187">                    final File file = outputFile.asFile();</span>
+<span class="fc bfc" id="L188" title="All 2 branches covered.">                    if (file.exists()) {</span>
+<span class="fc" id="L189">                        Files.delete(file.toPath());</span>
                     }
-<span class="nc" id="L185">                } catch (IOException e) {</span>
-<span class="nc" id="L186">                    throw new RuntimeException(e);</span>
-<span class="nc" id="L187">                }</span>
-<span class="nc" id="L188">            }</span>
+<span class="nc" id="L191">                } catch (IOException e) {</span>
+<span class="nc" id="L192">                    throw new RuntimeException(e);</span>
+<span class="fc" id="L193">                }</span>
+<span class="fc" id="L194">            }</span>
         }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
