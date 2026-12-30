@@ -40,9 +40,9 @@ import org.apache.commons.io.LineIterator;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringEscapeUtils;
 import org.apache.commons.text.WordUtils;
-import org.apache.rat.OptionCollection;
 import org.apache.rat.documentation.options.AntOption;
 import org.apache.rat.documentation.options.AntOptionCollection;
+import org.apache.rat.ui.ArgumentType;
 import org.apache.rat.utils.CasedString;
 import org.apache.rat.utils.CasedString.StringCase;
 
@@ -272,7 +272,7 @@ public final class AntGenerator {
 
     private static String maybeAddParamDescription(final AntOption antOption, final String desc) {
 <span class="pc bpc" id="L274" title="1 of 2 branches missed.">        if (antOption.getArgName() != null) {</span>
-<span class="fc" id="L275">            Supplier&lt;String&gt; sup = OptionCollection.ArgumentType.forDisplayName(antOption.getArgName()).map(OptionCollection.ArgumentType::description)</span>
+<span class="fc" id="L275">            Supplier&lt;String&gt; sup = ArgumentType.forDisplayName(antOption.getArgName()).map(ArgumentType::description)</span>
 <span class="fc" id="L276">                    .orElse(null);</span>
 <span class="pc bpc" id="L277" title="1 of 2 branches missed.">            if (sup == null) {</span>
 <span class="nc" id="L278">                throw new IllegalStateException(format(&quot;Argument type %s must be in OptionCollection.ARGUMENT_TYPES&quot;, antOption.getArgName()));</span>

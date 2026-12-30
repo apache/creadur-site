@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ArgumentType.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Apache Creadur RAT::Core</a> &gt; <a href="index.source.html" class="el_package">org.apache.rat.ui</a> &gt; <span class="el_source">ArgumentType.java</span></div><h1>ArgumentType.java</h1><pre class="source lang-java linenums">/*
+ * Licensed to the Apache Software Foundation (ASF) under one   *
+ * or more contributor license agreements.  See the NOTICE file *
+ * distributed with this work for additional information        *
+ * regarding copyright ownership.  The ASF licenses this file   *
+ * to you under the Apache License, Version 2.0 (the            *
+ * &quot;License&quot;); you may not use this file except in compliance   *
+ * with the License.  You may obtain a copy of the License at   *
+ *                                                              *
+ *   https://www.apache.org/licenses/LICENSE-2.0                 *
+ *                                                              *
+ * Unless required by applicable law or agreed to in writing,   *
+ * software distributed under the License is distributed on an  *
+ * &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY       *
+ * KIND, either express or implied.  See the License for the    *
+ * specific language governing permissions and limitations      *
+ * under the License.                                           *
+ */
+package org.apache.rat.ui;
+
+import java.util.Arrays;
+import java.util.Optional;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
+
+import org.apache.rat.ReportConfiguration;
+import org.apache.rat.commandline.StyleSheets;
+import org.apache.rat.config.exclusion.StandardCollection;
+import org.apache.rat.license.LicenseSetFactory;
+import org.apache.rat.report.claim.ClaimStatistic;
+import org.apache.rat.utils.Log;
+
+import static java.lang.String.format;
+
+/**
+ * An enumeration of valid argument types supported by the RAT core engine.
+ */
+<span class="fc" id="L38">public enum ArgumentType {</span>
+    /**
+     * A plain file.
+     */
+<span class="fc" id="L42">    FILE(&quot;File&quot;, () -&gt; &quot;A file name.&quot;),</span>
+    /**
+     * An integer value.
+     */
+<span class="fc" id="L46">    INTEGER(&quot;Integer&quot;, () -&gt; &quot;An integer value.&quot;),</span>
+    /**
+     * A directory or archive.
+     */
+<span class="fc" id="L50">    DIRORARCHIVE(&quot;DirOrArchive&quot;, () -&gt; &quot;A directory or archive file to scan.&quot;),</span>
+    /**
+     * A matching expression.
+     */
+<span class="fc" id="L54">    EXPRESSION(&quot;Expression&quot;, () -&gt; &quot;A file matching pattern usually of the form used in Ant build files and &quot; +</span>
+            &quot;'.gitignore' files (see https://ant.apache.org/manual/dirtasks.html#patterns for examples). &quot; +
+            &quot;Regular expression patterns may be specified by surrounding the pattern with '%regex[' and ']'. &quot; +
+            &quot;For example '%regex[[A-Z].*]' would match files and directories that start with uppercase Latin letters.&quot;),
+    /**
+     * A license filter.
+     */
+<span class="fc" id="L61">    LICENSEFILTER(&quot;LicenseFilter&quot;, () -&gt; String.format(&quot;A defined filter for the licenses to include. Valid values: %s.&quot;,</span>
+<span class="fc" id="L62">            asString(LicenseSetFactory.LicenseFilter.values()))),</span>
+    /**
+     * A log level.
+     */
+<span class="fc" id="L66">    LOGLEVEL(&quot;LogLevel&quot;, () -&gt; String.format(&quot;The log level to use. Valid values %s.&quot;, asString(Log.Level.values()))),</span>
+    /**
+     * A processing type.
+     */
+<span class="fc" id="L70">    PROCESSINGTYPE(&quot;ProcessingType&quot;, () -&gt; String.format(&quot;Specifies how to process file types. Valid values are: %s%n&quot;,</span>
+<span class="fc" id="L71">            Arrays.stream(ReportConfiguration.Processing.values())</span>
+<span class="fc" id="L72">                    .map(v -&gt; format(&quot;\t%s: %s&quot;, v.name(), v.desc()))</span>
+<span class="fc" id="L73">                    .collect(Collectors.joining(System.lineSeparator())))),</span>
+    /**
+     * A style sheet.
+     */
+<span class="fc" id="L77">    STYLESHEET(&quot;StyleSheet&quot;, () -&gt; format(&quot;Either an external xsl file or one of the internal named sheets. Internal sheets are: %n%s&quot;,</span>
+<span class="fc" id="L78">            Arrays.stream(StyleSheets.values())</span>
+<span class="fc" id="L79">                    .map(v -&gt; format(&quot;\t%s: %s%n&quot;, v.arg(), v.desc()))</span>
+<span class="fc" id="L80">                    .collect(Collectors.joining(System.lineSeparator())))),</span>
+    /**
+     * A license id.
+     */
+<span class="fc" id="L84">    LICENSEID(&quot;LicenseID&quot;, () -&gt; &quot;The ID for a license.&quot;),</span>
+    /**
+     * A license family id.
+     */
+<span class="fc" id="L88">    FAMILYID(&quot;FamilyID&quot;, () -&gt; &quot;The ID for a license family.&quot;),</span>
+    /**
+     * A standard collection name.
+     */
+<span class="fc" id="L92">    STANDARDCOLLECTION(&quot;StandardCollection&quot;, () -&gt; format(&quot;Defines standard expression patterns (see above). Valid values are: %n%s%n&quot;,</span>
+<span class="fc" id="L93">            Arrays.stream(StandardCollection.values())</span>
+<span class="fc" id="L94">                    .map(v -&gt; format(&quot;\t%s: %s%n&quot;, v.name(), v.desc()))</span>
+<span class="fc" id="L95">                    .collect(Collectors.joining(System.lineSeparator())))),</span>
+    /**
+     * A Counter pattern name
+     */
+<span class="fc" id="L99">    COUNTERPATTERN(&quot;CounterPattern&quot;, () -&gt; format(&quot;A pattern comprising one of the following prefixes followed by &quot; +</span>
+                    &quot;a colon and a count (e.g. %s:5).  Prefixes are %n%s.&quot;, ClaimStatistic.Counter.UNAPPROVED,
+<span class="fc" id="L101">            Arrays.stream(ClaimStatistic.Counter.values())</span>
+<span class="fc" id="L102">                    .map(v -&gt; format(&quot;\t%s: %s Default range [%s, %s]%n&quot;, v.name(), v.getDescription(),</span>
+<span class="fc" id="L103">                            v.getDefaultMinValue(),</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">                            v.getDefaultMaxValue() == -1 ? &quot;unlimited&quot; : v.getDefaultMaxValue()))</span>
+<span class="fc" id="L105">                    .collect(Collectors.joining(System.lineSeparator())))),</span>
+    /**
+     * A generic argument.
+     */
+<span class="fc" id="L109">    ARG(&quot;Arg&quot;, () -&gt; &quot;A string&quot;),</span>
+    /**
+     * No argument.
+     */
+<span class="pc" id="L113">    NONE(&quot;&quot;, () -&gt; &quot;&quot;);</span>
+
+    /**
+     * The display name
+     */
+    private final String displayName;
+    /**
+     * A supplier of the description
+     */
+    private final Supplier&lt;String&gt; description;
+
+    /**
+     * Create an argument type with the given display name and description.
+     *
+     * @param name the display name.
+     * @param description a supplier of the description.
+     */
+    ArgumentType(final String name,
+<span class="fc" id="L131">                 final Supplier&lt;String&gt; description) {</span>
+<span class="fc" id="L132">        this.displayName = name;</span>
+<span class="fc" id="L133">        this.description = description;</span>
+<span class="fc" id="L134">    }</span>
+
+    /**
+     * Join a collection of objects together as a comma separated list of their string values.
+     * @param args the objects to join together.
+     * @return the comma separated string.
+     */
+    private static String asString(final Object[] args) {
+<span class="fc" id="L142">        return Arrays.stream(args).map(Object::toString).collect(Collectors.joining(&quot;, &quot;));</span>
+    }
+
+    /**
+     * Gets the display name.
+     *
+     * @return the display name.
+     */
+    public String getDisplayName() {
+<span class="fc" id="L151">        return displayName;</span>
+    }
+
+    /**
+     * Gets the description.
+     *
+     * @return the description.
+     */
+    public Supplier&lt;String&gt; description() {
+<span class="fc" id="L160">        return description;</span>
+    }
+
+    /**
+     * Get the matching Argument type.
+     *
+     * @param displayName the display name for the desired type.
+     * @return an optional with the ArgumentType or an empty optional if none exists.
+     */
+    public static Optional&lt;ArgumentType&gt; forDisplayName(final String displayName) {
+<span class="nc" id="L170">        return Arrays.stream(ArgumentType.values()).filter(argType -&gt; argType.displayName.equals(displayName))</span>
+<span class="nc" id="L171">                .findAny();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

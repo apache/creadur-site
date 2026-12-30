@@ -25,8 +25,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import org.apache.commons.cli.Options;
-import org.apache.rat.OptionCollection;
 import org.apache.rat.config.exclusion.StandardCollection;
+import org.apache.rat.ui.ArgumentType;
 import org.apache.rat.ui.UIOptionCollection;
 
 import static java.lang.String.format;
@@ -108,8 +108,8 @@ public class Help extends AbstractHelp {
     public String printArgumentTypes() {
 <span class="fc" id="L109">        String argumentPadding = createPadding(helpFormatter.getLeftPadding() + HELP_PADDING);</span>
 
-<span class="fc bfc" id="L111" title="All 2 branches covered.">        for (OptionCollection.ArgumentType argType : OptionCollection.ArgumentType.values()) {</span>
-<span class="fc bfc" id="L112" title="All 2 branches covered.">            if (argType != OptionCollection.ArgumentType.NONE) {</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">        for (ArgumentType argType : ArgumentType.values()) {</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">            if (argType != ArgumentType.NONE) {</span>
 <span class="fc" id="L113">                writer.format(&quot;%n&lt;%s&gt;%n&quot;, argType.getDisplayName());</span>
 <span class="fc" id="L114">                helpFormatter.printWrapped(writer, helpFormatter.getWidth(), helpFormatter.getLeftPadding() + HELP_PADDING + HELP_PADDING,</span>
 <span class="fc" id="L115">                        argumentPadding + argType.description().get());</span>

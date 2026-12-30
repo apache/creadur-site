@@ -31,8 +31,6 @@ import java.util.Objects;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
-import org.apache.commons.collections4.iterators.ExtendedIterator;
-import org.apache.commons.io.IOUtils;
 import org.apache.commons.io.LineIterator;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.rat.ConfigurationException;
@@ -50,16 +48,16 @@ import static java.lang.String.format;
 public final class ExclusionUtils {
 
     /** The list of comment prefixes that are used to filter comment lines.  */
-<span class="fc" id="L53">    public static final List&lt;String&gt; COMMENT_PREFIXES = Arrays.asList(&quot;#&quot;, &quot;##&quot;, &quot;//&quot;, &quot;/**&quot;, &quot;/*&quot;);</span>
+<span class="fc" id="L51">    public static final List&lt;String&gt; COMMENT_PREFIXES = Arrays.asList(&quot;#&quot;, &quot;##&quot;, &quot;//&quot;, &quot;/**&quot;, &quot;/*&quot;);</span>
 
     /** Prefix used to negate a given pattern. */
     public static final String NEGATION_PREFIX = &quot;!&quot;;
 
     /** A predicate that filters out lines that do NOT start with {@link #NEGATION_PREFIX}. */
-<span class="fc" id="L59">    public static final Predicate&lt;String&gt; NOT_MATCH_FILTER = s -&gt; s.startsWith(NEGATION_PREFIX);</span>
+<span class="fc" id="L57">    public static final Predicate&lt;String&gt; NOT_MATCH_FILTER = s -&gt; s.startsWith(NEGATION_PREFIX);</span>
 
     /** A predicate that filters out lines that start with {@link #NEGATION_PREFIX}. */
-<span class="fc" id="L62">    public static final Predicate&lt;String&gt; MATCH_FILTER = NOT_MATCH_FILTER.negate();</span>
+<span class="fc" id="L60">    public static final Predicate&lt;String&gt; MATCH_FILTER = NOT_MATCH_FILTER.negate();</span>
 
     private ExclusionUtils() {
         // do not instantiate
@@ -73,21 +71,21 @@ public final class ExclusionUtils {
      * @return the Predicate that returns false for lines that start with commentPrefixes or are empty.
      */
     public static Predicate&lt;String&gt; commentFilter(final Iterable&lt;String&gt; commentPrefixes) {
-<span class="fc" id="L76">        return s -&gt; {</span>
-<span class="fc bfc" id="L77" title="All 2 branches covered.">            if (StringUtils.isNotBlank(s)) {</span>
-<span class="fc" id="L78">                int i = 1;</span>
-<span class="fc bfc" id="L79" title="All 2 branches covered.">                while (StringUtils.isBlank(s.substring(0, i))) {</span>
-<span class="fc" id="L80">                    i++;</span>
+<span class="fc" id="L74">        return s -&gt; {</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">            if (StringUtils.isNotBlank(s)) {</span>
+<span class="fc" id="L76">                int i = 1;</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">                while (StringUtils.isBlank(s.substring(0, i))) {</span>
+<span class="fc" id="L78">                    i++;</span>
                 }
-<span class="pc bpc" id="L82" title="1 of 2 branches missed.">                String trimmed = i &gt; 0 ? s.substring(i - 1) : s;</span>
-<span class="fc bfc" id="L83" title="All 2 branches covered.">                for (String prefix : commentPrefixes) {</span>
-<span class="fc bfc" id="L84" title="All 2 branches covered.">                    if (trimmed.startsWith(prefix)) {</span>
-<span class="fc" id="L85">                        return false;</span>
+<span class="pc bpc" id="L80" title="1 of 2 branches missed.">                String trimmed = i &gt; 0 ? s.substring(i - 1) : s;</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">                for (String prefix : commentPrefixes) {</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">                    if (trimmed.startsWith(prefix)) {</span>
+<span class="fc" id="L83">                        return false;</span>
                     }
-<span class="fc" id="L87">                }</span>
-<span class="fc" id="L88">                return true;</span>
+<span class="fc" id="L85">                }</span>
+<span class="fc" id="L86">                return true;</span>
             }
-<span class="fc" id="L90">            return false;</span>
+<span class="fc" id="L88">            return false;</span>
         };
     }
 
@@ -99,16 +97,16 @@ public final class ExclusionUtils {
      * @return the Predicate that returns false for lines that start with commentPrefixes or are empty.
      */
     public static Predicate&lt;String&gt; commentFilter(final String commentPrefix) {
-<span class="fc" id="L102">        return s -&gt; {</span>
-<span class="pc bpc" id="L103" title="1 of 2 branches missed.">            if (StringUtils.isNotBlank(s)) {</span>
-<span class="fc" id="L104">                int i = 1;</span>
-<span class="fc bfc" id="L105" title="All 2 branches covered.">                while (StringUtils.isBlank(s.substring(0, i))) {</span>
-<span class="fc" id="L106">                    i++;</span>
+<span class="fc" id="L100">        return s -&gt; {</span>
+<span class="pc bpc" id="L101" title="1 of 2 branches missed.">            if (StringUtils.isNotBlank(s)) {</span>
+<span class="fc" id="L102">                int i = 1;</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">                while (StringUtils.isBlank(s.substring(0, i))) {</span>
+<span class="fc" id="L104">                    i++;</span>
                 }
-<span class="pc bpc" id="L108" title="1 of 2 branches missed.">                String trimmed = i &gt; 0 ? s.substring(i - 1) : s;</span>
-<span class="fc bfc" id="L109" title="All 2 branches covered.">                return !trimmed.startsWith(commentPrefix);</span>
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">                String trimmed = i &gt; 0 ? s.substring(i - 1) : s;</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">                return !trimmed.startsWith(commentPrefix);</span>
             }
-<span class="nc" id="L111">            return false;</span>
+<span class="nc" id="L109">            return false;</span>
         };
     }
 
@@ -119,28 +117,11 @@ public final class ExclusionUtils {
      * @return a FileFilter.
      */
     public static FileFilter asFileFilter(final DocumentName parent, final DocumentNameMatcher nameMatcher) {
-<span class="fc" id="L122">        return file -&gt; {</span>
-<span class="fc" id="L123">            DocumentName candidate = DocumentName.builder(file).setBaseName(parent.getBaseName()).build();</span>
-<span class="pc bpc" id="L124" title="1 of 2 branches missed.">            return EnvVar.RAT_DECOMPOSE_MATCHER_ON_USE.isSet() ? nameMatcher.logDecompositionWhileMatching(candidate) :</span>
-<span class="fc" id="L125">                nameMatcher.matches(candidate);</span>
+<span class="fc" id="L120">        return file -&gt; {</span>
+<span class="fc" id="L121">            DocumentName candidate = DocumentName.builder(file).setBaseName(parent.getBaseName()).build();</span>
+<span class="pc bpc" id="L122" title="1 of 2 branches missed.">            return EnvVar.RAT_DECOMPOSE_MATCHER_ON_USE.isSet() ? nameMatcher.logDecompositionWhileMatching(candidate) :</span>
+<span class="fc" id="L123">                nameMatcher.matches(candidate);</span>
         };
-    }
-
-    /**
-     * Creates an iterator of Strings from a file of patterns.
-     * Removes comment lines.
-     * @param patternFile the file to read.
-     * @param commentFilters A predicate returning {@code true} for non-comment lines.
-     * @return the iterable of Strings from the file.
-     */
-    public static ExtendedIterator&lt;String&gt; asIterator(final File patternFile, final Predicate&lt;String&gt; commentFilters) {
-<span class="fc" id="L137">        verifyFile(patternFile);</span>
-<span class="fc" id="L138">        Objects.requireNonNull(commentFilters, &quot;commentFilters&quot;);</span>
-        try {
-<span class="fc" id="L140">            return ExtendedIterator.create(IOUtils.lineIterator(new FileReader(patternFile, StandardCharsets.UTF_8))).filter(commentFilters);</span>
-<span class="nc" id="L141">        } catch (IOException e) {</span>
-<span class="nc" id="L142">            throw new ConfigurationException(format(&quot;%s is not a valid file.&quot;, patternFile), e);</span>
-        }
     }
 
     /**
@@ -151,7 +132,7 @@ public final class ExclusionUtils {
      * @return the iterable of Strings from the file.
      */
     public static Iterable&lt;String&gt; asIterable(final File patternFile, final String commentPrefix)  {
-<span class="fc" id="L154">        return asIterable(patternFile, commentFilter(commentPrefix));</span>
+<span class="fc" id="L135">        return asIterable(patternFile, commentFilter(commentPrefix));</span>
     }
 
     /**
@@ -163,23 +144,23 @@ public final class ExclusionUtils {
      * @throws ConfigurationException if given file is {@code null} or cannot be read.
      */
     public static Iterable&lt;String&gt; asIterable(final File patternFile, final Predicate&lt;String&gt; commentFilters)  {
-<span class="fc" id="L166">        verifyFile(patternFile);</span>
-<span class="fc" id="L167">        Objects.requireNonNull(patternFile, &quot;patternFile&quot;);</span>
-<span class="fc" id="L168">        Objects.requireNonNull(commentFilters, &quot;commentFilters&quot;);</span>
+<span class="fc" id="L147">        verifyFile(patternFile);</span>
+<span class="fc" id="L148">        Objects.requireNonNull(patternFile, &quot;patternFile&quot;);</span>
+<span class="fc" id="L149">        Objects.requireNonNull(commentFilters, &quot;commentFilters&quot;);</span>
         // can not return LineIterator directly as the patternFile will not be closed leading
         // to a resource leak in some cases.
-<span class="fc" id="L171">        try (FileReader reader = new FileReader(patternFile, StandardCharsets.UTF_8)) {</span>
-<span class="fc" id="L172">            List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L173">            Iterator&lt;String&gt; iter = new LineIterator(reader) {</span>
+<span class="fc" id="L152">        try (FileReader reader = new FileReader(patternFile, StandardCharsets.UTF_8)) {</span>
+<span class="fc" id="L153">            List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L154">            Iterator&lt;String&gt; iter = new LineIterator(reader) {</span>
                 @Override
                 protected boolean isValidLine(final String line) {
-<span class="fc" id="L176">                    return commentFilters.test(line);</span>
+<span class="fc" id="L157">                    return commentFilters.test(line);</span>
                 }
             };
-<span class="fc" id="L179">            iter.forEachRemaining(result::add);</span>
-<span class="fc" id="L180">            return result;</span>
-<span class="nc" id="L181">        } catch (IOException e) {</span>
-<span class="nc" id="L182">            throw new ConfigurationException(&quot;Unable to read file &quot; + patternFile, e);</span>
+<span class="fc" id="L160">            iter.forEachRemaining(result::add);</span>
+<span class="fc" id="L161">            return result;</span>
+<span class="nc" id="L162">        } catch (IOException e) {</span>
+<span class="nc" id="L163">            throw new ConfigurationException(&quot;Unable to read file &quot; + patternFile, e);</span>
         }
     }
 
@@ -189,14 +170,14 @@ public final class ExclusionUtils {
      * @return true if it is the name of a hidden file.
      */
     public static boolean isHidden(final String fileName) {
-<span class="pc bpc" id="L192" title="2 of 6 branches missed.">        return fileName.startsWith(&quot;.&quot;) &amp;&amp; !(fileName.equals(&quot;.&quot;) || fileName.equals(&quot;..&quot;));</span>
+<span class="pc bpc" id="L173" title="2 of 6 branches missed.">        return fileName.startsWith(&quot;.&quot;) &amp;&amp; !(fileName.equals(&quot;.&quot;) || fileName.equals(&quot;..&quot;));</span>
     }
 
     private static void verifyFile(final File file) {
-<span class="fc bfc" id="L196" title="All 6 branches covered.">        if (file == null || !file.exists() || !file.isFile()) {</span>
-<span class="fc" id="L197">            throw new ConfigurationException(format(&quot;%s is not a valid file.&quot;, file));</span>
+<span class="fc bfc" id="L177" title="All 6 branches covered.">        if (file == null || !file.exists() || !file.isFile()) {</span>
+<span class="fc" id="L178">            throw new ConfigurationException(format(&quot;%s is not a valid file.&quot;, file));</span>
         }
-<span class="fc" id="L199">    }</span>
+<span class="fc" id="L180">    }</span>
 
     /**
      * Modifies the {@link MatchPattern} formatted {@code pattern} argument by expanding the pattern and
@@ -206,26 +187,26 @@ public final class ExclusionUtils {
      * @return the completely formatted pattern.
      */
     public static String qualifyPattern(final DocumentName directoryName, final String pattern) {
-<span class="fc" id="L209">        Objects.requireNonNull(pattern, &quot;pattern may not be null&quot;);</span>
+<span class="fc" id="L190">        Objects.requireNonNull(pattern, &quot;pattern may not be null&quot;);</span>
 
-<span class="fc" id="L211">        boolean prefix = pattern.startsWith(NEGATION_PREFIX);</span>
-<span class="fc bfc" id="L212" title="All 2 branches covered.">        String workingPattern = prefix ? pattern.substring(1) : pattern;</span>
-<span class="fc" id="L213">        String normalizedPattern = SelectorUtils.extractPattern(workingPattern, directoryName.getDirectorySeparator());</span>
+<span class="fc" id="L192">        boolean prefix = pattern.startsWith(NEGATION_PREFIX);</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">        String workingPattern = prefix ? pattern.substring(1) : pattern;</span>
+<span class="fc" id="L194">        String normalizedPattern = SelectorUtils.extractPattern(workingPattern, directoryName.getDirectorySeparator());</span>
 
-<span class="fc bfc" id="L215" title="All 2 branches covered.">        StringBuilder sb = new StringBuilder(prefix ? NEGATION_PREFIX : &quot;&quot;);</span>
-<span class="fc bfc" id="L216" title="All 2 branches covered.">        if (SelectorUtils.isRegexPrefixedPattern(workingPattern)) {</span>
-<span class="fc" id="L217">            MatchPattern matchPattern = MatchPattern.fromString(normalizedPattern, &quot;/&quot;);</span>
-<span class="fc" id="L218">            String joinStr = Pattern.quote(directoryName.getDirectorySeparator());</span>
-<span class="fc" id="L219">            sb.append(SelectorUtils.REGEX_HANDLER_PREFIX)</span>
-<span class="fc" id="L220">                    .append(Pattern.quote(directoryName.getName()));</span>
-<span class="fc bfc" id="L221" title="All 2 branches covered.">            for (String s : matchPattern.getTokenizedPathString()) {</span>
-<span class="fc" id="L222">                sb.append(joinStr).append(s);</span>
+<span class="fc bfc" id="L196" title="All 2 branches covered.">        StringBuilder sb = new StringBuilder(prefix ? NEGATION_PREFIX : &quot;&quot;);</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">        if (SelectorUtils.isRegexPrefixedPattern(workingPattern)) {</span>
+<span class="fc" id="L198">            MatchPattern matchPattern = MatchPattern.fromString(normalizedPattern, &quot;/&quot;);</span>
+<span class="fc" id="L199">            String joinStr = Pattern.quote(directoryName.getDirectorySeparator());</span>
+<span class="fc" id="L200">            sb.append(SelectorUtils.REGEX_HANDLER_PREFIX)</span>
+<span class="fc" id="L201">                    .append(Pattern.quote(directoryName.getName()));</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">            for (String s : matchPattern.getTokenizedPathString()) {</span>
+<span class="fc" id="L203">                sb.append(joinStr).append(s);</span>
             }
-<span class="fc" id="L224">            sb.append(SelectorUtils.PATTERN_HANDLER_SUFFIX);</span>
-<span class="fc" id="L225">        } else {</span>
-<span class="fc" id="L226">            sb.append(directoryName.resolve(normalizedPattern).getName());</span>
+<span class="fc" id="L205">            sb.append(SelectorUtils.PATTERN_HANDLER_SUFFIX);</span>
+<span class="fc" id="L206">        } else {</span>
+<span class="fc" id="L207">            sb.append(directoryName.resolve(normalizedPattern).getName());</span>
         }
-<span class="fc" id="L228">        return sb.toString();</span>
+<span class="fc" id="L209">        return sb.toString();</span>
     }
 
     /**
@@ -236,10 +217,10 @@ public final class ExclusionUtils {
      * @return the source string with the separators converted.
      */
     public static String convertSeparator(final String source, final String from, final String to) {
-<span class="pc bpc" id="L239" title="1 of 4 branches missed.">        if (StringUtils.isEmpty(source) || from.equals(to)) {</span>
-<span class="fc" id="L240">            return source;</span>
+<span class="pc bpc" id="L220" title="1 of 4 branches missed.">        if (StringUtils.isEmpty(source) || from.equals(to)) {</span>
+<span class="fc" id="L221">            return source;</span>
         }
-<span class="fc" id="L242">        return String.join(to, source.split(&quot;\\Q&quot; + from + &quot;\\E&quot;));</span>
+<span class="fc" id="L223">        return String.join(to, source.split(&quot;\\Q&quot; + from + &quot;\\E&quot;));</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

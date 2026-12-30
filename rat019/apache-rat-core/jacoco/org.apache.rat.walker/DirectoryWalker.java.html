@@ -19,6 +19,7 @@
 
 package org.apache.rat.walker;
 
+import java.io.UncheckedIOException;
 import java.util.SortedSet;
 
 import org.apache.rat.api.Document;
@@ -36,8 +37,8 @@ public class DirectoryWalker extends Walker {
      * @param document the document to process.
      */
     public DirectoryWalker(final Document document) {
-<span class="fc" id="L39">        super(document);</span>
-<span class="fc" id="L40">    }</span>
+<span class="fc" id="L40">        super(document);</span>
+<span class="fc" id="L41">    }</span>
 
     /**
      * Run a report over all files and directories in this DirectoryWalker,
@@ -47,8 +48,8 @@ public class DirectoryWalker extends Walker {
      * @throws RatException on error
      */
     public void run(final RatReport report) throws RatException {
-<span class="fc" id="L50">        process(report, getDocument());</span>
-<span class="fc" id="L51">    }</span>
+<span class="fc" id="L51">        process(report, getDocument());</span>
+<span class="fc" id="L52">    }</span>
 
     /**
      * Process a directory, ignoring any files/directories set to be ignored.
@@ -58,16 +59,21 @@ public class DirectoryWalker extends Walker {
      * @throws RatException on error
      */
     protected void process(final RatReport report, final Document document) throws RatException {
-<span class="fc" id="L61">        final SortedSet&lt;Document&gt; documents = document.listChildren();</span>
-<span class="pc bpc" id="L62" title="1 of 2 branches missed.">        if (documents != null) {</span>
-<span class="fc bfc" id="L63" title="All 2 branches covered.">            for (final Document doc : documents) {</span>
-<span class="fc bfc" id="L64" title="All 4 branches covered.">                if (doc.isIgnored() || !doc.isDirectory()) {</span>
-<span class="fc" id="L65">                    report.report(doc);</span>
+        final SortedSet&lt;Document&gt; documents;
+        try {
+<span class="fc" id="L64">            documents = document.listChildren();</span>
+<span class="fc" id="L65">        } catch (UncheckedIOException e) {</span>
+<span class="fc" id="L66">            throw new RatException(e.getMessage(), e);</span>
+<span class="fc" id="L67">        }</span>
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">        if (documents != null) {</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">            for (final Document doc : documents) {</span>
+<span class="fc bfc" id="L70" title="All 4 branches covered.">                if (doc.isIgnored() || !doc.isDirectory()) {</span>
+<span class="fc" id="L71">                    report.report(doc);</span>
                 } else {
-<span class="fc" id="L67">                    process(report, doc);</span>
+<span class="fc" id="L73">                    process(report, doc);</span>
                 }
-<span class="fc" id="L69">            }</span>
+<span class="fc" id="L75">            }</span>
         }
-<span class="fc" id="L71">    }</span>
+<span class="fc" id="L77">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
