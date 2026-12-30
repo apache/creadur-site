@@ -35,6 +35,7 @@ import org.apache.commons.compress.archivers.ArchiveEntry;
 import org.apache.commons.compress.archivers.ArchiveException;
 import org.apache.commons.compress.archivers.ArchiveInputStream;
 import org.apache.commons.compress.archivers.ArchiveStreamFactory;
+import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
 import org.apache.commons.compress.archivers.zip.ZipMethod;
 import org.apache.commons.compress.compressors.CompressorException;
@@ -61,8 +62,8 @@ public class ArchiveWalker extends Walker {
      * @param document the document to process.
      */
     public ArchiveWalker(final Document document) {
-<span class="fc" id="L64">        super(document);</span>
-<span class="fc" id="L65">    }</span>
+<span class="fc" id="L65">        super(document);</span>
+<span class="fc" id="L66">    }</span>
 
     /**
      * Run a report over all files and directories in the archive
@@ -72,10 +73,10 @@ public class ArchiveWalker extends Walker {
      *
      */
     public void run(final RatReport report) throws RatException {
-<span class="nc bnc" id="L75" title="All 2 branches missed.">        for (Document document : getDocuments()) {</span>
-<span class="nc" id="L76">            report.report(document);</span>
-<span class="nc" id="L77">        }</span>
-<span class="nc" id="L78">    }</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">        for (Document document : getDocuments()) {</span>
+<span class="nc" id="L77">            report.report(document);</span>
+<span class="nc" id="L78">        }</span>
+<span class="nc" id="L79">    }</span>
 
     /**
      * Creates an input stream from the directory being walked.
@@ -84,9 +85,9 @@ public class ArchiveWalker extends Walker {
      */
     private InputStream createInputStream() throws RatException {
         try {
-<span class="fc" id="L87">            return new BufferedInputStream(getDocument().inputStream());</span>
-<span class="fc" id="L88">        } catch (IOException e) {</span>
-<span class="fc" id="L89">            throw RatException.makeRatException(e);</span>
+<span class="fc" id="L88">            return new BufferedInputStream(getDocument().inputStream());</span>
+<span class="fc" id="L89">        } catch (IOException e) {</span>
+<span class="fc" id="L90">            throw RatException.makeRatException(e);</span>
         }
     }
 
@@ -98,25 +99,34 @@ public class ArchiveWalker extends Walker {
      */
     private InputStream decompress(final InputStream stream) throws IOException {
         try {
-<span class="fc" id="L101">            ArchiveStreamFactory.detect(stream);</span>
+<span class="fc" id="L102">            ArchiveStreamFactory.detect(stream);</span>
             // already an archive, whose first bytes may look like a compression signature
-<span class="fc" id="L103">            return stream;</span>
-<span class="fc" id="L104">        } catch (ArchiveException e) {</span>
-<span class="fc" id="L105">            DefaultLog.getInstance().debug(format(&quot;%s may be compressed: %s&quot;, getDocument().getName(), e.getMessage()));</span>
+<span class="fc" id="L104">            return stream;</span>
+<span class="fc" id="L105">        } catch (ArchiveException e) {</span>
+<span class="fc" id="L106">            DefaultLog.getInstance().debug(format(&quot;%s may be compressed: %s&quot;, getDocument().getName(), e.getMessage()));</span>
         }
         try {
-<span class="pc bpc" id="L108" title="1 of 3 branches missed.">            return switch (CompressorStreamFactory.detect(stream)) {</span>
+<span class="pc bpc" id="L109" title="1 of 3 branches missed.">            return switch (CompressorStreamFactory.detect(stream)) {</span>
                 // the JDK reader accepts the zero padding that some tools append to a gzip file
-<span class="fc" id="L110">                case CompressorStreamFactory.GZIP -&gt; new BufferedInputStream(new GZIPInputStream(stream));</span>
+<span class="fc" id="L111">                case CompressorStreamFactory.GZIP -&gt; new BufferedInputStream(new GZIPInputStream(stream));</span>
                 // unlike gzip, padding or other bytes after the last bzip2 stream are an error, which drops the whole archive
-<span class="fc" id="L112">                case CompressorStreamFactory.BZIP2 -&gt; new BufferedInputStream(new BZip2CompressorInputStream(stream, true));</span>
-<span class="nc" id="L113">                default -&gt; stream;</span>
+<span class="fc" id="L113">                case CompressorStreamFactory.BZIP2 -&gt; new BufferedInputStream(new BZip2CompressorInputStream(stream, true));</span>
+<span class="nc" id="L114">                default -&gt; stream;</span>
             };
-<span class="nc" id="L115">        } catch (CompressorException e) {</span>
+<span class="nc" id="L116">        } catch (CompressorException e) {</span>
             // not compressed: leave it to the archive factory to report the file
-<span class="nc" id="L117">            DefaultLog.getInstance().debug(format(&quot;Unable to decompress %s: %s&quot;, getDocument().getName(), e.getMessage()));</span>
-<span class="nc" id="L118">            return stream;</span>
+<span class="nc" id="L118">            DefaultLog.getInstance().debug(format(&quot;Unable to decompress %s: %s&quot;, getDocument().getName(), e.getMessage()));</span>
+<span class="nc" id="L119">            return stream;</span>
         }
+    }
+
+    /**
+     * Checks for a link in a tar archive. Its content is that of its target, which is another entry or not in the archive.
+     * @param entry the entry to check.
+     * @return {@code true} if the entry is a symbolic or a hard link.
+     */
+    private static boolean isLink(final ArchiveEntry entry) {
+<span class="fc bfc" id="L129" title="All 6 branches covered.">        return entry instanceof TarArchiveEntry tarEntry &amp;&amp; (tarEntry.isSymbolicLink() || tarEntry.isLink());</span>
     }
 
     /**
@@ -126,59 +136,59 @@ public class ArchiveWalker extends Walker {
      * @throws RatException if the file cannot be opened.
      */
     public Collection&lt;Document&gt; getDocuments() throws RatException {
-<span class="fc" id="L129">        List&lt;Document&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L130">        try (InputStream raw = createInputStream();</span>
-<span class="fc" id="L131">             InputStream stream = decompress(raw);</span>
-<span class="fc" id="L132">             ArchiveInputStream&lt;? extends ArchiveEntry&gt; input = new ArchiveStreamFactory().createArchiveInputStream(stream)) {</span>
+<span class="fc" id="L139">        List&lt;Document&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L140">        try (InputStream raw = createInputStream();</span>
+<span class="fc" id="L141">             InputStream stream = decompress(raw);</span>
+<span class="fc" id="L142">             ArchiveInputStream&lt;? extends ArchiveEntry&gt; input = new ArchiveStreamFactory().createArchiveInputStream(stream)) {</span>
             ArchiveEntry entry;
-<span class="fc bfc" id="L134" title="All 2 branches covered.">            while ((entry = input.getNextEntry()) != null) {</span>
-<span class="pc bpc" id="L135" title="1 of 4 branches missed.">                if (!entry.isDirectory() &amp;&amp; input.canReadEntryData(entry)) {</span>
-<span class="fc" id="L136">                    final DocumentName innerName = DocumentName.builder().setName(entry.getName())</span>
-<span class="fc" id="L137">                            .setBaseName(&quot;.&quot;).build();</span>
-<span class="fc" id="L138">                    final DocumentNameMatcher documentNameMatcher = getDocument().getNameMatcher();</span>
-<span class="fc bfc" id="L139" title="All 2 branches covered.">                    if (documentNameMatcher.matches(innerName)) {</span>
-<span class="fc bfc" id="L140" title="All 4 branches covered.">                        if (entry instanceof ZipArchiveEntry zipEntry &amp;&amp; zipEntry.getMethod() == ZipMethod.XZ.getCode()) {</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">            while ((entry = input.getNextEntry()) != null) {</span>
+<span class="pc bpc" id="L145" title="1 of 6 branches missed.">                if (!entry.isDirectory() &amp;&amp; !isLink(entry) &amp;&amp; input.canReadEntryData(entry)) {</span>
+<span class="fc" id="L146">                    final DocumentName innerName = DocumentName.builder().setName(entry.getName())</span>
+<span class="fc" id="L147">                            .setBaseName(&quot;.&quot;).build();</span>
+<span class="fc" id="L148">                    final DocumentNameMatcher documentNameMatcher = getDocument().getNameMatcher();</span>
+<span class="fc bfc" id="L149" title="All 2 branches covered.">                    if (documentNameMatcher.matches(innerName)) {</span>
+<span class="fc bfc" id="L150" title="All 4 branches covered.">                        if (entry instanceof ZipArchiveEntry zipEntry &amp;&amp; zipEntry.getMethod() == ZipMethod.XZ.getCode()) {</span>
                             // the archive reader claims to support xz, but then fails with a NullPointerException
-<span class="fc" id="L142">                            throw new IOException(&quot;zip entries compressed with xz are not supported&quot;);</span>
+<span class="fc" id="L152">                            throw new IOException(&quot;zip entries compressed with xz are not supported&quot;);</span>
                         }
-<span class="fc" id="L144">                        ArchiveEntryName entryName = new ArchiveEntryName(getDocument().getName(), entry.getName());</span>
-<span class="fc" id="L145">                        ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
-<span class="fc" id="L146">                        IOUtils.copy(input, baos);</span>
-<span class="fc" id="L147">                        result.add(new Document(entryName, documentNameMatcher) {</span>
+<span class="fc" id="L154">                        ArchiveEntryName entryName = new ArchiveEntryName(getDocument().getName(), entry.getName());</span>
+<span class="fc" id="L155">                        ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
+<span class="fc" id="L156">                        IOUtils.copy(input, baos);</span>
+<span class="fc" id="L157">                        result.add(new Document(entryName, documentNameMatcher) {</span>
                             @Override
                             public InputStream inputStream() {
-<span class="fc" id="L150">                                return new ByteArrayInputStream(baos.toByteArray());</span>
+<span class="fc" id="L160">                                return new ByteArrayInputStream(baos.toByteArray());</span>
                             }
 
                             @Override
                             public boolean isDirectory() {
-<span class="nc" id="L155">                                return false;</span>
+<span class="nc" id="L165">                                return false;</span>
                             }
 
                             @Override
                             public SortedSet&lt;Document&gt; listChildren() {
-<span class="nc" id="L160">                                return Collections.emptySortedSet();</span>
+<span class="nc" id="L170">                                return Collections.emptySortedSet();</span>
                             }
                         });
                     }
-<span class="fc" id="L164">                }</span>
+<span class="fc" id="L174">                }</span>
             }
             // the archive reader may stop early; the checksum of a compressed file is at its end
-<span class="fc" id="L167">            IOUtils.consume(stream);</span>
-<span class="fc" id="L168">        } catch (IOException e) {</span>
+<span class="fc" id="L177">            IOUtils.consume(stream);</span>
+<span class="fc" id="L178">        } catch (IOException e) {</span>
             // a damaged archive is reported, without stopping the walk of the files around it;
             // log the exception with its type, as an EOFException may have no message
-<span class="fc" id="L171">            DefaultLog.getInstance().warn(format(&quot;Unable to process %s: %s&quot;, getDocument().getName(), e));</span>
-<span class="fc" id="L172">            getDocument().getMetaData().setDocumentType(Document.Type.UNKNOWN);</span>
-<span class="fc" id="L173">            result.clear();</span>
-<span class="fc" id="L174">        } catch (NoClassDefFoundError e) {</span>
+<span class="fc" id="L181">            DefaultLog.getInstance().warn(format(&quot;Unable to process %s: %s&quot;, getDocument().getName(), e));</span>
+<span class="fc" id="L182">            getDocument().getMetaData().setDocumentType(Document.Type.UNKNOWN);</span>
+<span class="fc" id="L183">            result.clear();</span>
+<span class="fc" id="L184">        } catch (NoClassDefFoundError e) {</span>
             // the libraries for some compression methods of zip entries, such as zstd, are optional
-<span class="fc" id="L176">            DefaultLog.getInstance().warn(format(&quot;Unable to process %s: no library to decompress an entry: %s&quot;,</span>
-<span class="fc" id="L177">                    getDocument().getName(), e));</span>
-<span class="fc" id="L178">            getDocument().getMetaData().setDocumentType(Document.Type.UNKNOWN);</span>
-<span class="fc" id="L179">            result.clear();</span>
-<span class="fc" id="L180">        }</span>
-<span class="fc" id="L181">        return result;</span>
+<span class="fc" id="L186">            DefaultLog.getInstance().warn(format(&quot;Unable to process %s: no library to decompress an entry: %s&quot;,</span>
+<span class="fc" id="L187">                    getDocument().getName(), e));</span>
+<span class="fc" id="L188">            getDocument().getMetaData().setDocumentType(Document.Type.UNKNOWN);</span>
+<span class="fc" id="L189">            result.clear();</span>
+<span class="fc" id="L190">        }</span>
+<span class="fc" id="L191">        return result;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

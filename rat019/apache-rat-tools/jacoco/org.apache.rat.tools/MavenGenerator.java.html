@@ -34,9 +34,9 @@ import org.apache.commons.io.LineIterator;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringEscapeUtils;
 import org.apache.commons.text.WordUtils;
-import org.apache.rat.OptionCollection;
 import org.apache.rat.documentation.options.MavenOption;
 import org.apache.rat.documentation.options.MavenOptionCollection;
+import org.apache.rat.ui.ArgumentType;
 import org.apache.rat.utils.CasedString;
 import org.apache.rat.utils.CasedString.StringCase;
 
@@ -173,7 +173,7 @@ public final class MavenGenerator {
 <span class="fc" id="L173">            return desc;</span>
         }
 
-<span class="fc" id="L176">        Optional&lt;OptionCollection.ArgumentType&gt; type = OptionCollection.ArgumentType.forDisplayName(option.getArgName());</span>
+<span class="fc" id="L176">        Optional&lt;ArgumentType&gt; type = ArgumentType.forDisplayName(option.getArgName());</span>
 <span class="fc bfc" id="L177" title="All 2 branches covered.">        if (type.isPresent()) {</span>
 <span class="fc" id="L178">            return format(&quot;%s Argument%s should be %s%s. (See Argument Types for clarification)&quot;,</span>
                     desc,

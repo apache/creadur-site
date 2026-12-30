@@ -67,20 +67,26 @@ public class FileDocument extends Document {
 <span class="fc" id="L67">        return file.isDirectory();</span>
     }
 
+    /**
+     * {@inheritDoc}
+     * @throws UncheckedIOException if the directory cannot be listed, for example because it is not readable.
+     */
     @Override
     public SortedSet&lt;Document&gt; listChildren() {
-<span class="pc bpc" id="L72" title="1 of 2 branches missed.">        if (isDirectory()) {</span>
-<span class="fc" id="L73">            SortedSet&lt;Document&gt; result = new TreeSet&lt;&gt;();</span>
-<span class="fc" id="L74">            File[] files = file.listFiles();</span>
-<span class="pc bpc" id="L75" title="1 of 2 branches missed.">            if (files != null) {</span>
-<span class="fc" id="L76">                FileFilter fileFilter = ExclusionUtils.asFileFilter(name, nameMatcher);</span>
-<span class="fc bfc" id="L77" title="All 2 branches covered.">                for (File child : files) {</span>
-<span class="fc" id="L78">                    result.add(createChild(fileFilter, child));</span>
-                }
+<span class="pc bpc" id="L76" title="1 of 2 branches missed.">        if (isDirectory()) {</span>
+<span class="fc" id="L77">            SortedSet&lt;Document&gt; result = new TreeSet&lt;&gt;();</span>
+<span class="fc" id="L78">            File[] files = file.listFiles();</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">            if (files == null) {</span>
+<span class="fc" id="L80">                throw new UncheckedIOException(String.format(&quot;Cannot list directory %s&quot;, file),</span>
+                        new IOException(&quot;The directory is not readable or an I/O error occurred&quot;));
             }
-<span class="fc" id="L81">            return result;</span>
+<span class="fc" id="L83">            FileFilter fileFilter = ExclusionUtils.asFileFilter(name, nameMatcher);</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">            for (File child : files) {</span>
+<span class="fc" id="L85">                result.add(createChild(fileFilter, child));</span>
+            }
+<span class="fc" id="L87">            return result;</span>
         }
-<span class="nc" id="L83">        return Collections.emptySortedSet();</span>
+<span class="nc" id="L89">        return Collections.emptySortedSet();</span>
     }
 
     /**
@@ -91,20 +97,20 @@ public class FileDocument extends Document {
      * @return the document for the child.
      */
     private Document createChild(final FileFilter fileFilter, final File child) {
-<span class="fc bfc" id="L94" title="All 2 branches covered.">        if (!fileFilter.accept(child)) {</span>
-<span class="fc" id="L95">            return new IgnoredDocument(name, child, nameMatcher);</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">        if (!fileFilter.accept(child)) {</span>
+<span class="fc" id="L101">            return new IgnoredDocument(name, child, nameMatcher);</span>
         }
-<span class="fc bfc" id="L97" title="All 2 branches covered.">        if (Files.isSymbolicLink(child.toPath())) {</span>
-<span class="fc bfc" id="L98" title="All 2 branches covered.">            if (!child.exists()) {</span>
-<span class="fc" id="L99">                DefaultLog.getInstance().warn(String.format(&quot;Ignoring broken symbolic link: %s&quot;, child));</span>
-<span class="fc" id="L100">                return new IgnoredDocument(name, child, nameMatcher);</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">        if (Files.isSymbolicLink(child.toPath())) {</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">            if (!child.exists()) {</span>
+<span class="fc" id="L105">                DefaultLog.getInstance().warn(String.format(&quot;Ignoring broken symbolic link: %s&quot;, child));</span>
+<span class="fc" id="L106">                return new IgnoredDocument(name, child, nameMatcher);</span>
             }
-<span class="pc bpc" id="L102" title="2 of 4 branches missed.">            if (child.isDirectory() &amp;&amp; leadsToAncestor(child)) {</span>
-<span class="fc" id="L103">                DefaultLog.getInstance().warn(String.format(&quot;Ignoring symbolic link cycle: %s&quot;, child));</span>
-<span class="fc" id="L104">                return new IgnoredDocument(name, child, nameMatcher);</span>
+<span class="pc bpc" id="L108" title="2 of 4 branches missed.">            if (child.isDirectory() &amp;&amp; leadsToAncestor(child)) {</span>
+<span class="fc" id="L109">                DefaultLog.getInstance().warn(String.format(&quot;Ignoring symbolic link cycle: %s&quot;, child));</span>
+<span class="fc" id="L110">                return new IgnoredDocument(name, child, nameMatcher);</span>
             }
         }
-<span class="fc" id="L107">        return new FileDocument(name, child, nameMatcher);</span>
+<span class="fc" id="L113">        return new FileDocument(name, child, nameMatcher);</span>
     }
 
     /**
@@ -115,21 +121,21 @@ public class FileDocument extends Document {
      */
     private static boolean leadsToAncestor(final File link) {
         try {
-<span class="fc" id="L118">            Path target = link.toPath().toRealPath();</span>
-<span class="pc bpc" id="L119" title="1 of 2 branches missed.">            for (File parent = link.getAbsoluteFile().getParentFile(); parent != null; parent = parent.getParentFile()) {</span>
-<span class="fc bfc" id="L120" title="All 2 branches covered.">                if (target.equals(parent.toPath().toRealPath())) {</span>
-<span class="fc" id="L121">                    return true;</span>
+<span class="fc" id="L124">            Path target = link.toPath().toRealPath();</span>
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">            for (File parent = link.getAbsoluteFile().getParentFile(); parent != null; parent = parent.getParentFile()) {</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">                if (target.equals(parent.toPath().toRealPath())) {</span>
+<span class="fc" id="L127">                    return true;</span>
                 }
             }
-<span class="nc" id="L124">            return false;</span>
-<span class="nc" id="L125">        } catch (IOException e) {</span>
-<span class="nc" id="L126">            throw new UncheckedIOException(String.format(&quot;Cannot resolve symbolic link %s&quot;, link), e);</span>
+<span class="nc" id="L130">            return false;</span>
+<span class="nc" id="L131">        } catch (IOException e) {</span>
+<span class="nc" id="L132">            throw new UncheckedIOException(String.format(&quot;Cannot resolve symbolic link %s&quot;, link), e);</span>
         }
     }
 
     @Override
     public InputStream inputStream() throws IOException {
-<span class="fc" id="L132">        return Files.newInputStream(file.toPath());</span>
+<span class="fc" id="L138">        return Files.newInputStream(file.toPath());</span>
     }
 
     /**
@@ -137,7 +143,7 @@ public class FileDocument extends Document {
      * @return the file underlying this document.
      */
     public File getFile() {
-<span class="fc" id="L140">        return file;</span>
+<span class="fc" id="L146">        return file;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -364,16 +364,16 @@ public abstract class AbstractRatMojo extends BaseRatMojo {
 <span class="pc bpc" id="L364" title="1 of 2 branches missed.">                if (log.isDebugEnabled()) {</span>
 <span class="nc" id="L365">                    return Level.DEBUG;</span>
                 }
-<span class="pc bpc" id="L367" title="1 of 2 branches missed.">                if (log.isInfoEnabled()) {</span>
+<span class="fc bfc" id="L367" title="All 2 branches covered.">                if (log.isInfoEnabled()) {</span>
 <span class="fc" id="L368">                    return Level.INFO;</span>
                 }
-<span class="nc bnc" id="L370" title="All 2 branches missed.">                if (log.isWarnEnabled()) {</span>
+<span class="pc bpc" id="L370" title="1 of 2 branches missed.">                if (log.isWarnEnabled()) {</span>
 <span class="nc" id="L371">                    return Level.WARN;</span>
                 }
-<span class="nc bnc" id="L373" title="All 2 branches missed.">                if (log.isErrorEnabled()) {</span>
+<span class="pc bpc" id="L373" title="1 of 2 branches missed.">                if (log.isErrorEnabled()) {</span>
 <span class="nc" id="L374">                    return Level.ERROR;</span>
                 }
-<span class="nc" id="L376">                return Level.OFF;</span>
+<span class="fc" id="L376">                return Level.OFF;</span>
             }
 
             @Override
@@ -467,7 +467,7 @@ public abstract class AbstractRatMojo extends BaseRatMojo {
     }
 
     private void setIncludeExclude() {
-<span class="pc bpc" id="L470" title="3 of 6 branches missed.">        if (excludeSubProjects &amp;&amp; project != null &amp;&amp; project.getModules() != null) {</span>
+<span class="pc bpc" id="L470" title="2 of 6 branches missed.">        if (excludeSubProjects &amp;&amp; project != null &amp;&amp; project.getModules() != null) {</span>
 <span class="fc" id="L471">            List&lt;String&gt; subModules = new ArrayList&lt;&gt;();</span>
 <span class="fc" id="L472">            project.getModules().forEach(s -&gt; subModules.add(format(&quot;%s/**&quot;, s)));</span>
 <span class="fc" id="L473">            setInputExcludes(subModules.toArray(new String[0]));</span>
@@ -511,7 +511,7 @@ public abstract class AbstractRatMojo extends BaseRatMojo {
 <span class="nc" id="L511">                    log.debug(&quot;End BaseRatMojo Configuration options&quot;);</span>
                 }
 
-<span class="pc bpc" id="L514" title="1 of 2 branches missed.">                boolean helpLicenses = !getValues(Arg.HELP_LICENSES).isEmpty();</span>
+<span class="fc bfc" id="L514" title="All 2 branches covered.">                boolean helpLicenses = !getValues(Arg.HELP_LICENSES).isEmpty();</span>
 <span class="fc" id="L515">                removeKey(Arg.HELP_LICENSES);</span>
 <span class="fc" id="L516">                setIncludeExclude();</span>
 
@@ -579,10 +579,10 @@ public abstract class AbstractRatMojo extends BaseRatMojo {
 <span class="fc" id="L579">                DocumentName dirName = DocumentName.builder(basedir).build();</span>
 <span class="fc" id="L580">                config.addSource(new DirectoryWalker(new FileDocument(dirName, basedir, config.getDocumentExcluder(dirName))));</span>
 
-<span class="pc bpc" id="L582" title="1 of 2 branches missed.">                if (helpLicenses) {</span>
-<span class="nc" id="L583">                    new org.apache.rat.help.Licenses(</span>
+<span class="fc bfc" id="L582" title="All 2 branches covered.">                if (helpLicenses) {</span>
+<span class="fc" id="L583">                    new org.apache.rat.help.Licenses(</span>
                             new MavenOptionCollection(),
-<span class="nc" id="L585">                            config, new PrintWriter(log.asWriter())).printHelp();</span>
+<span class="fc" id="L585">                            config, new PrintWriter(log.asWriter())).printHelp();</span>
                 }
 <span class="fc" id="L587">                reportConfiguration = config;</span>
 <span class="nc" id="L588">            } catch (IOException e) {</span>

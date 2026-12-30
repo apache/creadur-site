@@ -578,36 +578,31 @@ public final class XMLConfigurationReader implements LicenseReader, MatcherReade
 <span class="fc bfc" id="L578" title="All 2 branches covered.">        if (licenses.isEmpty()) {</span>
 <span class="fc" id="L579">            this.readLicenses();</span>
         }
-<span class="fc bfc" id="L581" title="All 2 branches covered.">        if (approvedFamilies.isEmpty()) {</span>
-<span class="fc" id="L582">            SortedSet&lt;String&gt; result = new TreeSet&lt;&gt;();</span>
-<span class="fc" id="L583">            licenses.stream().map(x -&gt; x.getLicenseFamily().getFamilyCategory()).forEach(result::add);</span>
-<span class="fc" id="L584">            return result;</span>
-        }
-<span class="fc" id="L586">        return Collections.unmodifiableSortedSet(approvedFamilies);</span>
+<span class="fc" id="L581">        return Collections.unmodifiableSortedSet(approvedFamilies);</span>
     }
 
     private void parseMatcherBuilder(final Node classNode) {
         try {
-<span class="fc" id="L591">            Map&lt;String, String&gt; attributes = attributes(classNode);</span>
-<span class="pc bpc" id="L592" title="1 of 2 branches missed.">            if (attributes.get(XMLConfig.ATT_CLASS_NAME) == null) {</span>
-<span class="nc" id="L593">                throw new ConfigurationException(&quot;matcher must have a &quot; + XMLConfig.ATT_CLASS_NAME + &quot; attribute&quot;);</span>
+<span class="fc" id="L586">            Map&lt;String, String&gt; attributes = attributes(classNode);</span>
+<span class="pc bpc" id="L587" title="1 of 2 branches missed.">            if (attributes.get(XMLConfig.ATT_CLASS_NAME) == null) {</span>
+<span class="nc" id="L588">                throw new ConfigurationException(&quot;matcher must have a &quot; + XMLConfig.ATT_CLASS_NAME + &quot; attribute&quot;);</span>
             }
-<span class="fc" id="L595">            MatcherBuilderTracker.addBuilder(attributes.get(XMLConfig.ATT_CLASS_NAME), attributes.get(XMLConfig.ATT_NAME));</span>
-<span class="nc" id="L596">        } catch (RuntimeException exception) {</span>
-<span class="nc" id="L597">            DefaultLog.getInstance().error(String.format(&quot;Matcher error in: '%s'&quot;, nodeText(classNode)));</span>
-<span class="nc" id="L598">            throw exception;</span>
-<span class="fc" id="L599">        }</span>
-<span class="fc" id="L600">    }</span>
+<span class="fc" id="L590">            MatcherBuilderTracker.addBuilder(attributes.get(XMLConfig.ATT_CLASS_NAME), attributes.get(XMLConfig.ATT_NAME));</span>
+<span class="nc" id="L591">        } catch (RuntimeException exception) {</span>
+<span class="nc" id="L592">            DefaultLog.getInstance().error(String.format(&quot;Matcher error in: '%s'&quot;, nodeText(classNode)));</span>
+<span class="nc" id="L593">            throw exception;</span>
+<span class="fc" id="L594">        }</span>
+<span class="fc" id="L595">    }</span>
 
     @Override
     public void readMatcherBuilders() {
-<span class="fc" id="L604">        nodeListConsumer(document.getElementsByTagName(XMLConfig.MATCHER), this::parseMatcherBuilder);</span>
-<span class="fc" id="L605">    }</span>
+<span class="fc" id="L599">        nodeListConsumer(document.getElementsByTagName(XMLConfig.MATCHER), this::parseMatcherBuilder);</span>
+<span class="fc" id="L600">    }</span>
 
     @Override
     public void addMatchers(final URI uri) {
-<span class="fc" id="L609">        read(uri);</span>
-<span class="fc" id="L610">    }</span>
+<span class="fc" id="L604">        read(uri);</span>
+<span class="fc" id="L605">    }</span>
 
     /**
      * An abstract builder that delegates to another abstract builder.
@@ -621,22 +616,22 @@ public final class XMLConfigurationReader implements LicenseReader, MatcherReade
          */
         private final Map&lt;String, IHeaderMatcher&gt; matchers;
 
-<span class="fc" id="L624">        IDRecordingBuilder(final Map&lt;String, IHeaderMatcher&gt; matchers, final AbstractBuilder delegate) {</span>
-<span class="fc" id="L625">            this.delegate = delegate;</span>
-<span class="fc" id="L626">            this.matchers = matchers;</span>
-<span class="fc" id="L627">            setId(delegate.getId());</span>
-<span class="fc" id="L628">        }</span>
+<span class="fc" id="L619">        IDRecordingBuilder(final Map&lt;String, IHeaderMatcher&gt; matchers, final AbstractBuilder delegate) {</span>
+<span class="fc" id="L620">            this.delegate = delegate;</span>
+<span class="fc" id="L621">            this.matchers = matchers;</span>
+<span class="fc" id="L622">            setId(delegate.getId());</span>
+<span class="fc" id="L623">        }</span>
 
         @Override
         public IHeaderMatcher build() {
-<span class="fc" id="L632">            IHeaderMatcher result = delegate.build();</span>
-<span class="fc" id="L633">            matchers.put(result.getId(), result);</span>
-<span class="fc" id="L634">            return result;</span>
+<span class="fc" id="L627">            IHeaderMatcher result = delegate.build();</span>
+<span class="fc" id="L628">            matchers.put(result.getId(), result);</span>
+<span class="fc" id="L629">            return result;</span>
         }
 
         @Override
         public Description getDescription() {
-<span class="nc" id="L639">            return delegate.getDescription();</span>
+<span class="nc" id="L634">            return delegate.getDescription();</span>
         }
     }
 }

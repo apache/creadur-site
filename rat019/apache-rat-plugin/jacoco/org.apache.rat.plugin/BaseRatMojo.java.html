@@ -78,8 +78,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
      * @return The CamelCased name for Maven use.
      */
     public static String createName(String longOpt) {
-<span class="nc" id="L81">        String name = xlateName.get(longOpt);</span>
-<span class="nc bnc" id="L82" title="All 2 branches missed.">        return name != null ? name : new CasedString(CasedString.StringCase.KEBAB, longOpt).toCase(CasedString.StringCase.PASCAL);</span>
+<span class="fc" id="L81">        String name = xlateName.get(longOpt);</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">        return name != null ? name : new CasedString(CasedString.StringCase.KEBAB, longOpt).toCase(CasedString.StringCase.PASCAL);</span>
     }
 
     /**
@@ -96,7 +96,7 @@ public abstract class BaseRatMojo extends AbstractMojo {
      * @return the list of kebab style names that are unsupported by the Maven UI.
      */
     public static List&lt;String&gt; unsupportedArgs() {
-<span class="nc" id="L99">        return Collections.unmodifiableList(unsupportedArgs);</span>
+<span class="fc" id="L99">        return Collections.unmodifiableList(unsupportedArgs);</span>
     }
     
     ///////////////////////// Start common Arg manipulation code
@@ -150,8 +150,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
             // non-deprecated options may have default so ignore it if another option has already been set.
 <span class="fc bfc" id="L151" title="All 2 branches covered.">            for (Option o : arg.group().getOptions()) {</span>
 <span class="fc bfc" id="L152" title="All 2 branches covered.">                if (!o.equals(main)) {</span>
-<span class="pc bpc" id="L153" title="1 of 2 branches missed.">                    if (args.containsKey(argsKey(o))) {</span>
-<span class="nc" id="L154">                        return false;</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">                    if (args.containsKey(argsKey(o))) {</span>
+<span class="fc" id="L154">                        return false;</span>
                     }
                 }
 <span class="fc" id="L157">            }</span>
@@ -168,7 +168,7 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     protected void setArg(String key, String value) {
 <span class="pc bpc" id="L170" title="1 of 4 branches missed.">        if (value == null || StringUtils.isNotBlank(value)) {</span>
-<span class="pc bpc" id="L171" title="1 of 2 branches missed.">            if (validateSet(key)) {</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">            if (validateSet(key)) {</span>
 <span class="fc" id="L172">                List&lt;String&gt; values = new ArrayList&lt;&gt;();</span>
 <span class="pc bpc" id="L173" title="1 of 2 branches missed.">                if (DefaultLog.getInstance().isEnabled(Log.Level.DEBUG)) {</span>
 <span class="nc" id="L174">                    DefaultLog.getInstance().debug(String.format(&quot;Setting %s to '%s'&quot;, key, value));</span>
@@ -253,8 +253,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter(property = &quot;rat.InputIncludeFile&quot;)
     public void setInputIncludeFile(String inputIncludeFile) {
-<span class="nc" id="L256">        setArg(&quot;input-include-file&quot;, inputIncludeFile);</span>
-<span class="nc" id="L257">    }</span>
+<span class="fc" id="L256">        setArg(&quot;input-include-file&quot;, inputIncludeFile);</span>
+<span class="fc" id="L257">    }</span>
     /**
      * Forces any changes in files to be written directly to the source files so that new files are not created.
      * @param force The state
@@ -263,12 +263,12 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter(property = &quot;rat.Force&quot;)
     public void setForce(boolean force) {
-<span class="nc bnc" id="L266" title="All 2 branches missed.">        if (force) {</span>
-<span class="nc" id="L267">            setArg(&quot;force&quot;, null);</span>
+<span class="pc bpc" id="L266" title="1 of 2 branches missed.">        if (force) {</span>
+<span class="fc" id="L267">            setArg(&quot;force&quot;, null);</span>
         } else {
 <span class="nc" id="L269">            removeArg(&quot;force&quot;);</span>
         }
-<span class="nc" id="L271">    }</span>
+<span class="fc" id="L271">    }</span>
     /**
      * List the defined license families. Argument should be a LicenseFilter. (See Argument Types for clarification)
      * @param listFamilies The defined license families.
@@ -277,8 +277,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter(property = &quot;rat.ListFamilies&quot;)
     public void setListFamilies(String listFamilies) {
-<span class="nc" id="L280">        setArg(&quot;list-families&quot;, listFamilies);</span>
-<span class="nc" id="L281">    }</span>
+<span class="fc" id="L280">        setArg(&quot;list-families&quot;, listFamilies);</span>
+<span class="fc" id="L281">    }</span>
     /**
      * A file containing file names to process. File names must use linux directory separator ('/') or none at all. File names that do not start with '/' are relative to the directory where the argument is located. Arguments should be File. (See Argument Types for clarification)
      * @param inputSource File containing file names to process.
@@ -293,8 +293,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter
     public void setInputSource(String inputSource) {
-<span class="nc" id="L296">        addArg(&quot;input-source&quot;, inputSource);</span>
-<span class="nc" id="L297">    }</span>
+<span class="fc" id="L296">        addArg(&quot;input-source&quot;, inputSource);</span>
+<span class="fc" id="L297">    }</span>
     /**
      * List the defined licenses. Argument should be a LicenseFilter. (See Argument Types for clarification)
      * @param listLicenses The defined licenses.
@@ -303,8 +303,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter(property = &quot;rat.ListLicenses&quot;)
     public void setListLicenses(String listLicenses) {
-<span class="nc" id="L306">        setArg(&quot;list-licenses&quot;, listLicenses);</span>
-<span class="nc" id="L307">    }</span>
+<span class="fc" id="L306">        setArg(&quot;list-licenses&quot;, listLicenses);</span>
+<span class="fc" id="L307">    }</span>
     /**
      * The minimum number for the specified counter. Arguments should be CounterPattern. (See Argument Types for clarification)
      * @param counterMin Minimum number for the specified counter.
@@ -319,16 +319,16 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter
     public void setCounterMin(String counterMin) {
-<span class="nc" id="L322">        addArg(&quot;counter-min&quot;, counterMin);</span>
-<span class="nc" id="L323">    }</span>
+<span class="fc" id="L322">        addArg(&quot;counter-min&quot;, counterMin);</span>
+<span class="fc" id="L323">    }</span>
     /**
      * Reads &amp;lt;Expression&amp;gt; entries from a file. Entries will be excluded from processing. Argument should be a File. (See Argument Types for clarification)
      * @param inputExcludeFile &amp;lt;Expression&amp;gt; entries from a file.
      */
     @Parameter(property = &quot;rat.InputExcludeFile&quot;)
     public void setInputExcludeFile(String inputExcludeFile) {
-<span class="nc" id="L330">        setArg(&quot;input-exclude-file&quot;, inputExcludeFile);</span>
-<span class="nc" id="L331">    }</span>
+<span class="fc" id="L330">        setArg(&quot;input-exclude-file&quot;, inputExcludeFile);</span>
+<span class="fc" id="L331">    }</span>
     /**
      * Includes files matching &amp;lt;Expression&amp;gt;. Will override excluded files. Arguments should be Expression. (See Argument Types for clarification)
      * @param inputInclude Files matching &amp;lt;Expression&amp;gt;.
@@ -343,8 +343,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter
     public void setInputInclude(String inputInclude) {
-<span class="nc" id="L346">        addArg(&quot;input-include&quot;, inputInclude);</span>
-<span class="nc" id="L347">    }</span>
+<span class="fc" id="L346">        addArg(&quot;input-include&quot;, inputInclude);</span>
+<span class="fc" id="L347">    }</span>
     /**
      * File names for system configuration. Arguments should be File. (See Argument Types for clarification)
      * @param config Names for system configuration.
@@ -359,8 +359,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter
     public void setConfig(String config) {
-<span class="nc" id="L362">        addArg(&quot;config&quot;, config);</span>
-<span class="nc" id="L363">    }</span>
+<span class="fc" id="L362">        addArg(&quot;config&quot;, config);</span>
+<span class="fc" id="L363">    }</span>
     /**
      * File names for system configuration. Arguments should be File. (See Argument Types for clarification)
      * @param licenses Names for system configuration.
@@ -379,8 +379,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter
     public void setLicenses(String licenses) {
-<span class="nc" id="L382">        addArg(&quot;licenses&quot;, licenses);</span>
-<span class="nc" id="L383">    }</span>
+<span class="fc" id="L382">        addArg(&quot;licenses&quot;, licenses);</span>
+<span class="fc" id="L383">    }</span>
     /**
      * List the defined licenses. Argument should be a LicenseFilter. (See Argument Types for clarification)
      * @param outputLicenses The defined licenses.
@@ -395,12 +395,12 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter(property = &quot;rat.EditLicense&quot;)
     public void setEditLicense(boolean editLicense) {
-<span class="nc bnc" id="L398" title="All 2 branches missed.">        if (editLicense) {</span>
-<span class="nc" id="L399">            setArg(&quot;edit-license&quot;, null);</span>
+<span class="pc bpc" id="L398" title="1 of 2 branches missed.">        if (editLicense) {</span>
+<span class="fc" id="L399">            setArg(&quot;edit-license&quot;, null);</span>
         } else {
 <span class="nc" id="L401">            removeArg(&quot;edit-license&quot;);</span>
         }
-<span class="nc" id="L403">    }</span>
+<span class="fc" id="L403">    }</span>
     /**
      * Excludes files defined in standard collections based on commonly occurring groups. Excludes any path matcher actions but DOES NOT exclude any file processor actions. Arguments should be StandardCollection. (See Argument Types for clarification)
      * @param inputExcludeStd Files defined in standard collections based on commonly occurring groups.
@@ -423,8 +423,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter(property = &quot;rat.InputExcludeSize&quot;)
     public void setInputExcludeSize(String inputExcludeSize) {
-<span class="nc" id="L426">        setArg(&quot;input-exclude-size&quot;, inputExcludeSize);</span>
-<span class="nc" id="L427">    }</span>
+<span class="fc" id="L426">        setArg(&quot;input-exclude-size&quot;, inputExcludeSize);</span>
+<span class="fc" id="L427">    }</span>
     /**
      * The copyright message to use in the license headers. Argument should be a Arg. (See Argument Types for clarification)
      * @param copyright Copyright message to use in the license headers.
@@ -433,8 +433,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter(property = &quot;rat.Copyright&quot;)
     public void setCopyright(String copyright) {
-<span class="nc" id="L436">        setArg(&quot;copyright&quot;, copyright);</span>
-<span class="nc" id="L437">    }</span>
+<span class="fc" id="L436">        setArg(&quot;copyright&quot;, copyright);</span>
+<span class="fc" id="L437">    }</span>
     /**
      * Specifies the level of detail in ARCHIVE file reporting. Argument should be a ProcessingType. (See Argument Types for clarification)
      * @param outputArchive The level of detail in ARCHIVE file reporting.
@@ -449,24 +449,24 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter(property = &quot;rat.EditOverwrite&quot;)
     public void setEditOverwrite(boolean editOverwrite) {
-<span class="nc bnc" id="L452" title="All 2 branches missed.">        if (editOverwrite) {</span>
-<span class="nc" id="L453">            setArg(&quot;edit-overwrite&quot;, null);</span>
+<span class="pc bpc" id="L452" title="1 of 2 branches missed.">        if (editOverwrite) {</span>
+<span class="fc" id="L453">            setArg(&quot;edit-overwrite&quot;, null);</span>
         } else {
 <span class="nc" id="L455">            removeArg(&quot;edit-overwrite&quot;);</span>
         }
-<span class="nc" id="L457">    }</span>
+<span class="fc" id="L457">    }</span>
     /**
      * Ignore default configuration.
      * @param configurationNoDefaults The state
      */
     @Parameter(property = &quot;rat.ConfigurationNoDefaults&quot;)
     public void setConfigurationNoDefaults(boolean configurationNoDefaults) {
-<span class="nc bnc" id="L464" title="All 2 branches missed.">        if (configurationNoDefaults) {</span>
-<span class="nc" id="L465">            setArg(&quot;configuration-no-defaults&quot;, null);</span>
+<span class="pc bpc" id="L464" title="1 of 2 branches missed.">        if (configurationNoDefaults) {</span>
+<span class="fc" id="L465">            setArg(&quot;configuration-no-defaults&quot;, null);</span>
         } else {
 <span class="nc" id="L467">            removeArg(&quot;configuration-no-defaults&quot;);</span>
         }
-<span class="nc" id="L469">    }</span>
+<span class="fc" id="L469">    }</span>
     /**
      * Excludes files matching &amp;lt;Expression&amp;gt;. Arguments should be Expression. (See Argument Types for clarification)
      * @param exclude Files matching &amp;lt;Expression&amp;gt;.
@@ -485,8 +485,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter
     public void setExclude(String exclude) {
-<span class="nc" id="L488">        addArg(&quot;exclude&quot;, exclude);</span>
-<span class="nc" id="L489">    }</span>
+<span class="fc" id="L488">        addArg(&quot;exclude&quot;, exclude);</span>
+<span class="fc" id="L489">    }</span>
     /**
      * Define the output file where to write a report to. Argument should be a File. (See Argument Types for clarification)
      * @param out The output file where to write a report to.
@@ -495,16 +495,16 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter(property = &quot;rat.Out&quot;)
     public void setOut(String out) {
-<span class="nc" id="L498">        setArg(&quot;out&quot;, out);</span>
-<span class="nc" id="L499">    }</span>
+<span class="fc" id="L498">        setArg(&quot;out&quot;, out);</span>
+<span class="fc" id="L499">    }</span>
     /**
      * A comma separated list of denied License family IDs. These license families will be removed from the list of approved licenses. Once license families are removed they can not be added back. Argument should be a FamilyID. (See Argument Types for clarification)
      * @param licenseFamiliesDenied Comma separated list of denied License family IDs.
      */
     @Parameter(property = &quot;rat.LicenseFamiliesDenied&quot;)
     public void setLicenseFamiliesDenied(String licenseFamiliesDenied) {
-<span class="nc" id="L506">        setArg(&quot;license-families-denied&quot;, licenseFamiliesDenied);</span>
-<span class="nc" id="L507">    }</span>
+<span class="fc" id="L506">        setArg(&quot;license-families-denied&quot;, licenseFamiliesDenied);</span>
+<span class="fc" id="L507">    }</span>
     /**
      * Reads &amp;lt;Expression&amp;gt; entries from a file. Entries will override excluded files. Argument should be a File. (See Argument Types for clarification)
      * @param includesFile &amp;lt;Expression&amp;gt; entries from a file.
@@ -513,16 +513,16 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter(property = &quot;rat.IncludesFile&quot;)
     public void setIncludesFile(String includesFile) {
-<span class="nc" id="L516">        setArg(&quot;includes-file&quot;, includesFile);</span>
-<span class="nc" id="L517">    }</span>
+<span class="fc" id="L516">        setArg(&quot;includes-file&quot;, includesFile);</span>
+<span class="fc" id="L517">    }</span>
     /**
      * Name of file containing comma separated lists of the denied license IDs. These licenses will be removed from the list of approved licenses. Once licenses are removed they can not be added back. Argument should be a File. (See Argument Types for clarification)
      * @param licensesDeniedFile Of file containing comma separated lists of the denied license IDs.
      */
     @Parameter(property = &quot;rat.LicensesDeniedFile&quot;)
     public void setLicensesDeniedFile(String licensesDeniedFile) {
-<span class="nc" id="L524">        setArg(&quot;licenses-denied-file&quot;, licensesDeniedFile);</span>
-<span class="nc" id="L525">    }</span>
+<span class="fc" id="L524">        setArg(&quot;licenses-denied-file&quot;, licensesDeniedFile);</span>
+<span class="fc" id="L525">    }</span>
     /**
      * Reads &amp;lt;Expression&amp;gt; entries from a file. Entries will be excluded from processing. Argument should be a File. (See Argument Types for clarification)
      * @param excludeFile &amp;lt;Expression&amp;gt; entries from a file.
@@ -531,16 +531,16 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter(property = &quot;rat.ExcludeFile&quot;)
     public void setExcludeFile(String excludeFile) {
-<span class="nc" id="L534">        setArg(&quot;exclude-file&quot;, excludeFile);</span>
-<span class="nc" id="L535">    }</span>
+<span class="fc" id="L534">        setArg(&quot;exclude-file&quot;, excludeFile);</span>
+<span class="fc" id="L535">    }</span>
     /**
      * Name of file containing comma separated lists of approved License IDs. Argument should be a File. (See Argument Types for clarification)
      * @param licensesApprovedFile Of file containing comma separated lists of approved License IDs.
      */
     @Parameter(property = &quot;rat.LicensesApprovedFile&quot;)
     public void setLicensesApprovedFile(String licensesApprovedFile) {
-<span class="nc" id="L542">        setArg(&quot;licenses-approved-file&quot;, licensesApprovedFile);</span>
-<span class="nc" id="L543">    }</span>
+<span class="fc" id="L542">        setArg(&quot;licenses-approved-file&quot;, licensesApprovedFile);</span>
+<span class="fc" id="L543">    }</span>
     /**
      * Includes files defined in standard collections based on commonly occurring groups. Includes any path matcher actions but DOES NOT include any file processor actions. Arguments should be StandardCollection. (See Argument Types for clarification)
      * @param inputIncludeStd Files defined in standard collections based on commonly occurring groups.
@@ -555,8 +555,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter
     public void setInputIncludeStd(String inputIncludeStd) {
-<span class="nc" id="L558">        addArg(&quot;input-include-std&quot;, inputIncludeStd);</span>
-<span class="nc" id="L559">    }</span>
+<span class="fc" id="L558">        addArg(&quot;input-include-std&quot;, inputIncludeStd);</span>
+<span class="fc" id="L559">    }</span>
     /**
      * XSLT stylesheet to use when creating the report. Either an external xsl file may be specified or one of the internal named sheets. Argument should be a StyleSheet. (See Argument Types for clarification)
      * @param outputStyle Stylesheet to use when creating the report.
@@ -571,12 +571,12 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter(property = &quot;rat.DryRun&quot;)
     public void setDryRun(boolean dryRun) {
-<span class="nc bnc" id="L574" title="All 2 branches missed.">        if (dryRun) {</span>
-<span class="nc" id="L575">            setArg(&quot;dry-run&quot;, null);</span>
+<span class="pc bpc" id="L574" title="1 of 2 branches missed.">        if (dryRun) {</span>
+<span class="fc" id="L575">            setArg(&quot;dry-run&quot;, null);</span>
         } else {
 <span class="nc" id="L577">            removeArg(&quot;dry-run&quot;);</span>
         }
-<span class="nc" id="L579">    }</span>
+<span class="fc" id="L579">    }</span>
     /**
      * Define the output file where to write a report to. Argument should be a File. (See Argument Types for clarification)
      * @param outputFile The output file where to write a report to.
@@ -607,8 +607,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter
     public void setCounterMax(String counterMax) {
-<span class="nc" id="L610">        addArg(&quot;counter-max&quot;, counterMax);</span>
-<span class="nc" id="L611">    }</span>
+<span class="fc" id="L610">        addArg(&quot;counter-max&quot;, counterMax);</span>
+<span class="fc" id="L611">    }</span>
     /**
      * Excludes files matching &amp;lt;Expression&amp;gt;. Arguments should be Expression. (See Argument Types for clarification)
      * @param inputExclude Files matching &amp;lt;Expression&amp;gt;.
@@ -623,24 +623,24 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter
     public void setInputExclude(String inputExclude) {
-<span class="nc" id="L626">        addArg(&quot;input-exclude&quot;, inputExclude);</span>
-<span class="nc" id="L627">    }</span>
+<span class="fc" id="L626">        addArg(&quot;input-exclude&quot;, inputExclude);</span>
+<span class="fc" id="L627">    }</span>
     /**
      * A comma separated list of approved license family IDs. These license families will be added to the list of approved license families. Argument should be a FamilyID. (See Argument Types for clarification)
      * @param licenseFamiliesApproved Comma separated list of approved license family IDs.
      */
     @Parameter(property = &quot;rat.LicenseFamiliesApproved&quot;)
     public void setLicenseFamiliesApproved(String licenseFamiliesApproved) {
-<span class="nc" id="L634">        setArg(&quot;license-families-approved&quot;, licenseFamiliesApproved);</span>
-<span class="nc" id="L635">    }</span>
+<span class="fc" id="L634">        setArg(&quot;license-families-approved&quot;, licenseFamiliesApproved);</span>
+<span class="fc" id="L635">    }</span>
     /**
      * Name of file containing comma separated lists of approved family IDs. Argument should be a File. (See Argument Types for clarification)
      * @param licenseFamiliesApprovedFile Of file containing comma separated lists of approved family IDs.
      */
     @Parameter(property = &quot;rat.LicenseFamiliesApprovedFile&quot;)
     public void setLicenseFamiliesApprovedFile(String licenseFamiliesApprovedFile) {
-<span class="nc" id="L642">        setArg(&quot;license-families-approved-file&quot;, licenseFamiliesApprovedFile);</span>
-<span class="nc" id="L643">    }</span>
+<span class="fc" id="L642">        setArg(&quot;license-families-approved-file&quot;, licenseFamiliesApprovedFile);</span>
+<span class="fc" id="L643">    }</span>
     /**
      * Add the Apache-2.0 license header to any file with an unknown license that is not in the exclusion list.
      * @param addLicense The state
@@ -661,8 +661,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter(property = &quot;rat.LicensesDenied&quot;)
     public void setLicensesDenied(String licensesDenied) {
-<span class="nc" id="L664">        setArg(&quot;licenses-denied&quot;, licensesDenied);</span>
-<span class="nc" id="L665">    }</span>
+<span class="fc" id="L664">        setArg(&quot;licenses-denied&quot;, licensesDenied);</span>
+<span class="fc" id="L665">    }</span>
     /**
      * Parse SCM based exclusion files to exclude specified files and directories. This action can apply to any standard collection that implements a file processor. Arguments should be StandardCollection. (See Argument Types for clarification)
      * @param inputExcludeParsedScm SCM based exclusion files to exclude specified files and directories.
@@ -687,24 +687,24 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter(property = &quot;rat.Stylesheet&quot;)
     public void setStylesheet(String stylesheet) {
-<span class="nc" id="L690">        setArg(&quot;stylesheet&quot;, stylesheet);</span>
-<span class="nc" id="L691">    }</span>
+<span class="fc" id="L690">        setArg(&quot;stylesheet&quot;, stylesheet);</span>
+<span class="fc" id="L691">    }</span>
     /**
      * The copyright message to use in the license headers. Usually in the form of &amp;quot;Copyright 2008 Foo&amp;quot;.  Only valid with &amp;lt;editLicense&amp;gt; Argument should be a Arg. (See Argument Types for clarification)
      * @param editCopyright Copyright message to use in the license headers.
      */
     @Parameter(property = &quot;rat.EditCopyright&quot;)
     public void setEditCopyright(String editCopyright) {
-<span class="nc" id="L698">        setArg(&quot;edit-copyright&quot;, editCopyright);</span>
-<span class="nc" id="L699">    }</span>
+<span class="fc" id="L698">        setArg(&quot;edit-copyright&quot;, editCopyright);</span>
+<span class="fc" id="L699">    }</span>
     /**
      * A comma separated list of approved License IDs. These licenses will be added to the list of approved licenses. Argument should be a LicenseID. (See Argument Types for clarification)
      * @param licensesApproved Comma separated list of approved License IDs.
      */
     @Parameter(property = &quot;rat.LicensesApproved&quot;)
     public void setLicensesApproved(String licensesApproved) {
-<span class="nc" id="L706">        setArg(&quot;licenses-approved&quot;, licensesApproved);</span>
-<span class="nc" id="L707">    }</span>
+<span class="fc" id="L706">        setArg(&quot;licenses-approved&quot;, licensesApproved);</span>
+<span class="fc" id="L707">    }</span>
     /**
      * List the defined license families. Argument should be a LicenseFilter. (See Argument Types for clarification)
      * @param outputFamilies The defined license families.
@@ -719,20 +719,20 @@ public abstract class BaseRatMojo extends AbstractMojo {
      */
     @Parameter(property = &quot;rat.HelpLicenses&quot;)
     public void setHelpLicenses(boolean helpLicenses) {
-<span class="nc bnc" id="L722" title="All 2 branches missed.">        if (helpLicenses) {</span>
-<span class="nc" id="L723">            setArg(&quot;help-licenses&quot;, null);</span>
+<span class="pc bpc" id="L722" title="1 of 2 branches missed.">        if (helpLicenses) {</span>
+<span class="fc" id="L723">            setArg(&quot;help-licenses&quot;, null);</span>
         } else {
 <span class="nc" id="L725">            removeArg(&quot;help-licenses&quot;);</span>
         }
-<span class="nc" id="L727">    }</span>
+<span class="fc" id="L727">    }</span>
     /**
      * Name of file containing comma separated lists of denied license IDs. These license families will be removed from the list of approved licenses. Once license families are removed they can not be added back. Argument should be a File. (See Argument Types for clarification)
      * @param licenseFamiliesDeniedFile Of file containing comma separated lists of denied license IDs.
      */
     @Parameter(property = &quot;rat.LicenseFamiliesDeniedFile&quot;)
     public void setLicenseFamiliesDeniedFile(String licenseFamiliesDeniedFile) {
-<span class="nc" id="L734">        setArg(&quot;license-families-denied-file&quot;, licenseFamiliesDeniedFile);</span>
-<span class="nc" id="L735">    }</span>
+<span class="fc" id="L734">        setArg(&quot;license-families-denied-file&quot;, licenseFamiliesDeniedFile);</span>
+<span class="fc" id="L735">    }</span>
     /**
      * Includes files matching &amp;lt;Expression&amp;gt;. Will override excluded files. Arguments should be Expression. (See Argument Types for clarification)
      * @param include Files matching &amp;lt;Expression&amp;gt;.
@@ -751,8 +751,8 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter
     public void setInclude(String include) {
-<span class="nc" id="L754">        addArg(&quot;include&quot;, include);</span>
-<span class="nc" id="L755">    }</span>
+<span class="fc" id="L754">        addArg(&quot;include&quot;, include);</span>
+<span class="fc" id="L755">    }</span>
     /**
      * Scans hidden directories.
      * @param scanHiddenDirectories The state
@@ -761,12 +761,12 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter(property = &quot;rat.ScanHiddenDirectories&quot;)
     public void setScanHiddenDirectories(boolean scanHiddenDirectories) {
-<span class="nc bnc" id="L764" title="All 2 branches missed.">        if (scanHiddenDirectories) {</span>
-<span class="nc" id="L765">            setArg(&quot;scan-hidden-directories&quot;, null);</span>
+<span class="pc bpc" id="L764" title="1 of 2 branches missed.">        if (scanHiddenDirectories) {</span>
+<span class="fc" id="L765">            setArg(&quot;scan-hidden-directories&quot;, null);</span>
         } else {
 <span class="nc" id="L767">            removeArg(&quot;scan-hidden-directories&quot;);</span>
         }
-<span class="nc" id="L769">    }</span>
+<span class="fc" id="L769">    }</span>
     /**
      * forces XML output rather than the textual report.
      * @param xml The state
@@ -775,12 +775,12 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter(property = &quot;rat.Xml&quot;)
     public void setXml(boolean xml) {
-<span class="nc bnc" id="L778" title="All 2 branches missed.">        if (xml) {</span>
-<span class="nc" id="L779">            setArg(&quot;xml&quot;, null);</span>
+<span class="pc bpc" id="L778" title="1 of 2 branches missed.">        if (xml) {</span>
+<span class="fc" id="L779">            setArg(&quot;xml&quot;, null);</span>
         } else {
 <span class="nc" id="L781">            removeArg(&quot;xml&quot;);</span>
         }
-<span class="nc" id="L783">    }</span>
+<span class="fc" id="L783">    }</span>
     /**
      * Ignore default configuration.
      * @param noDefaultLicenses The state
@@ -789,11 +789,11 @@ public abstract class BaseRatMojo extends AbstractMojo {
     @Deprecated
     @Parameter(property = &quot;rat.NoDefaultLicenses&quot;)
     public void setNoDefaultLicenses(boolean noDefaultLicenses) {
-<span class="nc bnc" id="L792" title="All 2 branches missed.">        if (noDefaultLicenses) {</span>
-<span class="nc" id="L793">            setArg(&quot;no-default-licenses&quot;, null);</span>
+<span class="pc bpc" id="L792" title="1 of 2 branches missed.">        if (noDefaultLicenses) {</span>
+<span class="fc" id="L793">            setArg(&quot;no-default-licenses&quot;, null);</span>
         } else {
 <span class="nc" id="L795">            removeArg(&quot;no-default-licenses&quot;);</span>
         }
-<span class="nc" id="L797">    }</span>
+<span class="fc" id="L797">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

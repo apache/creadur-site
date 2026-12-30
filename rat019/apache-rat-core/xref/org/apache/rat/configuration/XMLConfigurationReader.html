@@ -586,68 +586,63 @@
 <a class="jxr_linenumber" name="L578" href="#L578">578</a>         <strong class="jxr_keyword">if</strong> (licenses.isEmpty()) {
 <a class="jxr_linenumber" name="L579" href="#L579">579</a>             <strong class="jxr_keyword">this</strong>.readLicenses();
 <a class="jxr_linenumber" name="L580" href="#L580">580</a>         }
-<a class="jxr_linenumber" name="L581" href="#L581">581</a>         <strong class="jxr_keyword">if</strong> (approvedFamilies.isEmpty()) {
-<a class="jxr_linenumber" name="L582" href="#L582">582</a>             SortedSet&lt;String&gt; result = <strong class="jxr_keyword">new</strong> TreeSet&lt;&gt;();
-<a class="jxr_linenumber" name="L583" href="#L583">583</a>             licenses.stream().map(x -&gt; x.getLicenseFamily().getFamilyCategory()).forEach(result::add);
-<a class="jxr_linenumber" name="L584" href="#L584">584</a>             <strong class="jxr_keyword">return</strong> result;
-<a class="jxr_linenumber" name="L585" href="#L585">585</a>         }
-<a class="jxr_linenumber" name="L586" href="#L586">586</a>         <strong class="jxr_keyword">return</strong> Collections.unmodifiableSortedSet(approvedFamilies);
-<a class="jxr_linenumber" name="L587" href="#L587">587</a>     }
-<a class="jxr_linenumber" name="L588" href="#L588">588</a> 
-<a class="jxr_linenumber" name="L589" href="#L589">589</a>     <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> parseMatcherBuilder(<strong class="jxr_keyword">final</strong> Node classNode) {
-<a class="jxr_linenumber" name="L590" href="#L590">590</a>         <strong class="jxr_keyword">try</strong> {
-<a class="jxr_linenumber" name="L591" href="#L591">591</a>             Map&lt;String, String&gt; attributes = attributes(classNode);
-<a class="jxr_linenumber" name="L592" href="#L592">592</a>             <strong class="jxr_keyword">if</strong> (attributes.get(XMLConfig.ATT_CLASS_NAME) == <strong class="jxr_keyword">null</strong>) {
-<a class="jxr_linenumber" name="L593" href="#L593">593</a>                 <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> <a name="ConfigurationException" href="../../../../org/apache/rat/ConfigurationException.html#ConfigurationException">ConfigurationException</a>(<span class="jxr_string">"matcher must have a "</span> + XMLConfig.ATT_CLASS_NAME + <span class="jxr_string">" attribute"</span>);
-<a class="jxr_linenumber" name="L594" href="#L594">594</a>             }
-<a class="jxr_linenumber" name="L595" href="#L595">595</a>             MatcherBuilderTracker.addBuilder(attributes.get(XMLConfig.ATT_CLASS_NAME), attributes.get(XMLConfig.ATT_NAME));
-<a class="jxr_linenumber" name="L596" href="#L596">596</a>         } <strong class="jxr_keyword">catch</strong> (RuntimeException exception) {
-<a class="jxr_linenumber" name="L597" href="#L597">597</a>             DefaultLog.getInstance().error(String.format(<span class="jxr_string">"Matcher error in: '%s'"</span>, nodeText(classNode)));
-<a class="jxr_linenumber" name="L598" href="#L598">598</a>             <strong class="jxr_keyword">throw</strong> exception;
-<a class="jxr_linenumber" name="L599" href="#L599">599</a>         }
+<a class="jxr_linenumber" name="L581" href="#L581">581</a>         <strong class="jxr_keyword">return</strong> Collections.unmodifiableSortedSet(approvedFamilies);
+<a class="jxr_linenumber" name="L582" href="#L582">582</a>     }
+<a class="jxr_linenumber" name="L583" href="#L583">583</a> 
+<a class="jxr_linenumber" name="L584" href="#L584">584</a>     <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> parseMatcherBuilder(<strong class="jxr_keyword">final</strong> Node classNode) {
+<a class="jxr_linenumber" name="L585" href="#L585">585</a>         <strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L586" href="#L586">586</a>             Map&lt;String, String&gt; attributes = attributes(classNode);
+<a class="jxr_linenumber" name="L587" href="#L587">587</a>             <strong class="jxr_keyword">if</strong> (attributes.get(XMLConfig.ATT_CLASS_NAME) == <strong class="jxr_keyword">null</strong>) {
+<a class="jxr_linenumber" name="L588" href="#L588">588</a>                 <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> <a name="ConfigurationException" href="../../../../org/apache/rat/ConfigurationException.html#ConfigurationException">ConfigurationException</a>(<span class="jxr_string">"matcher must have a "</span> + XMLConfig.ATT_CLASS_NAME + <span class="jxr_string">" attribute"</span>);
+<a class="jxr_linenumber" name="L589" href="#L589">589</a>             }
+<a class="jxr_linenumber" name="L590" href="#L590">590</a>             MatcherBuilderTracker.addBuilder(attributes.get(XMLConfig.ATT_CLASS_NAME), attributes.get(XMLConfig.ATT_NAME));
+<a class="jxr_linenumber" name="L591" href="#L591">591</a>         } <strong class="jxr_keyword">catch</strong> (RuntimeException exception) {
+<a class="jxr_linenumber" name="L592" href="#L592">592</a>             DefaultLog.getInstance().error(String.format(<span class="jxr_string">"Matcher error in: '%s'"</span>, nodeText(classNode)));
+<a class="jxr_linenumber" name="L593" href="#L593">593</a>             <strong class="jxr_keyword">throw</strong> exception;
+<a class="jxr_linenumber" name="L594" href="#L594">594</a>         }
+<a class="jxr_linenumber" name="L595" href="#L595">595</a>     }
+<a class="jxr_linenumber" name="L596" href="#L596">596</a> 
+<a class="jxr_linenumber" name="L597" href="#L597">597</a>     @Override
+<a class="jxr_linenumber" name="L598" href="#L598">598</a>     <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> readMatcherBuilders() {
+<a class="jxr_linenumber" name="L599" href="#L599">599</a>         nodeListConsumer(document.getElementsByTagName(XMLConfig.MATCHER), <strong class="jxr_keyword">this</strong>::parseMatcherBuilder);
 <a class="jxr_linenumber" name="L600" href="#L600">600</a>     }
 <a class="jxr_linenumber" name="L601" href="#L601">601</a> 
 <a class="jxr_linenumber" name="L602" href="#L602">602</a>     @Override
-<a class="jxr_linenumber" name="L603" href="#L603">603</a>     <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> readMatcherBuilders() {
-<a class="jxr_linenumber" name="L604" href="#L604">604</a>         nodeListConsumer(document.getElementsByTagName(XMLConfig.MATCHER), <strong class="jxr_keyword">this</strong>::parseMatcherBuilder);
+<a class="jxr_linenumber" name="L603" href="#L603">603</a>     <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> addMatchers(<strong class="jxr_keyword">final</strong> URI uri) {
+<a class="jxr_linenumber" name="L604" href="#L604">604</a>         read(uri);
 <a class="jxr_linenumber" name="L605" href="#L605">605</a>     }
 <a class="jxr_linenumber" name="L606" href="#L606">606</a> 
-<a class="jxr_linenumber" name="L607" href="#L607">607</a>     @Override
-<a class="jxr_linenumber" name="L608" href="#L608">608</a>     <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> addMatchers(<strong class="jxr_keyword">final</strong> URI uri) {
-<a class="jxr_linenumber" name="L609" href="#L609">609</a>         read(uri);
-<a class="jxr_linenumber" name="L610" href="#L610">610</a>     }
-<a class="jxr_linenumber" name="L611" href="#L611">611</a> 
-<a class="jxr_linenumber" name="L612" href="#L612">612</a>     <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L613" href="#L613">613</a> <em class="jxr_javadoccomment">     * An abstract builder that delegates to another abstract builder.</em>
-<a class="jxr_linenumber" name="L614" href="#L614">614</a> <em class="jxr_javadoccomment">     */</em>
-<a class="jxr_linenumber" name="L615" href="#L615">615</a>     <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> IDRecordingBuilder <strong class="jxr_keyword">extends</strong> <a name="AbstractBuilder" href="../../../../org/apache/rat/configuration/builders/AbstractBuilder.html#AbstractBuilder">AbstractBuilder</a> {
-<a class="jxr_linenumber" name="L616" href="#L616">616</a>         <em class="jxr_javadoccomment">/** The builder we are delegating to */</em>
-<a class="jxr_linenumber" name="L617" href="#L617">617</a>         <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="AbstractBuilder" href="../../../../org/apache/rat/configuration/builders/AbstractBuilder.html#AbstractBuilder">AbstractBuilder</a> delegate;
-<a class="jxr_linenumber" name="L618" href="#L618">618</a>         <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L619" href="#L619">619</a> <em class="jxr_javadoccomment">         * The map of matchers that the system is building during processing.</em>
-<a class="jxr_linenumber" name="L620" href="#L620">620</a> <em class="jxr_javadoccomment">         * We will utilize this to set the matcher value later.</em>
-<a class="jxr_linenumber" name="L621" href="#L621">621</a> <em class="jxr_javadoccomment">         */</em>
-<a class="jxr_linenumber" name="L622" href="#L622">622</a>         <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> Map&lt;String, IHeaderMatcher&gt; matchers;
-<a class="jxr_linenumber" name="L623" href="#L623">623</a> 
-<a class="jxr_linenumber" name="L624" href="#L624">624</a>         IDRecordingBuilder(<strong class="jxr_keyword">final</strong> Map&lt;String, IHeaderMatcher&gt; matchers, <strong class="jxr_keyword">final</strong> <a name="AbstractBuilder" href="../../../../org/apache/rat/configuration/builders/AbstractBuilder.html#AbstractBuilder">AbstractBuilder</a> delegate) {
-<a class="jxr_linenumber" name="L625" href="#L625">625</a>             <strong class="jxr_keyword">this</strong>.delegate = delegate;
-<a class="jxr_linenumber" name="L626" href="#L626">626</a>             <strong class="jxr_keyword">this</strong>.matchers = matchers;
-<a class="jxr_linenumber" name="L627" href="#L627">627</a>             setId(delegate.getId());
-<a class="jxr_linenumber" name="L628" href="#L628">628</a>         }
-<a class="jxr_linenumber" name="L629" href="#L629">629</a> 
-<a class="jxr_linenumber" name="L630" href="#L630">630</a>         @Override
-<a class="jxr_linenumber" name="L631" href="#L631">631</a>         <strong class="jxr_keyword">public</strong> <a name="IHeaderMatcher" href="../../../../org/apache/rat/analysis/IHeaderMatcher.html#IHeaderMatcher">IHeaderMatcher</a> build() {
-<a class="jxr_linenumber" name="L632" href="#L632">632</a>             <a name="IHeaderMatcher" href="../../../../org/apache/rat/analysis/IHeaderMatcher.html#IHeaderMatcher">IHeaderMatcher</a> result = delegate.build();
-<a class="jxr_linenumber" name="L633" href="#L633">633</a>             matchers.put(result.getId(), result);
-<a class="jxr_linenumber" name="L634" href="#L634">634</a>             <strong class="jxr_keyword">return</strong> result;
+<a class="jxr_linenumber" name="L607" href="#L607">607</a>     <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L608" href="#L608">608</a> <em class="jxr_javadoccomment">     * An abstract builder that delegates to another abstract builder.</em>
+<a class="jxr_linenumber" name="L609" href="#L609">609</a> <em class="jxr_javadoccomment">     */</em>
+<a class="jxr_linenumber" name="L610" href="#L610">610</a>     <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> IDRecordingBuilder <strong class="jxr_keyword">extends</strong> <a name="AbstractBuilder" href="../../../../org/apache/rat/configuration/builders/AbstractBuilder.html#AbstractBuilder">AbstractBuilder</a> {
+<a class="jxr_linenumber" name="L611" href="#L611">611</a>         <em class="jxr_javadoccomment">/** The builder we are delegating to */</em>
+<a class="jxr_linenumber" name="L612" href="#L612">612</a>         <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="AbstractBuilder" href="../../../../org/apache/rat/configuration/builders/AbstractBuilder.html#AbstractBuilder">AbstractBuilder</a> delegate;
+<a class="jxr_linenumber" name="L613" href="#L613">613</a>         <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L614" href="#L614">614</a> <em class="jxr_javadoccomment">         * The map of matchers that the system is building during processing.</em>
+<a class="jxr_linenumber" name="L615" href="#L615">615</a> <em class="jxr_javadoccomment">         * We will utilize this to set the matcher value later.</em>
+<a class="jxr_linenumber" name="L616" href="#L616">616</a> <em class="jxr_javadoccomment">         */</em>
+<a class="jxr_linenumber" name="L617" href="#L617">617</a>         <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> Map&lt;String, IHeaderMatcher&gt; matchers;
+<a class="jxr_linenumber" name="L618" href="#L618">618</a> 
+<a class="jxr_linenumber" name="L619" href="#L619">619</a>         IDRecordingBuilder(<strong class="jxr_keyword">final</strong> Map&lt;String, IHeaderMatcher&gt; matchers, <strong class="jxr_keyword">final</strong> <a name="AbstractBuilder" href="../../../../org/apache/rat/configuration/builders/AbstractBuilder.html#AbstractBuilder">AbstractBuilder</a> delegate) {
+<a class="jxr_linenumber" name="L620" href="#L620">620</a>             <strong class="jxr_keyword">this</strong>.delegate = delegate;
+<a class="jxr_linenumber" name="L621" href="#L621">621</a>             <strong class="jxr_keyword">this</strong>.matchers = matchers;
+<a class="jxr_linenumber" name="L622" href="#L622">622</a>             setId(delegate.getId());
+<a class="jxr_linenumber" name="L623" href="#L623">623</a>         }
+<a class="jxr_linenumber" name="L624" href="#L624">624</a> 
+<a class="jxr_linenumber" name="L625" href="#L625">625</a>         @Override
+<a class="jxr_linenumber" name="L626" href="#L626">626</a>         <strong class="jxr_keyword">public</strong> <a name="IHeaderMatcher" href="../../../../org/apache/rat/analysis/IHeaderMatcher.html#IHeaderMatcher">IHeaderMatcher</a> build() {
+<a class="jxr_linenumber" name="L627" href="#L627">627</a>             <a name="IHeaderMatcher" href="../../../../org/apache/rat/analysis/IHeaderMatcher.html#IHeaderMatcher">IHeaderMatcher</a> result = delegate.build();
+<a class="jxr_linenumber" name="L628" href="#L628">628</a>             matchers.put(result.getId(), result);
+<a class="jxr_linenumber" name="L629" href="#L629">629</a>             <strong class="jxr_keyword">return</strong> result;
+<a class="jxr_linenumber" name="L630" href="#L630">630</a>         }
+<a class="jxr_linenumber" name="L631" href="#L631">631</a> 
+<a class="jxr_linenumber" name="L632" href="#L632">632</a>         @Override
+<a class="jxr_linenumber" name="L633" href="#L633">633</a>         <strong class="jxr_keyword">public</strong> <a name="Description" href="../../../../org/apache/rat/config/parameters/Description.html#Description">Description</a> getDescription() {
+<a class="jxr_linenumber" name="L634" href="#L634">634</a>             <strong class="jxr_keyword">return</strong> delegate.getDescription();
 <a class="jxr_linenumber" name="L635" href="#L635">635</a>         }
-<a class="jxr_linenumber" name="L636" href="#L636">636</a> 
-<a class="jxr_linenumber" name="L637" href="#L637">637</a>         @Override
-<a class="jxr_linenumber" name="L638" href="#L638">638</a>         <strong class="jxr_keyword">public</strong> <a name="Description" href="../../../../org/apache/rat/config/parameters/Description.html#Description">Description</a> getDescription() {
-<a class="jxr_linenumber" name="L639" href="#L639">639</a>             <strong class="jxr_keyword">return</strong> delegate.getDescription();
-<a class="jxr_linenumber" name="L640" href="#L640">640</a>         }
-<a class="jxr_linenumber" name="L641" href="#L641">641</a>     }
-<a class="jxr_linenumber" name="L642" href="#L642">642</a> }
+<a class="jxr_linenumber" name="L636" href="#L636">636</a>     }
+<a class="jxr_linenumber" name="L637" href="#L637">637</a> }
 </pre>
 <hr/>
 <div id="footer">© 2006–2026 <a href="https://www.apache.org">Apache Software Foundation</a></div>
